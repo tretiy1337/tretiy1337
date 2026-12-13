@@ -150,7 +150,7 @@ function convertMyInstants(value){
  if(media)return 'https://www.myinstants.com'+u.pathname;
  const page=u.pathname.match(/^\/(?:[a-z]{2}\/)?instant\/([^/]+)\/?$/i);
  if(!page)return null;
- const slug=decodeURIComponent(page[1]).replace(/-\\d+$/,'');
+ const slug=decodeURIComponent(page[1]).replace(/-\d+$/,'');
  return 'https://www.myinstants.com/media/sounds/'+encodeURIComponent(slug)+'.mp3';
 }
 function refreshCreate(){ $('createPage').disabled=!(mp3Url&&imageUrl); }
