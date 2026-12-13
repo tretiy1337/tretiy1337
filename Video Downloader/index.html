@@ -20,15 +20,15 @@ footer{margin-top:auto;text-align:center;padding:22px;color:#687187;font-size:12
 <body>
 <header><div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg></div><span>TRETIY1337</span></div><span class="version">VIDEO DOWNLOADER · v1.1</span></header>
 <main>
-<section class="hero"><div class="eyebrow">Просто. Чисто. Без лишнего.</div><h1>Видео<br>в одном месте.</h1><p>Вставь ссылку на YouTube для просмотра или прямую ссылку на видеофайл для скачивания.</p></section>
+<section class="hero"><div class="eyebrow">Просто. Чисто. Без лишнего.</div><h1>Видео<br>в одном месте.</h1><p>Вставь ссылку на YouTube или прямую ссылку на видеофайл, чтобы скачать видео.</p></section>
 <section class="panel" aria-label="Видео">
 <form id="form"><div class="input-wrap"><input id="url" type="url" inputmode="url" autocomplete="url" placeholder="Ссылка на YouTube или .mp4" aria-label="Ссылка на видео" required><button class="btn" id="submit" type="submit">Открыть</button></div></form>
-<p class="hint">YouTube: просмотр во встроенном официальном плеере. Прямые MP4, WebM и Ogg: предпросмотр и скачивание.</p>
+<p class="hint">YouTube: загрузка через резервный API-сервис. Прямые MP4, WebM и Ogg: предпросмотр и скачивание.</p>
 <button class="btn secondary" id="useCurrent" type="button">Использовать текущее видео</button>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 <div class="result" id="result"><video id="preview" controls playsinline preload="metadata"></video><iframe id="youtube" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe><div class="result-actions"><span class="filename" id="filename">Видео</span><button class="btn download" id="download" type="button" hidden>Скачать файл</button><a class="external" id="watch" href="#" target="_blank" rel="noopener noreferrer" hidden>Открыть на YouTube ↗</a></div><p class="notice" id="notice" hidden></p></div>
 </section>
-<section class="info" aria-label="О сервисе"><article><b>Без сторонней рекламы</b><span>Сам сайт не добавляет баннеры, попапы или рекламные редиректы.</span></article><article><b>Без аккаунта</b><span>Для использования нашего сайта регистрация не нужна.</span></article><article><b>Два режима</b><span>YouTube-плеер для просмотра и прямые ссылки для скачивания.</span></article></section>
+<section class="info" aria-label="О сервисе"><article><b>Без сторонней рекламы</b><span>Сам сайт не добавляет баннеры, попапы или рекламные редиректы.</span></article><article><b>Без аккаунта</b><span>Для использования нашего сайта регистрация не нужна.</span></article><article><b>Два режима</b><span>Загрузка YouTube через внешний сервис и прямые видеофайлы.</span></article></section>
 </main>
 <footer>© 2026 TRETIY1337 · <a href="https://tretiy1337.ru" target="_blank" rel="noopener noreferrer">tretiy1337.ru</a></footer>
 <script>
@@ -39,6 +39,58 @@ const allowed=/\.(mp4|webm|ogv|ogg)(?:$|[?#])/i;let currentFileUrl='';let curren
 function message(text,error=false){status.textContent=text;status.className='status show'+(error?' error':'')}
 function reset(){currentFileUrl='';currentFileName='video';result.classList.remove('show');preview.pause();preview.removeAttribute('src');preview.load();yt.removeAttribute('src');yt.hidden=true;preview.hidden=false;download.hidden=true;download.removeAttribute('href');watch.hidden=true;notice.hidden=true}
 function safeName(url){try{let name=decodeURIComponent(new URL(url).pathname.split('/').pop()||'video');return name.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,100)||'video'}catch{return'video'}}
+
+const downloadProviders=[{name:'Newisty',base:'https://newisty.com/api/video-downloader',enabled:true}];
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function providerJson(provider,path,body){
+let lastError;
+for(let attempt=0;attempt<3;attempt++){
+try{
+const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),25000);
+let response;try{response=await fetch(provider.base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller.signal,cache:'no-store'})}finally{clearTimeout(timeout)}
+const data=await response.json().catch(()=>null);
+if(!response.ok||!data||data.status!==true)throw new Error((data&&data.message)||('HTTP '+response.status));
+return data;
+}catch(error){lastError=error;if(attempt<2)await wait(1800*(attempt+1))}
+}
+throw lastError||new Error('Сервис не ответил');
+}
+async function downloadYoutube(videoUrl,videoId){
+reset();button.disabled=true;button.textContent='Подключаемся…';result.classList.add('show');filename.textContent='Подготовка загрузки';notice.hidden=true;
+const errors=[];
+try{
+for(let index=0;index<downloadProviders.length;index++){
+const provider=downloadProviders[index];if(!provider.enabled)continue;
+message('Пробуем загрузчик '+(index+1)+'/'+downloadProviders.length+': '+provider.name+'…');
+try{
+const info=await providerJson(provider,'/info',{url:videoUrl});
+const title=info.data?.title||('YouTube '+videoId);filename.textContent=title;
+message(provider.name+': информация получена. Запускаем загрузку…');
+const started=await providerJson(provider,'/start',{url:videoUrl,format:'best-mp4'});
+const jobId=started.data?.job_id;if(!jobId)throw new Error('Сервис не вернул идентификатор загрузки');
+let finished=false,missingPolls=0;
+for(let poll=0;poll<120;poll++){
+await wait(2500);let response;
+try{const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);try{response=await fetch(provider.base+'/progress/'+encodeURIComponent(jobId),{signal:controller.signal,cache:'no-store'})}finally{clearTimeout(timeout)}}catch(error){if(poll<119)continue;throw error}
+if(response.status===404){missingPolls++;if(missingPolls<12)continue;throw new Error('Задача загрузки не найдена')}
+const state=await response.json().catch(()=>null);if(!response.ok||!state?.status)throw new Error(state?.message||('Ошибка проверки: HTTP '+response.status));
+const progress=state.data||{};
+if(progress.status==='failed')throw new Error(progress.message||'Сервис не смог обработать видео');
+if(progress.status==='done'){
+finished=true;message('Загрузка завершена. Передаём файл браузеру…');
+const link=document.createElement('a');link.href=provider.base+'/download/'+encodeURIComponent(jobId);link.target='_blank';link.rel='noopener noreferrer';document.body.appendChild(link);link.click();link.remove();
+filename.textContent=progress.filename||title;notice.textContent='Файл передан браузеру. Если скачивание не началось, проверь блокировку всплывающих окон или открой ссылку загрузки в новой вкладке.';notice.hidden=false;message('Готово: '+provider.name+' подготовил видео.');break;
+}
+const percent=Number.isFinite(progress.percent)?' · '+Math.round(progress.percent)+'%':'';message(provider.name+': '+(progress.message||progress.status||'Обработка видео')+percent);
+}
+if(!finished)throw new Error('Превышено время ожидания загрузки');
+button.disabled=false;button.textContent='Открыть';return;
+}catch(error){errors.push(provider.name+': '+(error.message||'ошибка'));message(provider.name+' не сработал. Переключаемся на следующий сервис…',true)}
+}
+throw new Error(errors.join(' | ')||'Нет доступных загрузчиков');
+}catch(error){message('Не удалось скачать видео. '+(error.message||'Все доступные сервисы отказали.'),true)}
+finally{button.disabled=false;button.textContent='Открыть'}
+}
 function youtubeId(url){const host=url.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,'');let id='';
 if(host==='youtu.be'){id=url.pathname.split('/').filter(Boolean)[0]||''}
 else if(['youtube.com','music.youtube.com','youtube-nocookie.com'].includes(host)){if(url.pathname==='/watch')id=url.searchParams.get('v')||'';else{const m=url.pathname.match(/^\/(?:shorts|embed|live|v)\/([\w-]{11})(?:\/|$)/);if(m)id=m[1]}}
@@ -103,7 +155,7 @@ download.textContent=originalLabel;
 form.addEventListener('submit',event=>{event.preventDefault();reset();const raw=input.value.trim();let parsed;try{parsed=new URL(raw)}catch{message('Проверь ссылку. Нужен корректный URL.',true);return}
 if(!['http:','https:'].includes(parsed.protocol)){message('Разрешены только HTTP- и HTTPS-ссылки.',true);return}
 const id=youtubeId(parsed);
-if(id){const canonical='https://www.youtube.com/watch?v='+id;yt.src='https://www.youtube-nocookie.com/embed/'+id;yt.hidden=false;preview.hidden=true;watch.href=canonical;watch.hidden=false;filename.textContent='YouTube · '+id;notice.textContent='Это официальный встроенный плеер YouTube. Скачивание ролика через YouTube API не предоставляется; доступность просмотра зависит от настроек автора и ограничений YouTube. В плеере могут отображаться объявления YouTube.';notice.hidden=false;result.classList.add('show');message('YouTube-ссылка распознана. Видео загружено во встроенный плеер.');return}
+if(id){downloadYoutube('https://www.youtube.com/watch?v='+id,id);return}
 if(!allowed.test(parsed.pathname+parsed.search)){message('Не удалось распознать ссылку. Для скачивания нужна прямая ссылка на MP4, WebM или Ogg. Поддерживаются YouTube watch, youtu.be, Shorts, embed и live для просмотра.',true);return}
 button.disabled=true;button.textContent='Проверяем…';message('Проверяем, доступен ли видеофайл…');preview.src=parsed.href;currentFileUrl=parsed.href;currentFileName=safeName(parsed.href);download.hidden=false;filename.textContent=currentFileName;
 const done=()=>{button.disabled=false;button.textContent='Открыть';result.classList.add('show');message('Видео открывается. Можно посмотреть его или скачать. Если загрузка не начинается, это может быть ограничение исходного сервера.');};
