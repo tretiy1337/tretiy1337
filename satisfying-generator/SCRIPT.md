@@ -35,7 +35,7 @@ text top="READY..." bottom="GO!" size=34
 - `mode`: `rings` (Ring Breaker), `race` (Ball Race), or `square` (Rainbow Square).
 - `palette`: `neon`, `sunset`, `ocean`, `lime`, or `mono`.
 - `gravity`: 0–0.6.
-- `bounce`: 0.5–1.08. The simulation keeps collisions effectively elastic so the ball does not gradually lose its bounce.
+- `bounce`: 1–1.08. A value of 1 preserves speed on impact; values above 1 add a little energy.
 - `speed`: 2–16.
 - `spin`: 0–2.
 - `count`: 3–15.
