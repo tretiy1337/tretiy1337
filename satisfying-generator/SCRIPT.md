@@ -12,7 +12,7 @@ rings count=8 gap=42
 ball size=10
 trail amount=65
 style palette=ocean background=#080a12
-watermark opacity=0.12
+watermark opacity=0.045
 text top="READY..." bottom="GO!" size=34
 ```
 
@@ -21,18 +21,19 @@ text top="READY..." bottom="GO!" size=34
 | Instruction | Arguments | Purpose |
 |---|---|---|
 | `scene "Name"` | quoted scene name | Names the current scene |
-| `mode rings` | `rings`, `race`, `square` | Selects the animation mode |
+| `mode rings` | `rings`, `race`, `square`, `track` | Selects the animation mode |
 | `physics` | `gravity`, `bounce`, `speed`, `spin` | Sets physics controls |
 | `rings` | `count`, `gap` | Sets ring count and opening angle |
 | `ball` | `size` | Sets ball radius |
 | `trail` | `amount` | Sets trail intensity from 0 to 100 |
+| `square` | `shrink` | Sets the initial square shrink factor from 0.75 to 0.995; shrink steps gradually become smaller after successive hits |
 | `style` | `palette`, `background` | Sets palette and background |
-| `watermark` | `opacity` | Sets watermark opacity from 0 to 0.5 |
+| `watermark` | `opacity` | Sets watermark opacity from 0 to 0.25 |
 | `text` | `top`, `bottom`, `size` | Sets overlay captions |
 
 ## Values
 
-- `mode`: `rings` (Ring Breaker), `race` (Ball Race), or `square` (Rainbow Square).
+- `mode`: `rings` (Ring Breaker), `race` (Ball Race), or `square` (Rainbow Square), or `track` (Draw Track).
 - `palette`: `neon`, `sunset`, `ocean`, `lime`, or `mono`.
 - `gravity`: 0–0.6.
 - `bounce`: 1–1.08. A value of 1 preserves speed on impact; values above 1 add a little energy.
@@ -42,7 +43,8 @@ text top="READY..." bottom="GO!" size=34
 - `gap`: 18–100 degrees.
 - `size`: 5–20 for the ball, 18–64 for caption text.
 - `amount`: 0–100.
-- `opacity`: 0–0.5.
+- `opacity`: 0–0.25.
+- `shrink`: 0.75–0.995.
 
 Strings containing spaces must be wrapped in double quotes. Colors use hex notation, for example `#080a12`.
 
@@ -50,7 +52,8 @@ Strings containing spaces must be wrapped in double quotes. Colors use hex notat
 
 - **Ring Breaker:** a ball passes through rotating ring openings and breaks the rings.
 - **Ball Race:** five colored balls race upward in separate lanes. Each finish-line crossing increases that ball's lap count.
-- **Rainbow Square:** a ball bounces inside a square, leaves a rainbow trail, and shrinks the square after every wall impact.
+- **Rainbow Square:** a ball bounces inside a square and leaves a rainbow trail. The square shrinks sharply at first, then the shrink steps become progressively smaller. The ball and trail taper with the square.
+- **Draw Track:** draw a path directly on the canvas with a mouse or finger. Four balls follow the drawn path continuously.
 
 ## Runtime
 
