@@ -11,7 +11,7 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 0%,rgba(107,91,255,.2),transparent 42%),radial-gradient(ellipse at 90% 85%,rgba(61,205,185,.1),transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column}
 header{width:min(1080px,calc(100% - 36px));margin:0 auto;padding:25px 0;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.03em}.logo{width:37px;height:37px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#8b7cff,#4d43a8);display:grid;place-items:center;box-shadow:0 8px 30px #7162ff44}.logo svg{width:20px}.version{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:30px;padding:5px 10px}
 main{width:min(760px,calc(100% - 36px));margin:auto;padding:54px 0 80px}.eyebrow{color:var(--accent2);font-size:12px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;text-align:center}.hero h1{font-size:clamp(35px,7vw,58px);line-height:1.04;letter-spacing:-.065em;text-align:center;margin:14px 0}.hero p{color:var(--muted);text-align:center;max-width:530px;margin:0 auto 34px;font-size:16px}
-.panel{padding:22px;border:1px solid var(--line);border-radius:25px;background:var(--panel);backdrop-filter:blur(24px);box-shadow:0 24px 80px #0005}.input-wrap{display:flex;gap:10px;padding:7px;background:#0b0e18;border:1px solid var(--line);border-radius:16px}.input-wrap input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:11px 12px;font:inherit}.input-wrap input::placeholder{color:#69738a}.btn{border:0;border-radius:12px;background:linear-gradient(135deg,#9183ff,#6d5be8);color:white;padding:12px 19px;font:700 14px inherit;cursor:pointer;white-space:nowrap;transition:transform .18s,filter .18s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.hint{font-size:12px;color:var(--muted);margin:13px 5px 0}.status{display:none;margin-top:18px;padding:13px 15px;border-radius:13px;background:#ffffff09;border:1px solid var(--line);color:var(--muted);overflow-wrap:anywhere}.status.show{display:block}.status.error{color:#ffaaa9;border-color:#ff777744}.result{display:none;margin-top:18px}.result.show{display:block}.result video,.result iframe{display:block;width:100%;aspect-ratio:16/9;max-height:430px;background:#050609;border-radius:15px;border:1px solid var(--line)}.result-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:13px;flex-wrap:wrap}.filename{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.download{display:inline-flex;text-decoration:none}.external{color:#b8adff;text-decoration:none;font-size:13px}.notice{font-size:12px;color:var(--muted);margin:12px 2px 0}
+.panel{padding:22px;border:1px solid var(--line);border-radius:25px;background:var(--panel);backdrop-filter:blur(24px);box-shadow:0 24px 80px #0005}.input-wrap{display:flex;gap:10px;padding:7px;background:#0b0e18;border:1px solid var(--line);border-radius:16px}.input-wrap input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:11px 12px;font:inherit}.input-wrap input::placeholder{color:#69738a}.btn{border:0;border-radius:12px;background:linear-gradient(135deg,#9183ff,#6d5be8);color:white;padding:12px 19px;font:700 14px inherit;cursor:pointer;white-space:nowrap;transition:transform .18s,filter .18s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.secondary{width:100%;margin-top:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#e7e9f2}.btn.secondary:hover{background:rgba(255,255,255,.12)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.hint{font-size:12px;color:var(--muted);margin:13px 5px 0}.status{display:none;margin-top:18px;padding:13px 15px;border-radius:13px;background:#ffffff09;border:1px solid var(--line);color:var(--muted);overflow-wrap:anywhere}.status.show{display:block}.status.error{color:#ffaaa9;border-color:#ff777744}.result{display:none;margin-top:18px}.result.show{display:block}.result video,.result iframe{display:block;width:100%;aspect-ratio:16/9;max-height:430px;background:#050609;border-radius:15px;border:1px solid var(--line)}.result-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:13px;flex-wrap:wrap}.filename{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.download{display:inline-flex;text-decoration:none}.external{color:#b8adff;text-decoration:none;font-size:13px}.notice{font-size:12px;color:var(--muted);margin:12px 2px 0}
 .info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.info article{border:1px solid var(--line);border-radius:16px;padding:15px;background:#ffffff06}.info b{display:block;font-size:13px;margin-bottom:4px}.info span{display:block;color:var(--muted);font-size:12px}
 footer{margin-top:auto;text-align:center;padding:22px;color:#687187;font-size:12px}footer a{color:#a99fff;text-decoration:none}
 @media(max-width:560px){header{padding:18px 0}main{padding:42px 0 60px}.panel{padding:15px}.input-wrap{flex-direction:column}.input-wrap .btn{width:100%}.info{grid-template-columns:1fr}.hero p{font-size:14px}}
@@ -24,6 +24,7 @@ footer{margin-top:auto;text-align:center;padding:22px;color:#687187;font-size:12
 <section class="panel" aria-label="Видео">
 <form id="form"><div class="input-wrap"><input id="url" type="url" inputmode="url" autocomplete="url" placeholder="Ссылка на YouTube или .mp4" aria-label="Ссылка на видео" required><button class="btn" id="submit" type="submit">Открыть</button></div></form>
 <p class="hint">YouTube: просмотр во встроенном официальном плеере. Прямые MP4, WebM и Ogg: предпросмотр и скачивание.</p>
+<button class="btn secondary" id="useCurrent" type="button">Использовать текущее видео</button>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 <div class="result" id="result"><video id="preview" controls playsinline preload="metadata"></video><iframe id="youtube" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe><div class="result-actions"><span class="filename" id="filename">Видео</span><button class="btn download" id="download" type="button" hidden>Скачать файл</button><a class="external" id="watch" href="#" target="_blank" rel="noopener noreferrer" hidden>Открыть на YouTube ↗</a></div><p class="notice" id="notice" hidden></p></div>
 </section>
@@ -33,6 +34,7 @@ footer{margin-top:auto;text-align:center;padding:22px;color:#687187;font-size:12
 <script>
 (()=>{'use strict';
 const form=document.getElementById('form'),input=document.getElementById('url'),status=document.getElementById('status'),result=document.getElementById('result'),preview=document.getElementById('preview'),yt=document.getElementById('youtube'),download=document.getElementById('download'),watch=document.getElementById('watch'),filename=document.getElementById('filename'),notice=document.getElementById('notice'),button=document.getElementById('submit');
+const useCurrent=document.getElementById('useCurrent');
 const allowed=/\.(mp4|webm|ogv|ogg)(?:$|[?#])/i;let currentFileUrl='';let currentFileName='video';
 function message(text,error=false){status.textContent=text;status.className='status show'+(error?' error':'')}
 function reset(){currentFileUrl='';currentFileName='video';result.classList.remove('show');preview.pause();preview.removeAttribute('src');preview.load();yt.removeAttribute('src');yt.hidden=true;preview.hidden=false;download.hidden=true;download.removeAttribute('href');watch.hidden=true;notice.hidden=true}
@@ -41,6 +43,27 @@ function youtubeId(url){const host=url.hostname.toLowerCase().replace(/^www\./,'
 if(host==='youtu.be'){id=url.pathname.split('/').filter(Boolean)[0]||''}
 else if(['youtube.com','music.youtube.com','youtube-nocookie.com'].includes(host)){if(url.pathname==='/watch')id=url.searchParams.get('v')||'';else{const m=url.pathname.match(/^\/(?:shorts|embed|live|v)\/([\w-]{11})(?:\/|$)/);if(m)id=m[1]}}
 return /^[\w-]{11}$/.test(id)?id:null}
+useCurrent.addEventListener('click',()=>{
+const videos=[...document.querySelectorAll('video')].filter(video=>(video.currentSrc||video.src)&&video.readyState>=1);
+const active=videos.find(video=>!video.paused&&!video.ended)||videos.find(video=>video===preview&&!video.paused)||videos[0];
+if(!active){
+const youtubeFrame=[...document.querySelectorAll('iframe')].some(frame=>/youtube(?:-nocookie)?\\.com/i.test(frame.src));
+message(youtubeFrame?'Сейчас воспроизводится YouTube во встроенном плеере. Браузер не предоставляет этой странице доступ к видеопотоку.':'На этой странице пока нет доступного HTML5-видео. Сначала открой прямой видеофайл.',true);
+return;
+}
+const source=active.currentSrc||active.src;
+if(!source){message('Не удалось определить адрес текущего видео.',true);return}
+currentFileUrl=source;
+const guessedName=safeName(source);
+currentFileName=guessedName==='video'?'video.mp4':guessedName;
+filename.textContent=currentFileName;
+download.hidden=false;
+watch.hidden=true;
+notice.textContent='Используется видеоэлемент, найденный на этой странице. Скачивание зависит от доступности исходного файла и разрешений сервера.';
+notice.hidden=false;
+result.classList.add('show');
+message('Текущее HTML5-видео найдено. Можно попробовать скачать исходный файл.');
+});
 download.addEventListener('click',async event=>{
 event.preventDefault();
 if(!currentFileUrl){message('Сначала открой прямую ссылку на видеофайл. Для YouTube скачивание здесь недоступно.',true);return}
