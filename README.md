@@ -19,6 +19,7 @@
 
 | Проект | Описание |
 | --- | --- |
+| [Prank Sound](https://tretiy1337.github.io/tretiy1337/Prank%20Sound/) | Поиск звуков MyInstants и преобразование ссылок в MP3. |
 | [Watermark Studio](https://github.com/tretiy1337/Watermark-Studio) | Инструмент для создания видео с водяными знаками. |
 | [TRETIY1337 Speed Lab](https://tretiy1337.ru/cps) | Набор тестов скорости кликов и реакции. |
 | [My Utilities](https://github.com/tretiy1337) | Коллекция моих утилит и небольших веб-проектов. |
