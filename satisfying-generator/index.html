@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="Satisfying Generator — генератор 2D-анимаций с прыгающими шариками и разрушающимися кольцами.">
+<title>Satisfying Generator</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#262d40;--muted:#8d97ad;--text:#f4f6fb;--accent:#a78bfa;--accent2:#67e8f9}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{background:radial-gradient(ellipse at 18% 0%,#1a1731 0,transparent 38%),radial-gradient(ellipse at 100% 20%,#102631 0,transparent 32%),var(--bg)}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1420px;margin:auto;padding:26px clamp(14px,3vw,38px) 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#a78bfa,#67e8f9);display:grid;place-items:center;color:#0a0c14;font-size:23px;font-weight:900;box-shadow:0 8px 30px #8b5cf644}.brand h1{font-size:19px;letter-spacing:-.6px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.top-right{display:flex;align-items:center;gap:9px}.version{font-size:11px;color:#b8c0d2;border:1px solid var(--line);border-radius:99px;padding:7px 10px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}.stage-card,.panel{background:linear-gradient(160deg,#141a29ee,#101522ee);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 60px #0005}.stage-card{padding:18px}.stage-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.stage-head h2{font-size:14px;margin:0;font-weight:650}.stage-head span{font-size:11px;color:var(--muted)}.stage-wrap{position:relative;width:min(100%,520px);margin:auto;background:#080a11;border:1px solid #30384c;border-radius:18px;overflow:hidden;aspect-ratio:9/16;box-shadow:0 12px 45px #0008}.stage-wrap canvas{display:block;width:100%;height:100%;touch-action:manipulation}.watermark{position:absolute;left:0;right:0;bottom:18px;text-align:center;pointer-events:none;color:#fff;opacity:.38;font-size:12px;letter-spacing:1.8px;font-weight:750;text-shadow:0 1px 5px #000}.stage-hint{position:absolute;top:14px;left:14px;padding:6px 9px;border-radius:8px;background:#05070bb0;border:1px solid #ffffff20;color:#d9def0;font-size:10px;pointer-events:none}.transport{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.btn{border:1px solid var(--line);background:#1a2030;padding:10px 14px;border-radius:11px;font-size:12px;font-weight:650;transition:.18s}.btn:hover{border-color:#7770b7;transform:translateY(-1px)}.btn.primary{background:linear-gradient(120deg,#9b83f5,#6c9df4);color:#0a0c14;border:0}.btn.record{background:#301b2a;border-color:#71334e}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.side{display:grid;gap:14px}.panel{padding:17px}.panel h3{margin:0 0 15px;font-size:13px;letter-spacing:.1px}.control{margin:0 0 17px}.control:last-child{margin-bottom:0}.control-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.control label{font-size:12px;color:#d7dced}.value{font-size:11px;color:var(--accent2);font-variant-numeric:tabular-nums}.range{width:100%;accent-color:#a78bfa}.select,.text-input{width:100%;border:1px solid var(--line);border-radius:10px;background:#0d1220;color:var(--text);padding:10px 11px;font-size:12px;outline:none}.colors{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.swatch{height:28px;border-radius:8px;border:2px solid #ffffff20;padding:0}.swatch.active{outline:2px solid #fff;outline-offset:2px}.toggle-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#d7dced;margin-top:13px}.toggle-row input{accent-color:#a78bfa;width:16px;height:16px}.help{font-size:11px;color:var(--muted);line-height:1.55;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{background:#0d1220;border:1px solid var(--line);border-radius:11px;padding:10px}.stat b{display:block;font-size:15px;font-variant-numeric:tabular-nums}.stat span{font-size:10px;color:var(--muted)}.footer{margin-top:22px;text-align:center;color:#68738a;font-size:10px}.footer a{color:#aeb8d0;text-decoration:none}@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 300px;gap:14px}.stage-card{padding:12px}}@media(max-width:720px){.app{padding:16px 12px 28px}.top{margin-bottom:16px}.layout{grid-template-columns:1fr}.stage-card{padding:10px}.stage-wrap{width:min(100%,390px)}.side{grid-template-columns:1fr 1fr}.panel{padding:14px}.panel:last-child{grid-column:1/-1}}@media(max-width:430px){.side{grid-template-columns:1fr}.panel:last-child{grid-column:auto}.brand p{font-size:10px}.version{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="brand-mark">S</div><div><h1>Satisfying Generator</h1><p>2D physics · Ring breaker · Video creator</p></div></div><div class="top-right"><span class="version">BETA 0.1</span></div></header>
+<main class="layout">
+<section class="stage-card">
+<div class="stage-head"><h2>Предпросмотр анимации</h2><span>VERTICAL · 9:16</span></div>
+<div class="stage-wrap"><canvas id="scene" width="540" height="960" aria-label="Предпросмотр физической анимации"></canvas><div class="stage-hint">LIVE PREVIEW</div><div class="watermark" id="watermark"></div></div>
+<div class="transport"><button class="btn primary" id="toggle">Пауза</button><button class="btn" id="restart">Перезапустить</button><button class="btn" id="random">Случайный стиль</button><button class="btn record" id="record">Записать видео</button></div>
+<div class="stats"><div class="stat"><b id="statRings">0</b><span>Кольца пройдено</span></div><div class="stat"><b id="statSpeed">0</b><span>Скорость</span></div><div class="stat"><b id="statTime">00:00</b><span>Время записи</span></div></div>
+</section>
+<aside class="side">
+<section class="panel"><h3>Физика</h3>
+<div class="control"><div class="control-top"><label for="gravity">Гравитация</label><span class="value" id="gravityVal">0.18</span></div><input class="range" id="gravity" type="range" min="0" max="0.6" step=".01" value=".18"></div>
+<div class="control"><div class="control-top"><label for="speed">Начальная скорость</label><span class="value" id="speedVal">7.0</span></div><input class="range" id="speed" type="range" min="2" max="16" step=".5" value="7"></div>
+<div class="control"><div class="control-top"><label for="bounce">Упругость</label><span class="value" id="bounceVal">0.88</span></div><input class="range" id="bounce" type="range" min=".5" max="1.08" step=".01" value=".88"></div>
+<div class="control"><div class="control-top"><label for="spin">Вращение колец</label><span class="value" id="spinVal">0.45</span></div><input class="range" id="spin" type="range" min="0" max="2" step=".05" value=".45"></div>
+</section>
+<section class="panel"><h3>Кольца и шарик</h3>
+<div class="control"><div class="control-top"><label for="count">Количество колец</label><span class="value" id="countVal">8</span></div><input class="range" id="count" type="range" min="3" max="15" step="1" value="8"></div>
+<div class="control"><div class="control-top"><label for="gap">Размер отверстия</label><span class="value" id="gapVal">42°</span></div><input class="range" id="gap" type="range" min="18" max="100" step="1" value="42"></div>
+<div class="control"><div class="control-top"><label for="ballSize">Размер шарика</label><span class="value" id="ballSizeVal">10</span></div><input class="range" id="ballSize" type="range" min="5" max="20" step="1" value="10"></div>
+<div class="control"><div class="control-top"><label for="trail">След шарика</label><span class="value" id="trailVal">65%</span></div><input class="range" id="trail" type="range" min="0" max="100" step="5" value="65"></div>
+</section>
+<section class="panel"><h3>Внешний вид</h3>
+<div class="control"><div class="control-top"><label>Цветовая палитра</label></div><div class="colors" id="palettes">
+<button class="swatch active" data-palette="neon" style="background:linear-gradient(135deg,#a78bfa,#67e8f9,#fb7185)"></button>
+<button class="swatch" data-palette="sunset" style="background:linear-gradient(135deg,#fb7185,#f59e0b,#facc15)"></button>
+<button class="swatch" data-palette="ocean" style="background:linear-gradient(135deg,#38bdf8,#2dd4bf,#818cf8)"></button>
+<button class="swatch" data-palette="lime" style="background:linear-gradient(135deg,#bef264,#4ade80,#22d3ee)"></button>
+<button class="swatch" data-palette="mono" style="background:linear-gradient(135deg,#fff,#a1a1aa,#52525b)"></button>
+</div></div>
+<div class="control"><div class="control-top"><label for="background">Фон</label></div><select class="select" id="background"><option value="#080a12">Почти чёрный</option><option value="#111827">Графитовый</option><option value="#101326">Ночной синий</option><option value="#f4f1ec">Светлый</option><option value="#071b18">Тёмно-зелёный</option></select></div>
+<label class="toggle-row">Частицы при разрушении <input id="particles" type="checkbox" checked></label>
+<label class="toggle-row">Свечение объектов <input id="glow" type="checkbox" checked></label>
+</section>
+<section class="panel"><h3>Экспорт</h3><p class="help">Запись идёт прямо из Canvas в браузере. Видео сохраняется в WebM. Для Shorts используй вертикальный формат 9:16. Водяной знак автоматически берётся из домена текущего сайта.</p></section>
+</aside>
+</main>
+<footer class="footer">SATISFYING GENERATOR · <span id="footerDomain"></span></footer>
+</div>
+<script>
+(()=>{
+'use strict';
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d',{alpha:false});
+const W=canvas.width,H=canvas.height,CX=W/2,CY=H/2;
+const $=id=>document.getElementById(id);
+const domain=location.hostname&&location.hostname!=='localhost'?location.hostname:'tretiy1337.github.io';
+$('watermark').textContent=domain;$('footerDomain').textContent=domain;
+const palettes={neon:['#a78bfa','#67e8f9','#fb7185','#f0abfc','#818cf8'],sunset:['#fb7185','#f59e0b','#facc15','#f97316','#e879f9'],ocean:['#38bdf8','#2dd4bf','#818cf8','#22d3ee','#60a5fa'],lime:['#bef264','#4ade80','#22d3ee','#a3e635','#34d399'],mono:['#ffffff','#d4d4d8','#a1a1aa','#71717a','#e4e4e7']};
+let palette='neon',rings=[],particles=[],trail=[],ball={},running=true,passed=0,last=0,elapsed=0,recorder=null,chunks=[],recordStarted=0,recordTimer=null;
+const cfg=()=>({gravity:+$('gravity').value,speed:+$('speed').value,bounce:+$('bounce').value,spin:+$('spin').value,count:+$('count').value,gap:+$('gap').value*Math.PI/180,ballSize:+$('ballSize').value,trail:+$('trail').value/100,particles:$('particles').checked,glow:$('glow').checked,bg:$('background').value});
+const rand=(a,b)=>a+Math.random()*(b-a);
+function makeRings(){const c=cfg();rings=[];const maxR=Math.min(W,H)*.425;const minR=75;const step=(maxR-minR)/Math.max(1,c.count-1);for(let i=0;i<c.count;i++){rings.push({r:minR+i*step,angle:rand(0,Math.PI*2),dir:Math.random()<.5?-1:1,color:palettes[palette][i%palettes[palette].length],width:8,broken:false,flash:0});} }
+function reset(){const c=cfg();makeRings();particles=[];trail=[];passed=0;elapsed=0;ball={x:CX,y:CY,vx:rand(-1,1)*c.speed*.55,vy:-c.speed*.35,r:c.ballSize,spin:0};updateStats();}
+function burst(x,y,color){if(!cfg().particles)return;for(let i=0;i<24;i++){const a=rand(0,Math.PI*2),s=rand(1.2,5.5);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(24,52),max:52,color,size:rand(1.5,4)});}}
+function update(dt){const c=cfg(),sub=3,step=dt/sub;for(let n=0;n<sub;n++){ball.vy+=c.gravity*step*60;ball.x+=ball.vx*step*60;ball.y+=ball.vy*step*60;ball.spin+=.08*step*60;
+const dx=ball.x-CX,dy=ball.y-CY,dist=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
+for(const ring of rings){if(ring.broken)continue;ring.angle+=ring.dir*c.spin*.006*step*60;const diff=Math.atan2(Math.sin(ang-ring.angle),Math.cos(ang-ring.angle));const inGap=Math.abs(diff)<c.gap/2;
+if(dist+ball.r>=ring.r-ring.width/2&&dist-ball.r<=ring.r+ring.width/2){
+if(inGap){ring.broken=true;ring.flash=1;passed++;burst(ball.x,ball.y,ring.color);const nx=dx/(dist||1),ny=dy/(dist||1);ball.x+=nx*(ring.width+ball.r+2);ball.y+=ny*(ring.width+ball.r+2);break;}
+const nx=dx/(dist||1),ny=dy/(dist||1),dot=ball.vx*nx+ball.vy*ny;if(dot>0||dist<ring.r){ball.vx-=(1+c.bounce)*dot*nx;ball.vy-=(1+c.bounce)*dot*ny;ball.x=CX+nx*(ring.r-ball.r-ring.width/2-1);ball.y=CY+ny*(ring.r-ball.r-ring.width/2-1);burst(ball.x,ball.y,ring.color);}
+}}
+if(Math.abs(ball.x-CX)>W*.49){ball.vx*=-c.bounce;ball.x=Math.max(CX-W*.49,Math.min(CX+W*.49,ball.x));}
+if(Math.abs(ball.y-CY)>H*.49){ball.vy*=-c.bounce;ball.y=Math.max(CY-H*.49,Math.min(CY+H*.49,ball.y));}
+}
+trail.push({x:ball.x,y:ball.y});if(trail.length>36)trail.shift();
+for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life--;}particles=particles.filter(p=>p.life>0);
+if(rings.every(r=>r.broken)||passed>=c.count){reset();}
+updateStats();}
+function draw(){const c=cfg();ctx.fillStyle=c.bg;ctx.fillRect(0,0,W,H);
+if(c.trail>0){for(let i=0;i<trail.length;i++){const t=trail[i],alpha=(i/trail.length)*c.trail*.28;ctx.globalAlpha=alpha;ctx.fillStyle=palettes[palette][0];ctx.beginPath();ctx.arc(t.x,t.y,ball.r*(.25+i/trail.length*.7),0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;}
+for(const ring of rings){if(ring.broken)continue;const start=ring.angle+c.gap/2,end=ring.angle+Math.PI*2-c.gap/2;ctx.save();ctx.lineCap='round';ctx.lineWidth=ring.width;ctx.strokeStyle=ring.color;if(c.glow){ctx.shadowColor=ring.color;ctx.shadowBlur=18;}ctx.beginPath();ctx.arc(CX,CY,ring.r,start,end);ctx.stroke();ctx.restore();
+if(c.glow){ctx.save();ctx.globalAlpha=.18;ctx.strokeStyle=ring.color;ctx.lineWidth=ring.width*2.8;ctx.beginPath();ctx.arc(CX,CY,ring.r,start,end);ctx.stroke();ctx.restore();}}
+if(c.glow){ctx.save();ctx.shadowColor=palettes[palette][0];ctx.shadowBlur=28;}
+const grad=ctx.createRadialGradient(ball.x-ball.r*.35,ball.y-ball.r*.4,1,ball.x,ball.y,ball.r*1.35);grad.addColorStop(0,'#ffffff');grad.addColorStop(.22,palettes[palette][1]);grad.addColorStop(1,palettes[palette][0]);ctx.fillStyle=grad;ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();ctx.restore();
+for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
+}
+function frame(t){const dt=Math.min(.034,(t-last)/1000||.016);last=t;if(running){update(dt);elapsed+=dt;}draw();requestAnimationFrame(frame);}
+function updateStats(){$('statRings').textContent=passed;$('statSpeed').textContent=Math.hypot(ball.vx,ball.vy).toFixed(1);$('statTime').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(Math.floor(elapsed%60)).padStart(2,'0');}
+function syncLabels(){['gravity','speed','bounce','spin','count','gap','ballSize','trail'].forEach(id=>{const el=$(id),v=$(id+'Val');v.textContent=id==='gravity'?Number(el.value).toFixed(2):id==='speed'?Number(el.value).toFixed(1):id==='bounce'||id==='spin'?Number(el.value).toFixed(2):id==='gap'?el.value+'°':id==='trail'?el.value+'%':el.value;});}
+['gravity','speed','bounce','spin','count','gap','ballSize','trail'].forEach(id=>$(id).addEventListener('input',()=>{syncLabels();if(['count','gap','ballSize'].includes(id))reset();}));
+$('background').addEventListener('change',()=>{});
+$('toggle').addEventListener('click',()=>{running=!running;$('toggle').textContent=running?'Пауза':'Продолжить';});
+$('restart').addEventListener('click',reset);
+$('random').addEventListener('click',()=>{const keys=Object.keys(palettes);palette=keys[Math.floor(Math.random()*keys.length)];document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('active',b.dataset.palette===palette));$('background').value=['#080a12','#111827','#101326','#071b18'][Math.floor(Math.random()*4)];$('gap').value=Math.round(rand(25,75));$('spin').value=rand(.2,1.3).toFixed(2);syncLabels();reset();});
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{palette=b.dataset.palette;document.querySelectorAll('.swatch').forEach(x=>x.classList.toggle('active',x===b));reset();}));
+$('record').addEventListener('click',()=>{if(recorder&&recorder.state==='recording'){recorder.stop();return;}if(!canvas.captureStream||!window.MediaRecorder){alert('Запись видео не поддерживается этим браузером.');return;}const stream=canvas.captureStream(60);const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));try{recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='satisfying-generator-'+Date.now()+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);$('record').textContent='Записать видео';$('record').classList.remove('record');clearInterval(recordTimer);};recorder.start(250);recordStarted=Date.now();$('record').textContent='Остановить запись';recordTimer=setInterval(()=>{$('statTime').textContent=((Date.now()-recordStarted)/1000).toFixed(0)+' сек';},500);}catch(e){alert('Не удалось начать запись: '+e.message);}});
+canvas.addEventListener('pointerdown',e=>{const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*W,y=(e.clientY-rect.top)/rect.height*H;ball.vx+=(x-ball.x)*.018;ball.vy+=(y-ball.y)*.018;});
+syncLabels();reset();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
