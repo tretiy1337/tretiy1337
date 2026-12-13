@@ -41,7 +41,19 @@ function youtubeId(url){const host=url.hostname.toLowerCase().replace(/^www\./,'
 if(host==='youtu.be'){id=url.pathname.split('/').filter(Boolean)[0]||''}
 else if(['youtube.com','music.youtube.com','youtube-nocookie.com'].includes(host)){if(url.pathname==='/watch')id=url.searchParams.get('v')||'';else{const m=url.pathname.match(/^\/(?:shorts|embed|live|v)\/([\w-]{11})(?:\/|$)/);if(m)id=m[1]}}
 return /^[\w-]{11}$/.test(id)?id:null}
-download.addEventListener('click',async event=>{event.preventDefault();if(!currentFileUrl){message('Ссылка на скачивание не задана. Сначала открой прямую ссылку на видеофайл.',true);return}download.textContent='Скачиваем…';download.setAttribute('aria-disabled','true');try{const response=await fetch(currentFileUrl,{mode:'cors'});if(!response.ok)throw new Error('HTTP '+response.status);const blob=await response.blob();if(!blob.size)throw new Error('empty');const objectUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=objectUrl;a.download=currentFileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);message('Файл подготовлен. Если браузер не начал загрузку, проверь разрешение на скачивание.');}catch(error){message('Сервер не разрешил сайту получить файл для скачивания (часто это CORS). Попробуй прямую ссылку с другого источника или скачай файл на странице источника. Страница больше не будет просто прокручиваться вверх.',true)}finally{download.textContent='Скачать файл';download.removeAttribute('aria-disabled')}});
+download.addEventListener('click',event=>{
+event.preventDefault();
+if(!currentFileUrl){message('Сначала открой прямую ссылку на видеофайл. Для YouTube скачивание здесь недоступно.',true);return}
+const link=document.createElement('a');
+link.href=currentFileUrl;
+link.download=currentFileName;
+link.rel='noopener';
+link.style.display='none';
+document.body.appendChild(link);
+link.click();
+link.remove();
+message('Команда скачивания отправлена браузеру. Если вместо загрузки открылся видеоплеер, исходный сервер не разрешает скачивание напрямую. Для принудительной загрузки потребуется серверная часть.');
+});
 form.addEventListener('submit',event=>{event.preventDefault();reset();const raw=input.value.trim();let parsed;try{parsed=new URL(raw)}catch{message('Проверь ссылку. Нужен корректный URL.',true);return}
 if(!['http:','https:'].includes(parsed.protocol)){message('Разрешены только HTTP- и HTTPS-ссылки.',true);return}
 const id=youtubeId(parsed);
