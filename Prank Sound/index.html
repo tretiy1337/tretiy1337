@@ -45,7 +45,18 @@ audio{width:100%;margin-top:12px}
 .viewer{display:none;max-width:760px;margin:0 auto}
 .viewer-card{background:linear-gradient(180deg,#171d2d,#101521);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 20px 70px #0005}
 .image-play{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;border-radius:14px;overflow:hidden}.viewer-image{width:100%;max-height:65vh;object-fit:contain;display:block;border-radius:14px;background:#090d15}.play-indicator{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#111827cc;border:1px solid #ffffff66;color:#fff;font-size:27px;backdrop-filter:blur(12px);transition:transform .18s,opacity .18s}.image-play:hover .play-indicator{transform:translate(-50%,-50%) scale(1.08)}.image-play.is-playing .play-indicator{opacity:0}.image-play:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.viewer audio{margin-top:18px}
+.custom-player{margin-top:16px;padding:14px 15px;border:1px solid #343d55;border-radius:17px;background:linear-gradient(145deg,#20283aee,#111725ee);box-shadow:inset 0 1px #ffffff0c,0 12px 30px #0003;backdrop-filter:blur(18px)}
+.player-main{display:flex;align-items:center;gap:12px}
+.player-toggle{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:linear-gradient(145deg,#c1afff,#8868ee);color:#171126;font-size:18px;border:0;box-shadow:0 5px 18px #9a7aff33}
+.player-meta{flex:1;min-width:0}
+.player-title{font-size:13px;font-weight:750;letter-spacing:.1px}
+.player-subtitle{font-size:11px;color:var(--muted);margin-top:2px}
+.player-timeline{display:flex;align-items:center;gap:10px;margin-top:12px}
+.player-time{font-variant-numeric:tabular-nums;color:#aeb7ca;font-size:11px;min-width:36px}
+.player-seek{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:5px;border-radius:99px;background:linear-gradient(90deg,#ad96ff 0%,#ad96ff var(--progress,0%),#3a4358 var(--progress,0%),#3a4358 100%);outline:none;cursor:pointer}
+.player-seek::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#f5f1ff;border:2px solid #a58aff;box-shadow:0 0 0 4px #a58aff22}
+.player-seek::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#f5f1ff;border:2px solid #a58aff;box-shadow:0 0 0 4px #a58aff22}
+.player-toggle:focus-visible,.player-seek:focus-visible{outline:2px solid #d5caff;outline-offset:3px}
 .viewer-caption{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0}
 .back{display:inline-block;margin-top:17px;color:#c8baff;text-decoration:none;font-size:13px}
 footer{text-align:center;color:#727b90;font-size:12px;margin-top:24px}
@@ -106,6 +117,17 @@ footer{text-align:center;color:#727b90;font-size:12px;margin-top:24px}
 <div class="viewer-card">
 <button class="image-play" id="imagePlay" type="button" aria-label="Воспроизвести звук" title="Нажми на изображение, чтобы воспроизвести звук"><img class="viewer-image" id="viewerImage" alt="Нажми, чтобы воспроизвести звук"><span class="play-indicator" id="playIndicator">▶</span></button>
 <audio id="viewerAudio" preload="metadata"></audio>
+<div class="custom-player" id="customPlayer">
+ <div class="player-main">
+  <button class="player-toggle" id="playerToggle" type="button" aria-label="Воспроизвести">▶</button>
+  <div class="player-meta"><div class="player-title">Prank Sound</div><div class="player-subtitle" id="playerState">Готов к воспроизведению</div></div>
+ </div>
+ <div class="player-timeline">
+  <span class="player-time" id="playerCurrent">0:00</span>
+  <input class="player-seek" id="playerSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Позиция воспроизведения">
+  <span class="player-time" id="playerDuration">0:00</span>
+ </div>
+</div>
 <p class="viewer-caption">Создано в Prank Sound</p>
 </div>
 <a class="back" href="./">Создать свою страницу</a>
@@ -128,7 +150,7 @@ function convertMyInstants(value){
  if(media)return 'https://www.myinstants.com'+u.pathname;
  const page=u.pathname.match(/^\/(?:[a-z]{2}\/)?instant\/([^/]+)\/?$/i);
  if(!page)return null;
- const slug=decodeURIComponent(page[1]);
+ const slug=decodeURIComponent(page[1]).replace(/-\\d+$/,'');
  return 'https://www.myinstants.com/media/sounds/'+encodeURIComponent(slug)+'.mp3';
 }
 function refreshCreate(){ $('createPage').disabled=!(mp3Url&&imageUrl); }
@@ -196,17 +218,43 @@ function showSharedPage(){
  $('viewerImage').src=image.href;
  $('viewerAudio').src=sound.href;
  const playImage=$('imagePlay'), audio=$('viewerAudio'), indicator=$('playIndicator');
- playImage.addEventListener('click',async()=>{
+ const toggle=$('playerToggle'), seek=$('playerSeek'), current=$('playerCurrent'), duration=$('playerDuration'), state=$('playerState');
+ const formatTime=value=>{if(!Number.isFinite(value)||value<0)return '0:00';const m=Math.floor(value/60),s=Math.floor(value%60);return m+':'+String(s).padStart(2,'0')};
+ const syncPlayer=()=>{
+  const total=Number.isFinite(audio.duration)?audio.duration:0;
+  const progress=total?audio.currentTime/total*100:0;
+  seek.value=String(Math.round(progress*10));
+  seek.style.setProperty('--progress',progress+'%');
+  current.textContent=formatTime(audio.currentTime);
+  duration.textContent=formatTime(total);
+ };
+ const syncPlayback=()=>{
+  const playing=!audio.paused&&!audio.ended;
+  toggle.textContent=playing?'Ⅱ':'▶';
+  toggle.setAttribute('aria-label',playing?'Пауза':'Воспроизвести');
+  playImage.classList.toggle('is-playing',playing);
+  indicator.textContent=playing?'Ⅱ':'▶';
+  state.textContent=playing?'Сейчас воспроизводится':audio.ended?'Воспроизведение завершено':'Готов к воспроизведению';
+ };
+ const togglePlayback=async()=>{
   if(audio.paused){
-   try{await audio.play();playImage.classList.add('is-playing');indicator.textContent='Ⅱ';}
-   catch(error){indicator.textContent='▶';playImage.classList.remove('is-playing');}
-  }else{
-   audio.pause();playImage.classList.remove('is-playing');indicator.textContent='▶';
-  }
+   try{await audio.play()}catch(error){state.textContent='Не удалось загрузить звук';syncPlayback()}
+  }else audio.pause();
+ };
+ playImage.addEventListener('click',togglePlayback);
+ toggle.addEventListener('click',togglePlayback);
+ seek.addEventListener('input',()=>{
+  if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number(seek.value)/1000*audio.duration;
+  syncPlayer();
  });
- audio.addEventListener('ended',()=>{playImage.classList.remove('is-playing');indicator.textContent='▶';});
- audio.addEventListener('pause',()=>{playImage.classList.remove('is-playing');indicator.textContent='▶';});
- audio.addEventListener('play',()=>{playImage.classList.add('is-playing');indicator.textContent='Ⅱ';});
+ audio.addEventListener('loadedmetadata',syncPlayer);
+ audio.addEventListener('durationchange',syncPlayer);
+ audio.addEventListener('timeupdate',syncPlayer);
+ audio.addEventListener('play',syncPlayback);
+ audio.addEventListener('pause',syncPlayback);
+ audio.addEventListener('ended',()=>{syncPlayback();syncPlayer()});
+ syncPlayer();
+ syncPlayback();
  document.title='Prank Sound';
 }
 showSharedPage();
