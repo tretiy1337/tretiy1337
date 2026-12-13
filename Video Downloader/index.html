@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="TRETIY1337 Video Downloader — загрузка видео по прямой ссылке. Без рекламы и перенаправлений.">
+<title>Video Downloader — TRETIY1337</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:rgba(22,27,42,.76);--line:rgba(255,255,255,.1);--muted:#9ba5ba;--text:#f4f6fb;--accent:#8b7cff;--accent2:#5ed6c2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 0%,rgba(107,91,255,.2),transparent 42%),radial-gradient(ellipse at 90% 85%,rgba(61,205,185,.1),transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{width:min(1080px,calc(100% - 36px));margin:0 auto;padding:25px 0;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.03em}.logo{width:37px;height:37px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#8b7cff,#4d43a8);display:grid;place-items:center;box-shadow:0 8px 30px #7162ff44}.logo svg{width:20px}.version{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:30px;padding:5px 10px}
+main{width:min(760px,calc(100% - 36px));margin:auto; padding:54px 0 80px}.eyebrow{color:var(--accent2);font-size:12px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;text-align:center}.hero h1{font-size:clamp(35px,7vw,58px);line-height:1.04;letter-spacing:-.065em;text-align:center;margin:14px 0}.hero p{color:var(--muted);text-align:center;max-width:530px;margin:0 auto 34px;font-size:16px}
+.panel{padding:22px;border:1px solid var(--line);border-radius:25px;background:var(--panel);backdrop-filter:blur(24px);box-shadow:0 24px 80px #0005}.input-wrap{display:flex;gap:10px;padding:7px;background:#0b0e18;border:1px solid var(--line);border-radius:16px}.input-wrap input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:11px 12px;font:inherit}.input-wrap input::placeholder{color:#69738a}.btn{border:0;border-radius:12px;background:linear-gradient(135deg,#9183ff,#6d5be8);color:white;padding:12px 19px;font:700 14px inherit;cursor:pointer;white-space:nowrap;transition:transform .18s,filter .18s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.hint{font-size:12px;color:var(--muted);margin:13px 5px 0}.status{display:none;margin-top:18px;padding:13px 15px;border-radius:13px;background:#ffffff09;border:1px solid var(--line);color:var(--muted);overflow-wrap:anywhere}.status.show{display:block}.status.error{color:#ffaaa9;border-color:#ff777744}.result{display:none;margin-top:18px}.result.show{display:block}.result video{width:100%;max-height:390px;background:#050609;border-radius:15px;border:1px solid var(--line)}.result-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:13px;flex-wrap:wrap}.filename{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.download{display:inline-flex;text-decoration:none}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.info article{border:1px solid var(--line);border-radius:16px;padding:15px;background:#ffffff06}.info b{display:block;font-size:13px;margin-bottom:4px}.info span{display:block;color:var(--muted);font-size:12px}
+footer{margin-top:auto;text-align:center;padding:22px;color:#687187;font-size:12px}footer a{color:#a99fff;text-decoration:none}
+@media(max-width:560px){header{padding:18px 0}main{padding:42px 0 60px}.panel{padding:15px}.input-wrap{flex-direction:column}.input-wrap .btn{width:100%}.info{grid-template-columns:1fr}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg></div><span>TRETIY1337</span></div><span class="version">VIDEO DOWNLOADER · v1.0</span></header>
+<main>
+<section class="hero"><div class="eyebrow">Просто. Чисто. Без рекламы.</div><h1>Скачать видео<br>без лишнего.</h1><p>Вставь прямую ссылку на видеофайл, чтобы открыть предпросмотр и сохранить его на устройство.</p></section>
+<section class="panel" aria-label="Загрузка видео">
+<form id="form"><div class="input-wrap"><input id="url" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com/video.mp4" aria-label="Прямая ссылка на видео" required><button class="btn" id="submit" type="submit">Проверить ссылку</button></div></form>
+<p class="hint">Первая версия поддерживает прямые ссылки на MP4, WebM и Ogg. Ссылки на страницы YouTube и других платформ пока не обрабатываются.</p>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="result" id="result"><video id="preview" controls playsinline preload="metadata"></video><div class="result-actions"><span class="filename" id="filename">Видео готово к просмотру</span><a class="btn download" id="download" href="#" download>Скачать файл</a></div></div>
+</section>
+<section class="info" aria-label="О сервисе"><article><b>Без рекламы</b><span>Никаких баннеров, попапов и рекламных редиректов.</span></article><article><b>Без аккаунта</b><span>Не нужно регистрироваться или передавать личные данные.</span></article><article><b>Прямые ссылки</b><span>Файл загружается непосредственно с исходного сервера.</span></article></section>
+</main>
+<footer>© 2026 TRETIY1337 · <a href="https://tretiy1337.ru" target="_blank" rel="noopener noreferrer">tretiy1337.ru</a></footer>
+<script>
+(()=>{'use strict';
+const form=document.getElementById('form'),input=document.getElementById('url'),status=document.getElementById('status'),result=document.getElementById('result'),preview=document.getElementById('preview'),download=document.getElementById('download'),filename=document.getElementById('filename'),button=document.getElementById('submit');
+const allowed=/\.(mp4|webm|ogv|ogg)(?:$|[?#])/i;
+function message(text,error=false){status.textContent=text;status.className='status show'+(error?' error':'')}
+function safeName(url){try{let name=decodeURIComponent(new URL(url).pathname.split('/').pop()||'video');return name.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,100)||'video'}catch{return'video'}}
+form.addEventListener('submit',event=>{event.preventDefault();result.classList.remove('show');preview.removeAttribute('src');preview.load();const raw=input.value.trim();let parsed;try{parsed=new URL(raw)}catch{message('Проверь ссылку. Нужен корректный URL.',true);return}
+if(!['http:','https:'].includes(parsed.protocol)){message('Разрешены только HTTP- и HTTPS-ссылки.',true);return}
+if(!allowed.test(parsed.pathname+parsed.search)){message('Похоже, это ссылка на страницу, а не на видеофайл. Нужна прямая ссылка с расширением MP4, WebM или Ogg.',true);return}
+button.disabled=true;button.textContent='Проверяем…';message('Проверяем, доступен ли видеофайл…');
+preview.src=parsed.href;download.href=parsed.href;download.download=safeName(parsed.href);filename.textContent=safeName(parsed.href);
+const done=()=>{button.disabled=false;button.textContent='Проверить ссылку';result.classList.add('show');message('Видео открывается. Можно посмотреть его или скачать. Если загрузка не начинается, это может быть ограничение исходного сервера.');};
+const fail=()=>{button.disabled=false;button.textContent='Проверить ссылку';result.classList.remove('show');message('Не удалось открыть видео. Проверь ссылку или доступность файла. Сервер может блокировать воспроизведение с другого сайта.',true);};
+preview.addEventListener('loadedmetadata',done,{once:true});preview.addEventListener('error',fail,{once:true});preview.load();
+});
+})();
+</script>
+</body>
+</html>
