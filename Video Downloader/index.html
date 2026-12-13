@@ -41,18 +41,41 @@ function youtubeId(url){const host=url.hostname.toLowerCase().replace(/^www\./,'
 if(host==='youtu.be'){id=url.pathname.split('/').filter(Boolean)[0]||''}
 else if(['youtube.com','music.youtube.com','youtube-nocookie.com'].includes(host)){if(url.pathname==='/watch')id=url.searchParams.get('v')||'';else{const m=url.pathname.match(/^\/(?:shorts|embed|live|v)\/([\w-]{11})(?:\/|$)/);if(m)id=m[1]}}
 return /^[\w-]{11}$/.test(id)?id:null}
-download.addEventListener('click',event=>{
+download.addEventListener('click',async event=>{
 event.preventDefault();
 if(!currentFileUrl){message('Сначала открой прямую ссылку на видеофайл. Для YouTube скачивание здесь недоступно.',true);return}
+download.disabled=true;
+const originalLabel=download.textContent;
+download.textContent='Загружаем…';
+message('Получаем видеофайл. Не закрывай страницу…');
+try{
+const response=await fetch(currentFileUrl,{mode:'cors',credentials:'omit'});
+if(!response.ok)throw new Error('HTTP '+response.status);
+const blob=await response.blob();
+if(!blob.size)throw new Error('Пустой файл');
+const objectUrl=URL.createObjectURL(blob);
 const link=document.createElement('a');
-link.href=currentFileUrl;
+link.href=objectUrl;
 link.download=currentFileName;
-link.rel='noopener';
 link.style.display='none';
 document.body.appendChild(link);
 link.click();
 link.remove();
-message('Команда скачивания отправлена браузеру. Если вместо загрузки открылся видеоплеер, исходный сервер не разрешает скачивание напрямую. Для принудительной загрузки потребуется серверная часть.');
+setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+message('Файл получен. Браузер должен сохранить его в загрузки. На iPhone/iPad при открытии файла используй меню «Поделиться» → «Сохранить в Файлы».');
+}catch(error){
+const link=document.createElement('a');
+link.href=currentFileUrl;
+link.target='_blank';
+link.rel='noopener noreferrer';
+document.body.appendChild(link);
+link.click();
+link.remove();
+message('Сервер видео запретил сайту получить файл напрямую (часто это CORS). Открыли исходный адрес в новой вкладке. Если там доступно меню загрузки, сохрани видео оттуда.',true);
+}finally{
+download.disabled=false;
+download.textContent=originalLabel;
+}
 });
 form.addEventListener('submit',event=>{event.preventDefault();reset();const raw=input.value.trim();let parsed;try{parsed=new URL(raw)}catch{message('Проверь ссылку. Нужен корректный URL.',true);return}
 if(!['http:','https:'].includes(parsed.protocol)){message('Разрешены только HTTP- и HTTPS-ссылки.',true);return}
