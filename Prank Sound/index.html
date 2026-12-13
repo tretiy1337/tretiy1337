@@ -44,7 +44,7 @@ audio{width:100%;margin-top:12px}
 .sharebox input{margin-top:8px}
 .viewer{display:none;max-width:760px;margin:0 auto}
 .viewer-card{background:linear-gradient(180deg,#171d2d,#101521);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 20px 70px #0005}
-.viewer-image{width:100%;max-height:65vh;object-fit:contain;display:block;border-radius:14px;background:#090d15}
+.image-play{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;border-radius:14px;overflow:hidden}.viewer-image{width:100%;max-height:65vh;object-fit:contain;display:block;border-radius:14px;background:#090d15}.play-indicator{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#111827cc;border:1px solid #ffffff66;color:#fff;font-size:27px;backdrop-filter:blur(12px);transition:transform .18s,opacity .18s}.image-play:hover .play-indicator{transform:translate(-50%,-50%) scale(1.08)}.image-play.is-playing .play-indicator{opacity:0}.image-play:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .viewer audio{margin-top:18px}
 .viewer-caption{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0}
 .back{display:inline-block;margin-top:17px;color:#c8baff;text-decoration:none;font-size:13px}
@@ -104,8 +104,8 @@ footer{text-align:center;color:#727b90;font-size:12px;margin-top:24px}
 
 <section class="viewer" id="viewer">
 <div class="viewer-card">
-<img class="viewer-image" id="viewerImage" alt="Изображение">
-<audio id="viewerAudio" controls preload="metadata"></audio>
+<button class="image-play" id="imagePlay" type="button" aria-label="Воспроизвести звук" title="Нажми на изображение, чтобы воспроизвести звук"><img class="viewer-image" id="viewerImage" alt="Нажми, чтобы воспроизвести звук"><span class="play-indicator" id="playIndicator">▶</span></button>
+<audio id="viewerAudio" preload="metadata"></audio>
 <p class="viewer-caption">Создано в Prank Sound</p>
 </div>
 <a class="back" href="./">Создать свою страницу</a>
@@ -195,6 +195,18 @@ function showSharedPage(){
  viewer.style.display='block';
  $('viewerImage').src=image.href;
  $('viewerAudio').src=sound.href;
+ const playImage=$('imagePlay'), audio=$('viewerAudio'), indicator=$('playIndicator');
+ playImage.addEventListener('click',async()=>{
+  if(audio.paused){
+   try{await audio.play();playImage.classList.add('is-playing');indicator.textContent='Ⅱ';}
+   catch(error){indicator.textContent='▶';playImage.classList.remove('is-playing');}
+  }else{
+   audio.pause();playImage.classList.remove('is-playing');indicator.textContent='▶';
+  }
+ });
+ audio.addEventListener('ended',()=>{playImage.classList.remove('is-playing');indicator.textContent='▶';});
+ audio.addEventListener('pause',()=>{playImage.classList.remove('is-playing');indicator.textContent='▶';});
+ audio.addEventListener('play',()=>{playImage.classList.add('is-playing');indicator.textContent='Ⅱ';});
  document.title='Prank Sound';
 }
 showSharedPage();
