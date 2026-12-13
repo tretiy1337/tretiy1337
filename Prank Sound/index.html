@@ -6,91 +6,198 @@
 <meta name="theme-color" content="#090b12">
 <title>Prank Sound</title>
 <style>
-:root{color-scheme:dark;--bg:#090b12;--panel:#121622;--line:#252c3d;--muted:#929bb0;--text:#f4f6fb;--accent:#a78bfa;--accent2:#7c5ce7}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#292044 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:42px 0 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#b9a2ff,#7754df);color:#100c1e;font-size:20px;font-weight:900}.version{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 10px}
-h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.8px;line-height:1.08;margin:0 0 10px}.intro{color:var(--muted);margin:0 0 28px;max-width:650px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.panel{background:linear-gradient(180deg,#151a29,#10141f);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0;box-shadow:0 16px 55px #0003}.panel h2{font-size:16px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}.browser{height:560px;border:1px solid #30384c;border-radius:13px;overflow:hidden;background:#fff}.browser iframe{width:100%;height:100%;border:0;background:#fff}.field-label{display:block;color:#c4cadd;font-size:13px;margin:0 0 8px}input{width:100%;min-width:0;background:#0b0f18;border:1px solid #30384c;border-radius:11px;padding:13px 14px;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a78bfa22}.actions{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap}button,.open-link{border:0;border-radius:11px;padding:11px 15px;font:650 13px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}.primary{background:linear-gradient(135deg,#b6a0ff,#8c6cf0);color:#130e22}.secondary{background:#242b3b;color:#e5e9f4;border:1px solid #343d52}.result{margin-top:20px;padding:15px;background:#0b101a;border:1px solid #2b3447;border-radius:13px}.result-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}.result-head strong{font-size:13px}.status{font-size:11px;color:#a8e6c1}.url{font-size:12px;color:#c5b7ff;overflow-wrap:anywhere;min-height:36px}.audio{width:100%;margin-top:13px;height:38px}.hint{font-size:12px;color:var(--muted);margin:15px 0 0}.notice{margin-top:16px;padding:12px 13px;border-radius:12px;background:#211d31;border:1px solid #40365c;color:#cfc5ef;font-size:12px}.empty{color:var(--muted);font-size:13px}.foot{margin-top:22px;color:#727b90;font-size:12px;text-align:center}
-@media(max-width:800px){main{padding-top:25px}.layout{grid-template-columns:1fr}.browser{height:470px}.panel{padding:16px}.top{margin-bottom:22px}}
+:root{color-scheme:dark;--bg:#090b12;--panel:#141a29;--line:#2a3348;--muted:#929bb0;--text:#f4f6fb;--accent:#ad96ff;--accent2:#8060e8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#292044 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:34px 0 55px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.5px}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#c1afff,#7956df);color:#100c1e;font-size:20px;font-weight:900}
+.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font-size:12px}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.7px;line-height:1.08;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 25px;max-width:680px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.panel{background:linear-gradient(180deg,#171d2d,#101521);border:1px solid var(--line);border-radius:19px;padding:19px;min-width:0;box-shadow:0 16px 55px #0003}
+.panel h2{font-size:16px;margin:0 0 5px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 15px}
+.browser{height:470px;border:1px solid #30384c;border-radius:12px;overflow:hidden;background:#fff}
+iframe{width:100%;height:100%;border:0;background:#fff}
+.field{margin-top:15px}
+label{display:block;color:#c7cde0;font-size:13px;margin:0 0 7px}
+input{width:100%;min-width:0;background:#0b0f18;border:1px solid #30384c;border-radius:11px;padding:13px 14px;color:var(--text);font:inherit;outline:none}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a78bfa22}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
+button,.button-link{border:0;border-radius:11px;padding:11px 15px;font:650 13px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.primary{background:linear-gradient(135deg,#b6a0ff,#8c6cf0);color:#130e22}
+.secondary{background:#242b3b;color:#e5e9f4;border:1px solid #343d52}
+button:disabled{opacity:.4;cursor:not-allowed}
+.note{margin-top:13px;padding:12px 13px;border-radius:12px;background:#211d31;border:1px solid #40365c;color:#cfc5ef;font-size:12px}
+.status{font-size:12px;color:#a8e6c1;margin-top:10px;min-height:18px}
+.result{margin-top:17px;padding:14px;background:#0b101a;border:1px solid #2b3447;border-radius:13px}
+.result-title{font-size:13px;font-weight:700;margin-bottom:7px}
+.url{font-size:12px;color:#c5b7ff;overflow-wrap:anywhere;min-height:20px}
+audio{width:100%;margin-top:12px}
+.preview{margin-top:17px;display:none}
+.preview img{display:block;width:100%;max-height:300px;object-fit:contain;background:#090d15;border-radius:13px;border:1px solid var(--line)}
+.preview audio{margin-top:12px}
+.sharebox{margin-top:18px;padding:15px;border:1px solid #39415a;background:#111827;border-radius:14px;display:none}
+.sharebox input{margin-top:8px}
+.viewer{display:none;max-width:760px;margin:0 auto}
+.viewer-card{background:linear-gradient(180deg,#171d2d,#101521);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 20px 70px #0005}
+.viewer-image{width:100%;max-height:65vh;object-fit:contain;display:block;border-radius:14px;background:#090d15}
+.viewer audio{margin-top:18px}
+.viewer-caption{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0}
+.back{display:inline-block;margin-top:17px;color:#c8baff;text-decoration:none;font-size:13px}
+footer{text-align:center;color:#727b90;font-size:12px;margin-top:24px}
+@media(max-width:820px){main{padding-top:23px}.grid{grid-template-columns:1fr}.browser{height:410px}.panel{padding:15px}}
 </style>
 </head>
 <body>
 <main>
-<header class="top"><div class="brand"><div class="logo">P</div>Prank Sound</div><span class="version">Preview 0.1</span></header>
-<h1>Найди звук.<br>Запусти пранк.</h1>
-<p class="intro">Выбери эффект на MyInstants, вставь ссылку на его страницу и получи прямую ссылку на MP3.</p>
-<div class="layout">
+<header><div class="brand"><div class="logo">P</div>Prank Sound</div><span class="pill">Sound page creator</span></header>
+
+<section id="builder">
+<h1>Создай свою страницу<br>со звуком</h1>
+<p class="lead">Выбери звук на MyInstants, добавь изображение и получи отдельную ссылку на готовую страницу.</p>
+<div class="grid">
 <section class="panel">
-<h2>Каталог звуков</h2><p class="sub">Открой MyInstants и найди нужный звук.</p>
-<div class="browser"><iframe id="myinstants-frame" src="https://www.myinstants.com/" title="Каталог звуков MyInstants" loading="eager" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<div class="notice" id="frame-address" aria-live="polite">Адрес iframe: ожидаю загрузку MyInstants…</div><p class="hint">Если браузер разрешит прочитать адрес страницы внутри iframe, ссылка /instant/ автоматически попадёт в преобразователь.</p>
-<a class="open-link secondary" style="margin-top:10px" href="https://www.myinstants.com/" target="_blank" rel="noopener">Открыть MyInstants</a>
+<h2>1. Найди звук на MyInstants</h2>
+<p class="sub">Официальный каталог откроется прямо здесь. Найди нужный звук и скопируй ссылку на его страницу.</p>
+<div class="browser"><iframe src="https://www.myinstants.com/" title="Официальный сайт MyInstants" loading="eager" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="actions"><a class="button-link secondary" href="https://www.myinstants.com/" target="_blank" rel="noopener">Открыть MyInstants отдельно</a></div>
+<div class="note">На странице выбранного звука нажми «Copy link» или скопируй адрес страницы из адресной строки. Затем вставь его в поле справа.</div>
 </section>
+
 <section class="panel">
-<h2>Преобразователь ссылки</h2><p class="sub">Вставь адрес страницы выбранного звука.</p>
-<label class="field-label" for="source">Ссылка MyInstants</label>
-<input id="source" type="url" autocomplete="off" placeholder="https://www.myinstants.com/instant/название-12345/">
-<div class="actions"><button class="primary" id="convert">Получить MP3</button><button class="secondary" id="clear">Очистить</button></div>
-<div class="result" aria-live="polite">
-<div class="result-head"><strong>Прямая ссылка</strong><span class="status" id="status">Ожидание ссылки</span></div>
-<div class="url" id="output">Здесь появится адрес MP3.</div>
-<div class="actions"><button class="secondary" id="copy" disabled>Скопировать</button><a class="open-link secondary" id="open" href="#" target="_blank" rel="noopener" hidden>Открыть MP3</a></div>
-<audio class="audio" id="player" controls preload="none" hidden></audio>
+<h2>2. Добавь звук и изображение</h2>
+<p class="sub">Сначала ссылка на страницу MyInstants, затем прямая ссылка на картинку.</p>
+<div class="field">
+<label for="soundSource">Ссылка на звук MyInstants</label>
+<input id="soundSource" type="url" placeholder="https://www.myinstants.com/instant/..." autocomplete="url">
+<div class="actions"><button class="primary" id="convert">Получить MP3</button></div>
+<div class="status" id="soundStatus" aria-live="polite"></div>
 </div>
-<div class="notice" id="frame-help">Для автоматического получения URL установи userscript через Tampermonkey: <a href="https://raw.githubusercontent.com/tretiy1337/tretiy1337/main/Prank%20Sound/prank-sound.user.js" target="_blank" rel="noopener" style="color:#d4c8ff">Установить Prank Sound URL Bridge</a>. После установки обнови эту страницу и MyInstants.</div>
+<div class="result">
+<div class="result-title">Прямая MP3-ссылка</div>
+<div class="url" id="mp3Output">Пока не получена.</div>
+<audio id="soundPreview" controls preload="none" hidden></audio>
+</div>
+<div class="field">
+<label for="imageSource">Прямая ссылка на изображение</label>
+<input id="imageSource" type="url" placeholder="https://example.com/image.jpg" autocomplete="url">
+<div class="actions"><button class="secondary" id="previewButton">Предпросмотр</button></div>
+<div class="status" id="imageStatus" aria-live="polite"></div>
+</div>
+<div class="preview" id="preview">
+<img id="previewImage" alt="Предпросмотр изображения">
+<audio id="previewAudio" controls preload="none"></audio>
+</div>
+<div class="actions"><button class="primary" id="createPage" disabled>Создать страницу</button></div>
+<div class="sharebox" id="shareBox">
+<div class="result-title">Твоя страница готова</div>
+<div class="url" id="shareUrl"></div>
+<div class="actions"><button class="secondary" id="copyPage">Скопировать ссылку</button><a class="button-link secondary" id="openPage" target="_blank" rel="noopener">Открыть страницу</a></div>
+</div>
 </section>
 </div>
-<div class="foot">Prank Sound · Первый прототип</div>
+</section>
+
+<section class="viewer" id="viewer">
+<div class="viewer-card">
+<img class="viewer-image" id="viewerImage" alt="Изображение">
+<audio id="viewerAudio" controls preload="metadata"></audio>
+<p class="viewer-caption">Создано в Prank Sound</p>
+</div>
+<a class="back" href="./">Создать свою страницу</a>
+</section>
+<footer>Prank Sound</footer>
 </main>
 <script>
-(()=> {
-const source=document.getElementById('source'), output=document.getElementById('output'), status=document.getElementById('status'), copy=document.getElementById('copy'), open=document.getElementById('open'), player=document.getElementById('player');
-const frame=document.getElementById('myinstants-frame'), frameAddress=document.getElementById('frame-address'), frameHelp=document.getElementById('frame-help');
-let current='';
-function convertMyInstantsUrl(value){
-  let parsed;
-  try{parsed=new URL(value.trim())}catch{return null}
-  if(!/(^|\.)myinstants\.com$/i.test(parsed.hostname))return null;
-  const match=parsed.pathname.match(/^\/(?:[a-z]{2}\/)?instant\/([^/]+)\/?$/i);
-  if(!match)return null;
-  const slug=decodeURIComponent(match[1]).replace(/-\d+$/,'');
-  if(!slug)return null;
-  return 'https://www.myinstants.com/media/sounds/'+encodeURIComponent(slug)+'.mp3';
+(()=>{
+const $=id=>document.getElementById(id);
+const builder=$('builder'),viewer=$('viewer');
+let mp3Url='',imageUrl='';
+
+function safeHttpUrl(value){
+ try{const u=new URL(value.trim());return u.protocol==='https:'||u.protocol==='http:'?u:null}catch{return null}
 }
-function run(){
- const result=convertMyInstantsUrl(source.value);
- current=result||'';
- copy.disabled=!result;
- if(!result){output.textContent='Не удалось распознать ссылку. Нужна страница вида /ru/instant/name-12345/.';status.textContent='Неверная ссылка';open.hidden=true;player.hidden=true;player.removeAttribute('src');return}
- output.textContent=result;status.textContent='Ссылка создана';open.href=result;open.hidden=false;player.src=result;player.hidden=false;
+function convertMyInstants(value){
+ const u=safeHttpUrl(value);
+ if(!u||!/(^|\.)myinstants\.com$/i.test(u.hostname))return null;
+ const media=u.pathname.match(/^\/media\/sounds\/([^/]+\.mp3)$/i);
+ if(media)return 'https://www.myinstants.com'+u.pathname;
+ const page=u.pathname.match(/^\/(?:[a-z]{2}\/)?instant\/([^/]+)\/?$/i);
+ if(!page)return null;
+ const slug=decodeURIComponent(page[1]);
+ return 'https://www.myinstants.com/media/sounds/'+encodeURIComponent(slug)+'.mp3';
 }
-function inspectFrame(){
- try{
-  const href=frame.contentWindow.location.href;
-  frameAddress.textContent='Адрес iframe: '+href;
-  if(/\/instant\//i.test(new URL(href).pathname)){source.value=href;run();frameHelp.textContent='Страница звука обнаружена. Ссылка автоматически преобразована.'}
-  else{frameHelp.textContent='MyInstants открыт. Перейди к странице любого звука.'}
- }catch(error){
-  frameAddress.textContent='Адрес iframe: браузер не разрешил прочитать адрес MyInstants.';
-  frameHelp.textContent='Установи Prank Sound URL Bridge через Tampermonkey. Он передаст адрес страницы звука из iframe безопасным сообщением.';
+function refreshCreate(){ $('createPage').disabled=!(mp3Url&&imageUrl); }
+function setSound(){
+ const result=convertMyInstants($('soundSource').value);
+ if(!result){
+  mp3Url='';
+  $('mp3Output').textContent='Не удалось распознать ссылку. Вставь ссылку на страницу /instant/... или прямую ссылку на MP3.';
+  $('soundStatus').textContent='Проверь ссылку MyInstants.';
+  $('soundPreview').hidden=true;
+ }else{
+  mp3Url=result;
+  $('mp3Output').textContent=result;
+  $('soundStatus').textContent='MP3-ссылка получена.';
+  $('soundPreview').src=result;
+  $('soundPreview').hidden=false;
+  $('previewAudio').src=result;
  }
+ refreshCreate();
 }
-window.addEventListener('message',event=>{
- if(event.origin!=='https://www.myinstants.com'||event.source!==frame.contentWindow)return;
- const data=event.data;
- if(!data||data.type!=='PRANK_SOUND_MYINSTANTS_URL'||typeof data.url!=='string')return;
- let parsed;
- try{parsed=new URL(data.url)}catch{return}
- if(parsed.origin!=='https://www.myinstants.com'||!/^\/(?:[a-z]{2}\/)?instant\//i.test(parsed.pathname))return;
- frameAddress.textContent='Адрес iframe: '+parsed.href;
- source.value=parsed.href;
- run();
- frameHelp.textContent='URL получен автоматически. Ссылка на MP3 готова.';
+function setImage(){
+ const u=safeHttpUrl($('imageSource').value);
+ if(!u){imageUrl='';$('imageStatus').textContent='Вставь корректную прямую ссылку на изображение.';refreshCreate();return false}
+ imageUrl=u.href;
+ $('previewImage').src=imageUrl;
+ $('preview').style.display='block';
+ $('imageStatus').textContent='Ссылка на изображение добавлена.';
+ refreshCreate();
+ return true;
+}
+$('convert').addEventListener('click',setSound);
+$('soundSource').addEventListener('keydown',e=>{if(e.key==='Enter')setSound()});
+$('previewButton').addEventListener('click',setImage);
+$('imageSource').addEventListener('keydown',e=>{if(e.key==='Enter')setImage()});
+$('previewImage').addEventListener('error',()=>{$('imageStatus').textContent='Не удалось загрузить изображение. Проверь прямую ссылку.';imageUrl='';refreshCreate()});
+$('previewImage').addEventListener('load',()=>{if(imageUrl)$('imageStatus').textContent='Изображение загружено.'});
+$('createPage').addEventListener('click',()=>{
+ if(!mp3Url||!imageUrl)return;
+ const url=new URL(location.href);
+ url.search='';
+ url.hash='';
+ url.searchParams.set('sound',mp3Url);
+ url.searchParams.set('image',imageUrl);
+ const share=url.href;
+ $('shareUrl').textContent=share;
+ $('openPage').href=share;
+ $('shareBox').style.display='block';
 });
-frame.addEventListener('load',inspectFrame);
-document.getElementById('convert').addEventListener('click',run);
-source.addEventListener('keydown',e=>{if(e.key==='Enter')run()});
-document.getElementById('clear').addEventListener('click',()=>{source.value='';current='';output.textContent='Здесь появится адрес MP3.';status.textContent='Ожидание ссылки';copy.disabled=true;open.hidden=true;player.hidden=true;player.removeAttribute('src')});
-copy.addEventListener('click',async()=>{if(!current)return;try{await navigator.clipboard.writeText(current);status.textContent='Скопировано'}catch{status.textContent='Не удалось скопировать'}});
+$('copyPage').addEventListener('click',async()=>{
+ const text=$('shareUrl').textContent;
+ try{await navigator.clipboard.writeText(text);$('copyPage').textContent='Скопировано'}
+ catch{
+  const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();
+  try{document.execCommand('copy');$('copyPage').textContent='Скопировано'}catch{$('copyPage').textContent='Выдели ссылку вручную'}
+  area.remove();
+ }
+});
+function showSharedPage(){
+ const params=new URLSearchParams(location.search);
+ const sound=safeHttpUrl(params.get('sound')||'');
+ const image=safeHttpUrl(params.get('image')||'');
+ if(!sound||!image||!/(^|\.)myinstants\.com$/i.test(sound.hostname)||!/^\/media\/sounds\/[^/]+\.mp3$/i.test(sound.pathname))return;
+ builder.style.display='none';
+ viewer.style.display='block';
+ $('viewerImage').src=image.href;
+ $('viewerAudio').src=sound.href;
+ document.title='Prank Sound';
+}
+showSharedPage();
 })();
 </script>
 </body>
