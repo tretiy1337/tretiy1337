@@ -41,8 +41,7 @@ text top="RAINBOW SQUARE" bottom="WATCH IT SHRINK" size=34
 - `gap`: 18–100 degrees.
 - `size`: 5–20 for the ball, 18–64 for caption text.
 - `amount`: 0–100.
-- `opacity`: 0–0.25.
-- `shrink`: 0.75–0.995.
+- `shrink`: 0.65–0.95.
 
 Strings containing spaces must be wrapped in double quotes. Colors use hex notation, for example `#080a12`.
 
@@ -55,4 +54,4 @@ Strings containing spaces must be wrapped in double quotes. Colors use hex notat
 
 ## Runtime
 
-The built-in interpreter validates supported values and reports line-numbered errors in the editor. Scripts run locally in the page; no server or external compiler is required. Video capture records the canvas, including captions and watermark.
+The built-in interpreter validates supported values and reports line-numbered errors in the editor. Scripts run locally in the page; no server or external compiler is required. The Firebase script library stores reusable scenes. During endless recording, a completed scene is replaced by a randomly selected script with a new mode and visual style. Video capture renders a 960×960 square canvas and exports MP4.
