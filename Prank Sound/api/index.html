@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prank Sound API</title>
+<style>
+:root{color-scheme:dark;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#090b12;color:#f4f6fb}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{width:min(680px,100%);padding:24px;border:1px solid #293247;border-radius:18px;background:#141a29}
+h1{font-size:20px;margin:0 0 8px}
+p{color:#aab3c7;margin:0 0 18px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border-radius:12px;background:#090d16;border:1px solid #293247;color:#cbbcff}
+</style>
+</head>
+<body>
+<main>
+<h1>Prank Sound API</h1>
+<p id="status">Processing request…</p>
+<pre id="result">{"success":false,"error":"processing"}</pre>
+</main>
+<script>
+(async()=>{
+  const output=document.getElementById('result');
+  const status=document.getElementById('status');
+  const respond=(code,data)=>{
+    output.textContent=JSON.stringify(data,null,2);
+    status.textContent=code===200?'Request completed.':'Request failed.';
+  };
+  const params=new URLSearchParams(location.search);
+  const sound=(params.get('sound')||'').trim();
+  const image=(params.get('image')||'').trim();
+  const isHttpUrl=value=>{
+    try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:'?u:null}
+    catch{return null}
+  };
+  const soundUrl=isHttpUrl(sound);
+  const imageUrl=isHttpUrl(image);
+  if(!sound||!image){respond(400,{success:false,error:'missing_parameters',required:['sound','image']});return}
+  if(!soundUrl||!/(^|\\.)myinstants\\.com$/i.test(soundUrl.hostname)||!/^\\/media\\/sounds\\/[^/]+\\.mp3$/i.test(soundUrl.pathname)){
+    respond(400,{success:false,error:'invalid_sound_url'});return;
+  }
+  if(!imageUrl){respond(400,{success:false,error:'invalid_image_url'});return}
+  const database='https://trty1-39fcb-default-rtdb.firebaseio.com';
+  const page='https://tretiy1337.github.io/tretiy1337/Prank%20Sound/';
+  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+  const makeId=()=>{
+    const bytes=new Uint8Array(9);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes,b=>alphabet[b%alphabet.length]).join('');
+  };
+  try{
+    let id='';
+    let saved=false;
+    for(let attempt=0;attempt<8;attempt++){
+      id=makeId();
+      const endpoint=database+'/prankSound/'+encodeURIComponent(id)+'.json';
+      const check=await fetch(endpoint,{cache:'no-store'});
+      if(!check.ok)throw new Error('firebase_read_failed');
+      if(await check.json()!==null)continue;
+      const write=await fetch(endpoint,{
+        method:'PUT',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({sound:soundUrl.href,image:imageUrl.href,createdAt:Date.now()})
+      });
+      if(!write.ok)throw new Error('firebase_write_failed');
+      saved=true;
+      break;
+    }
+    if(!saved)throw new Error('id_generation_failed');
+    respond(200,{success:true,id,url:page+'?id='+encodeURIComponent(id)});
+  }catch(error){
+    const reason=error&&error.message?error.message:'unknown_error';
+    respond(502,{success:false,error:reason,message:'Firebase request failed. Check Realtime Database rules and browser access.'});
+  }
+})();
+</script>
+</body>
+</html>
