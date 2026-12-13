@@ -230,7 +230,7 @@ async function showSharedPage(){
   const data=await response.json();
   if(!data||typeof data.sound!=='string'||typeof data.image!=='string')return;
   const sound=safeHttpUrl(data.sound),image=safeHttpUrl(data.image);
-  if(!sound||!image||!/(^|\\.)myinstants\\.com$/i.test(sound.hostname)||!/^\\/media\\/sounds\\/[^/]+\\.mp3$/i.test(sound.pathname))return;
+  if(!sound||!image||!/(^|\.)myinstants\.com$/i.test(sound.hostname)||!/^\/media\/sounds\/[^/]+\.mp3$/i.test(sound.pathname))return;
   const imageElement=$('viewerImage'),audio=$('viewerAudio');
   imageElement.src=image.href;
   audio.src=sound.href;
