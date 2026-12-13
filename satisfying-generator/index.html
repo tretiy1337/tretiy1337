@@ -69,8 +69,7 @@ text top="RAINBOW SQUARE" bottom="WATCH IT SHRINK" size=34</textarea><div class=
 const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d',{alpha:false});
 const W=canvas.width,H=canvas.height,CX=W/2,CY=H/2;
 const $=id=>document.getElementById(id);
-const siteHost=location.host&&location.hostname!=='localhost'?location.host:'tretiy1337.github.io';
-const watermarkText=(siteHost+(location.pathname||'/tretiy1337/satisfying-generator/')).replace(/\/+$/,'');
+const watermarkText='tl.xo.je/sgn';
 $('watermark').textContent=watermarkText;$('footerDomain').textContent=watermarkText;
 const palettes={neon:['#a78bfa','#67e8f9','#fb7185','#f0abfc','#818cf8'],sunset:['#fb7185','#f59e0b','#facc15','#f97316','#e879f9'],ocean:['#38bdf8','#2dd4bf','#818cf8','#22d3ee','#60a5fa'],lime:['#bef264','#4ade80','#22d3ee','#a3e635','#34d399'],mono:['#ffffff','#d4d4d8','#a1a1aa','#71717a','#e4e4e7']};
 let palette='neon',rings=[],particles=[],trail=[],ball={},running=true,passed=0,last=0,elapsed=0,recorder=null,chunks=[],recordStarted=0,recordTimer=null,mode='rings',raceBalls=[],square={x:CX,y:CY,vx:4.7,vy:3.8,size:390,hits:0,angle:0,r:150,fill:.82,shrink:.78},trackPoints=[],trackBalls=[],drawingTrack=false,squareShrink=.78,squareFill=.82,sceneName='My Satisfying Animation';
