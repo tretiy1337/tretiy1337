@@ -56,40 +56,62 @@ return data;
 throw lastError||new Error('Сервис не ответил');
 }
 async function downloadYoutube(videoUrl,videoId){
-reset();button.disabled=true;button.textContent='Подключаемся…';result.classList.add('show');filename.textContent='Подготовка загрузки';notice.hidden=true;
-const errors=[];
-try{
-for(let index=0;index<downloadProviders.length;index++){
-const provider=downloadProviders[index];if(!provider.enabled)continue;
-message('Пробуем загрузчик '+(index+1)+'/'+downloadProviders.length+': '+provider.name+'…');
+reset();
+button.disabled=true;
+button.textContent='Скачиваем…';
+result.classList.add('show');
+filename.textContent='Подготовка файла…';
+notice.hidden=true;
+status.classList.remove('show');
+const provider=downloadProviders[0];
+let jobId='';
 try{
 const info=await providerJson(provider,'/info',{url:videoUrl});
-const title=info.data?.title||('YouTube '+videoId);filename.textContent=title;
-message(provider.name+': информация получена. Запускаем загрузку…');
+const title=info.data?.title||('YouTube '+videoId);
+filename.textContent=title;
 const started=await providerJson(provider,'/start',{url:videoUrl,format:'best-mp4'});
-const jobId=started.data?.job_id;if(!jobId)throw new Error('Сервис не вернул идентификатор загрузки');
+const data=started.data||{};
+if(data.mode==='direct'&&data.download_url){
+window.location.assign(data.download_url);
+return;
+}
+jobId=data.job_id||'';
+if(!jobId)throw new Error('Сервис не вернул ссылку или идентификатор загрузки');
 let finished=false,missingPolls=0;
 for(let poll=0;poll<120;poll++){
-await wait(2500);let response;
-try{const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);try{response=await fetch(provider.base+'/progress/'+encodeURIComponent(jobId),{signal:controller.signal,cache:'no-store'})}finally{clearTimeout(timeout)}}catch(error){if(poll<119)continue;throw error}
-if(response.status===404){missingPolls++;if(missingPolls<12)continue;throw new Error('Задача загрузки не найдена')}
-const state=await response.json().catch(()=>null);if(!response.ok||!state?.status)throw new Error(state?.message||('Ошибка проверки: HTTP '+response.status));
+await wait(2500);
+let response;
+try{
+const controller=new AbortController();
+const timeout=setTimeout(()=>controller.abort(),15000);
+try{response=await fetch(provider.base+'/progress/'+encodeURIComponent(jobId),{signal:controller.signal,cache:'no-store'})}
+finally{clearTimeout(timeout)}
+}catch(error){if(poll<119)continue;throw error}
+if(response.status===404){
+missingPolls++;
+if(missingPolls<24)continue;
+throw new Error('Сервис не создал задачу загрузки');
+}
+const state=await response.json().catch(()=>null);
+if(!response.ok||!state?.status)throw new Error(state?.message||('HTTP '+response.status));
 const progress=state.data||{};
 if(progress.status==='failed')throw new Error(progress.message||'Сервис не смог обработать видео');
 if(progress.status==='done'){
-finished=true;message('Загрузка завершена. Передаём файл браузеру…');
-const link=document.createElement('a');link.href=provider.base+'/download/'+encodeURIComponent(jobId);link.target='_blank';link.rel='noopener noreferrer';document.body.appendChild(link);link.click();link.remove();
-filename.textContent=progress.filename||title;notice.textContent='Файл передан браузеру. Если скачивание не началось, проверь блокировку всплывающих окон или открой ссылку загрузки в новой вкладке.';notice.hidden=false;message('Готово: '+provider.name+' подготовил видео.');break;
+finished=true;
+const downloadUrl=provider.base+'/download/'+encodeURIComponent(jobId);
+filename.textContent=progress.filename||title;
+window.location.assign(downloadUrl);
+return;
 }
-const percent=Number.isFinite(progress.percent)?' · '+Math.round(progress.percent)+'%':'';message(provider.name+': '+(progress.message||progress.status||'Обработка видео')+percent);
 }
-if(!finished)throw new Error('Превышено время ожидания загрузки');
-button.disabled=false;button.textContent='Открыть';return;
-}catch(error){errors.push(provider.name+': '+(error.message||'ошибка'));message(provider.name+' не сработал. Переключаемся на следующий сервис…',true)}
+if(!finished)throw new Error('Сервис слишком долго обрабатывает видео. Попробуй позже.');
+}catch(error){
+status.classList.add('show');
+message('Не удалось скачать видео: '+(error.message||'ошибка сервиса'),true);
+}finally{
+button.disabled=false;
+button.textContent='Открыть';
 }
-throw new Error(errors.join(' | ')||'Нет доступных загрузчиков');
-}catch(error){message('Не удалось скачать видео. '+(error.message||'Все доступные сервисы отказали.'),true)}
-finally{button.disabled=false;button.textContent='Открыть'}
 }
 function youtubeId(url){const host=url.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,'');let id='';
 if(host==='youtu.be'){id=url.pathname.split('/').filter(Boolean)[0]||''}
