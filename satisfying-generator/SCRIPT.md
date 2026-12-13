@@ -5,15 +5,13 @@ Satisfying Script (SS) is the scene-description language built into Satisfying G
 ## Example
 
 ```ss
-scene "Rainbow race"
-mode race
-physics gravity=0.18 bounce=1 speed=7 spin=0.45
-rings count=8 gap=42
-ball size=10
-trail amount=65
-style palette=ocean background=#080a12
-watermark opacity=0.045
-text top="READY..." bottom="GO!" size=34
+scene "Rainbow Square"
+mode square
+physics gravity=0 bounce=1 speed=7 spin=0
+square shrink=0.78 fill=0.82
+trail amount=100
+style palette=neon background=#080a12
+text top="RAINBOW SQUARE" bottom="WATCH IT SHRINK" size=34
 ```
 
 ## Instructions
@@ -26,9 +24,9 @@ text top="READY..." bottom="GO!" size=34
 | `rings` | `count`, `gap` | Sets ring count and opening angle |
 | `ball` | `size` | Sets ball radius |
 | `trail` | `amount` | Sets trail intensity from 0 to 100 |
-| `square` | `shrink` | Sets the initial square shrink factor from 0.75 to 0.995; shrink steps gradually become smaller after successive hits |
+| `square` | `shrink`, `fill` | Sets the initial shrink factor (0.65–0.95) and ball diameter as a fraction of the inner square (0.55–0.9) |
 | `style` | `palette`, `background` | Sets palette and background |
-| `watermark` | `opacity` | Sets watermark opacity from 0 to 0.25 |
+| `watermark` | none | Reserved; watermark transparency is fixed and cannot be changed by scripts |
 | `text` | `top`, `bottom`, `size` | Sets overlay captions |
 
 ## Values
@@ -52,7 +50,7 @@ Strings containing spaces must be wrapped in double quotes. Colors use hex notat
 
 - **Ring Breaker:** a ball passes through rotating ring openings and breaks the rings.
 - **Ball Race:** five colored balls race upward in separate lanes. Each finish-line crossing increases that ball's lap count.
-- **Rainbow Square:** a ball bounces inside a square and leaves a rainbow trail. The square shrinks sharply at first, then the shrink steps become progressively smaller. The ball and trail taper with the square.
+- **Rainbow Square:** a ball bounces inside a square and leaves a rainbow trail. The square shrinks sharply at first, then the shrink steps become progressively smaller. The ball fills most of the square and scales down with it; the rainbow trail also gets shorter and thinner as the square shrinks.
 - **Draw Track:** draw a path directly on the canvas with a mouse or finger. Four balls follow the drawn path continuously.
 
 ## Runtime
