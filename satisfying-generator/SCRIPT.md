@@ -5,13 +5,14 @@ Satisfying Script (SS) is the scene-description language built into Satisfying G
 ## Example
 
 ```ss
-scene "Rainbow Square"
+scene "Rainbow Circle"
 mode square
+render 3d
 physics gravity=0 bounce=1 speed=7 spin=0
 square shrink=0.78 fill=0.82
 trail amount=100
 style palette=neon background=#080a12
-text top="RAINBOW SQUARE" bottom="WATCH IT SHRINK" size=34
+text top="RAINBOW CIRCLE" bottom="WATCH IT SHRINK" size=34
 ```
 
 ## Instructions
@@ -19,19 +20,21 @@ text top="RAINBOW SQUARE" bottom="WATCH IT SHRINK" size=34
 | Instruction | Arguments | Purpose |
 |---|---|---|
 | `scene "Name"` | quoted scene name | Names the current scene |
-| `mode rings` | `rings`, `race`, `square`, `track` | Selects the animation mode |
+| `mode rings` | `rings`, `race`, `square`, `track` | Selects the animation mode. `square` is the legacy script name for the shrinking-circle mode. |
+| `render 3d` | `2d` or `3d` | Selects the visual rendering mode for every animation mode |
 | `physics` | `gravity`, `bounce`, `speed`, `spin` | Sets physics controls |
 | `rings` | `count`, `gap` | Sets ring count and opening angle |
 | `ball` | `size` | Sets ball radius |
 | `trail` | `amount` | Sets trail intensity from 0 to 100 |
-| `square` | `shrink`, `fill` | Sets the initial shrink factor (0.65–0.95) and ball diameter as a fraction of the inner square (0.55–0.9) |
+| `square` | `shrink`, `fill` | Legacy command for the shrinking circle: sets its shrink factor (0.65–0.95) and ball fill fraction (0.55–0.9) |
 | `style` | `palette`, `background` | Sets palette and background |
 | `watermark` | none | Reserved; watermark transparency is fixed and cannot be changed by scripts |
 | `text` | `top`, `bottom`, `size` | Sets overlay captions |
 
 ## Values
 
-- `mode`: `rings` (Ring Breaker), `race` (Ball Race), or `square` (Rainbow Square), or `track` (Draw Track).
+- `mode`: `rings` (Ring Breaker), `race` (Ball Race), `square` (Rainbow Circle), or `track` (Draw Track).
+- `render`: `2d` or `3d`. The 3D style applies to all modes, including balls, rings, trails, particles, and tracks.
 - `palette`: `neon`, `sunset`, `ocean`, `lime`, or `mono`.
 - `gravity`: 0–0.6.
 - `bounce`: 1–1.08. A value of 1 preserves speed on impact; values above 1 add a little energy.
@@ -47,11 +50,11 @@ Strings containing spaces must be wrapped in double quotes. Colors use hex notat
 
 ## Modes
 
-- **Ring Breaker:** a ball passes through rotating ring openings and breaks the rings.
-- **Ball Race:** five colored balls race upward in separate lanes. Each finish-line crossing increases that ball's lap count.
-- **Rainbow Square:** a ball bounces inside a square and leaves a rainbow trail. The square shrinks sharply at first, then the shrink steps become progressively smaller. The ball fills most of the square and scales down with it; the rainbow trail also gets shorter and thinner as the square shrinks.
-- **Draw Track:** draw a path directly on the canvas with a mouse or finger. Four balls follow the drawn path continuously.
+- **Ring Breaker:** a ball passes through rotating ring openings and breaks the rings inside the circular arena.
+- **Ball Race:** five colored balls race upward in separate lanes contained by the circular boundary. Each finish-line crossing increases that ball's lap count.
+- **Rainbow Circle:** a ball bounces inside a circular boundary. The circle shrinks sharply at first, then the shrink steps become progressively smaller. The ball and rainbow trail scale down with it.
+- **Draw Track:** draw a path inside the circular arena with a mouse or finger. Four balls follow the path continuously.
 
 ## Runtime
 
-The built-in interpreter validates supported values and reports line-numbered errors in the editor. Scripts run locally in the page; no server or external compiler is required. The Firebase script library stores reusable scenes. During endless recording, a completed scene is replaced by a randomly selected script with a new mode and visual style. Video capture renders a 960×960 square canvas and exports MP4.
+The built-in interpreter validates supported values and reports line-numbered errors in the editor. Scripts run locally in the page; no server or external compiler is required. The Firebase script library stores reusable scenes. During endless recording, a completed scene is replaced by a randomly selected script with a new mode and visual style. The visible scene is circular inside a 960×960 capture canvas; exported MP4 files use the standard square video frame.
