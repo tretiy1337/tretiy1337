@@ -22,14 +22,13 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-wi
 <div class="transport"><button class="btn primary" id="toggle">Пауза</button><button class="btn" id="restart">Перезапустить</button><button class="btn" id="random">Случайный стиль</button><button class="btn record" id="record">Записать видео</button></div>
 <div class="stats"><div class="stat"><b id="statRings">0</b><span>Кольца пройдено</span></div><div class="stat"><b id="statSpeed">0</b><span>Скорость</span></div><div class="stat"><b id="statTime">00:00</b><span>Время записи</span></div></div>
 </section>
-<aside class="side"><section class="panel"><h3>Режим анимации</h3><div class="control"><div class="control-top"><label for="mode">Сценарий</label></div><select class="select" id="mode"><option value="rings">Ring Breaker · Разрушение колец</option><option value="race">Ball Race · Гонка шариков</option><option value="square">Rainbow Square · Уменьшающийся квадрат</option><option value="track">Draw Track · Рисование трассы</option></select></div><p class="help" id="modeDescription">Шарик проходит через отверстия и разрушает кольца.</p></section><section class="panel"><h3>Satisfying Script</h3><p class="help" style="margin-bottom:10px">Сценарий управляет режимом, физикой и внешним видом анимации.</p><textarea id="scriptEditor" class="text-input" spellcheck="false" style="min-height:210px;resize:vertical;font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace">scene "My Satisfying Animation"
-mode rings
-physics gravity=0.18 bounce=1 speed=7 spin=0.45
-rings count=8 gap=42
-ball size=10
-trail amount=65
+<aside class="side"><section class="panel"><h3>Режим анимации</h3><div class="control"><div class="control-top"><label for="mode">Сценарий</label></div><select class="select" id="mode"><option value="rings">Ring Breaker · Разрушение колец</option><option value="race">Ball Race · Гонка шариков</option><option value="square">Rainbow Square · Уменьшающийся квадрат</option><option value="track">Draw Track · Рисование трассы</option></select></div><p class="help" id="modeDescription">Шарик проходит через отверстия и разрушает кольца.</p></section><section class="panel"><h3>Satisfying Script</h3><p class="help" style="margin-bottom:10px">Сценарий управляет режимом, физикой и внешним видом анимации.</p><textarea id="scriptEditor" class="text-input" spellcheck="false" style="min-height:210px;resize:vertical;font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace">scene "Rainbow Square"
+mode square
+physics gravity=0 bounce=1 speed=7 spin=0
+square shrink=0.78 fill=0.82
+trail amount=100
 style palette=neon background=#080a12
-text top="WAIT FOR IT..." bottom="SO SATISFYING" size=34</textarea><div class="transport" style="margin-top:10px"><button class="btn primary" id="runScript">Запустить сценарий</button><button class="btn" id="resetScript">Вернуть пример</button></div><p class="help" id="scriptStatus" style="margin-top:10px">Satisfying Script v1.0 · Построчный интерпретатор</p></section>
+text top="RAINBOW SQUARE" bottom="WATCH IT SHRINK" size=34</textarea><div class="transport" style="margin-top:10px"><button class="btn primary" id="runScript">Запустить сценарий</button><button class="btn" id="resetScript">Вернуть пример</button></div><p class="help" id="scriptStatus" style="margin-top:10px">Satisfying Script v1.0 · Построчный интерпретатор</p></section>
 <section class="panel"><h3>Физика</h3>
 <div class="control"><div class="control-top"><label for="gravity">Гравитация</label><span class="value" id="gravityVal">0.18</span></div><input class="range" id="gravity" type="range" min="0" max="0.6" step=".01" value=".18"></div>
 <div class="control"><div class="control-top"><label for="speed">Начальная скорость</label><span class="value" id="speedVal">7.0</span></div><input class="range" id="speed" type="range" min="2" max="16" step=".5" value="7"></div>
