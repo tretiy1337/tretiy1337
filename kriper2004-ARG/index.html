@@ -15,6 +15,7 @@ h1{font-size:clamp(34px,8vw,68px);line-height:1.02;letter-spacing:-.07em;margin:
 .sub{color:var(--muted);max-width:620px;margin:0 0 34px}
 .rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:30px 0}
 nav{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 42px}nav a{color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:7px 11px;font-size:12px}nav a:hover{background:#17222b}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}.shot{padding:0;overflow:hidden;background:linear-gradient(145deg,#131a21,#0c1015);border:1px solid var(--line);min-width:0}.shot .picture{display:block;background:#05080b;border-bottom:1px solid var(--line)}.shot img{display:block;width:100%;height:100%;max-height:340px;aspect-ratio:16/9;object-fit:contain}.shot-meta{padding:15px 16px}.shot-meta h3{font-size:14px;margin:0 0 8px;color:#dce7ee}.shot-meta p{font-size:12px;color:#aab5be;margin:0 0 11px}.source{font-size:10px;letter-spacing:.08em;color:var(--accent);text-decoration:none}.source:hover{text-decoration:underline}
 section{margin:46px 0;scroll-margin-top:24px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}h2{font-size:20px;letter-spacing:-.03em;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 article{background:linear-gradient(145deg,#131a21,#0c1015);border:1px solid var(--line);padding:19px;min-width:0}
@@ -25,7 +26,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080c10;border:1px so
 .note{border-left:2px solid var(--red);padding:4px 0 4px 14px;color:#aab5be;font-size:12px}
 .media{display:block;border:1px dashed #35414b;padding:22px;text-align:center;color:var(--muted);text-decoration:none;font-size:12px}
 footer{border-top:1px solid var(--line);padding-top:18px;color:#687681;font-size:10px;letter-spacing:.12em}
-@media(max-width:650px){main{padding-top:30px}.grid{grid-template-columns:1fr}h1{margin-top:52px}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:650px){main{padding-top:30px}.grid,.gallery{grid-template-columns:1fr}h1{margin-top:52px}.top{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -35,7 +36,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:#687681;font-size
 <p class="sub">Собранные материалы, цифровые следы и заметки расследования. Архив фиксирует известные элементы ARG, не выдавая предположения за подтверждённые факты.</p>
 <div class="rule"></div>
 <nav>
-<a href="#timeline">ХРОНОЛОГИЯ</a><a href="#media">МАТЕРИАЛЫ</a><a href="#codes">ШИФРЫ</a><a href="#audio">АУДИО</a><a href="#open">НЕРАЗГАДАННОЕ</a>
+<a href="#timeline">ХРОНОЛОГИЯ</a><a href="#discussion">ДВАЧ</a><a href="#media">КАДРЫ</a><a href="#codes">ШИФРЫ</a><a href="#audio">АУДИО</a><a href="#open">НЕРАЗГАДАННОЕ</a>
 </nav>
 <section id="timeline">
 <div class="eyebrow">01 / timeline</div><h2>Хронология и контекст</h2>
@@ -47,13 +48,41 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:#687681;font-size
 </div>
 </section>
 <section id="media">
-<div class="eyebrow">02 / evidence</div><h2>Медиаархив</h2>
-<div class="grid">
-<article><h3>Изображения</h3><p>Оригиналы кадров, аватаров, скриншотов и визуальных подсказок будут храниться в каталоге <code>media/images/</code>.</p></article>
-<article><h3>Видео и звук</h3><p>Видео, аудиофрагменты и спектрограммы будут храниться в <code>media/video/</code> и <code>media/audio/</code>.</p></article>
+<div class="eyebrow">02 / visual archive</div><h2>Кадры и изображения</h2>
+<p class="sub">Изображения загружаются с исходных публичных страниц. Они не копируются в репозиторий; подписи указывают, где именно опубликован каждый материал.</p>
+<div class="gallery">
+<article class="shot">
+<a class="picture" href="https://2ch.life/sn/src/894993/17974495604420147968.png" target="_blank" rel="noopener"><img src="https://2ch.life/sn/src/894993/17974495604420147968.png" alt="Цветные полосы и таймер из первого сообщения треда" loading="lazy"></a>
+<div class="shot-meta"><span class="tag">ДВАЧ / ПЕРВЫЙ ПОСТ</span><h3>Цветная заставка и таймер</h3><p>Изображение, прикреплённое к открывающему сообщению треда «АРГ крипера 2004».</p><a class="source" href="https://2ch.life/sn/res/894993.html" target="_blank" rel="noopener">ИСТОЧНИК: ТРЕД № 894993 →</a></div>
+</article>
+<article class="shot">
+<a class="picture" href="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/03-scene-two-sickles.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/03-scene-two-sickles.jpg" alt="Два красных серпов над тёмным полем" loading="lazy"></a>
+<div class="shot-meta"><span class="tag">НЕЗАВИСИМЫЙ РАЗБОР</span><h3>Два красных серпа</h3><p>Кадр-схема из стороннего архива расследования. Это иллюстрация к наблюдению, а не подтверждение его трактовки.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/01-lxy/03-scene-two-sickles.jpg" target="_blank" rel="noopener">ИСТОЧНИК: ВНЕШНИЙ АРХИВ →</a></div>
+</article>
+<article class="shot">
+<a class="picture" href="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/10-morse-waveform.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/10-morse-waveform.png" alt="График сигнала и спектрограмма азбуки Морзе" loading="lazy"></a>
+<div class="shot-meta"><span class="tag">НЕЗАВИСИМЫЙ РАЗБОР</span><h3>Морзе и спектрограмма</h3><p>График, опубликованный в сторонней исследовательской документации. Тред Двача также содержит раннее обсуждение Морзе-префикса.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/01-lxy/10-morse-waveform.png" target="_blank" rel="noopener">ИСТОЧНИК: ВНЕШНИЙ АРХИВ →</a></div>
+</article>
+<article class="shot">
+<a class="picture" href="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/09-final-forest-sickles.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/09-final-forest-sickles.jpg" alt="Монохромный лес с выделенными красными элементами" loading="lazy"></a>
+<div class="shot-meta"><span class="tag">НЕЗАВИСИМЫЙ РАЗБОР</span><h3>Финальная сцена леса</h3><p>Аналитическая иллюстрация к финальным секундам первого ролика, с отмеченными визуальными элементами.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/01-lxy/09-final-forest-sickles.jpg" target="_blank" rel="noopener">ИСТОЧНИК: ВНЕШНИЙ АРХИВ →</a></div>
+</article>
+<article class="shot">
+<a class="picture" href="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/07-konec/12-final-frame-55s.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/07-konec/12-final-frame-55s.png" alt="Синий финальный экран с надписью о встрече через сто тысяч лет" loading="lazy"></a>
+<div class="shot-meta"><span class="tag">ВИДЕО «КОНЕЦ»</span><h3>Финальный экран</h3><p>Кадр, который сторонний архив связывает с последним роликом основной цепочки.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/07-konec/12-final-frame-55s.png" target="_blank" rel="noopener">ИСТОЧНИК: ВНЕШНИЙ АРХИВ →</a></div>
+</article>
+<article class="shot">
+<a class="picture" href="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/09-stream/end_splash_42530.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/09-stream/end_splash_42530.png" alt="Красная заставка с надписью конец" loading="lazy"></a>
+<div class="shot-meta"><span class="tag">ЭФИР / ВНЕШНИЙ АРХИВ</span><h3>Заставка «конец»</h3><p>Отдельный кадр из подборки материалов эфира. Отнесён к стороннему архиву, а не к оригинальным файлам владельца этого сайта.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/09-stream/end_splash_42530.png" target="_blank" rel="noopener">ИСТОЧНИК: ВНЕШНИЙ АРХИВ →</a></div>
+</article>
 </div>
-<a class="media" href="./media/README.md">ОТКРЫТЬ ОПИСАНИЕ ПАПКИ MEDIA →</a>
-<p class="note">В репозитории пока нет исходных вложений из прежних чатов. Здесь не размещены выдуманные скриншоты или поддельные доказательства.</p>
+<a class="media" href="./media/README.md">ОТКРЫТЬ СПИСОК ИСТОЧНИКОВ ИЗОБРАЖЕНИЙ →</a>
+<p class="note">Внешние изображения могут измениться или исчезнуть вместе с исходными сайтами. Материалы независимого разбора не являются официальными публикациями автора ARG. В архив не включены скриншоты с приватными ключами, паролями и другими данными доступа.</p>
+</section>
+<section id="discussion">
+<div class="eyebrow">03 / community thread</div><h2>Обсуждение на Дваче</h2>
+<article><span class="tag">/SN/ · 16.12.2026</span><h3>«АРГ крипера 2004» · тред № 894993</h3><p>Первое сообщение объясняет, что ветка создана для совместного сбора наблюдений. В ранних ответах участники выделяют Морзе-строку, задающую начало YouTube-ссылки, и числовую последовательность, замеченную в спектрограмме. Это зафиксированные сообщения участников, а не автоматически доказанная разгадка.</p><p style="margin-top:12px"><a class="source" href="https://2ch.life/sn/res/894993.html" target="_blank" rel="noopener">ОТКРЫТЬ ПОЛНУЮ ВЕТКУ →</a></p></article>
+<article style="margin-top:12px"><span class="tag">ПРИМЕЧАНИЕ</span><h3>Как читать обсуждение</h3><p>Ветка содержит пользовательские версии, спорные гипотезы и посторонние вбросы. Не считай каждый опубликованный сайт, файл или комментарий официальной частью ARG. Не скачивай и не запускай неизвестные вложения.</p></article>
 </section>
 <section id="codes">
 <div class="eyebrow">03 / encoded data</div><h2>Текстовые пасхалки</h2>
