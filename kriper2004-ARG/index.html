@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a0d">
+<title>KRIPER2004 // ARCHIVE</title>
+<style>
+:root{color-scheme:dark;--bg:#080a0d;--panel:#10151b;--line:#26313b;--muted:#84919d;--text:#e3e9ee;--accent:#a9c5d8;--red:#b46d67}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2b36 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.65 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+main{width:min(980px,calc(100% - 32px));margin:0 auto;padding:54px 0 90px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.signal{display:inline-flex;align-items:center;gap:8px}.signal:before{content:"";width:7px;height:7px;border-radius:50%;background:#a7b9a2;box-shadow:0 0 12px #a7b9a2}
+h1{font-size:clamp(34px,8vw,68px);line-height:1.02;letter-spacing:-.07em;margin:70px 0 12px;font-weight:650}
+.sub{color:var(--muted);max-width:620px;margin:0 0 34px}
+.rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:30px 0}
+nav{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 42px}nav a{color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:7px 11px;font-size:12px}nav a:hover{background:#17222b}
+section{margin:46px 0;scroll-margin-top:24px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}h2{font-size:20px;letter-spacing:-.03em;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article{background:linear-gradient(145deg,#131a21,#0c1015);border:1px solid var(--line);padding:19px;min-width:0}
+article h3{font-size:14px;margin:0 0 9px;color:#dce7ee}article p{margin:0;color:#aab5be;font-size:13px}
+code,.mono{color:#d5e5ee;overflow-wrap:anywhere}
+.tag{display:inline-block;color:var(--muted);font-size:10px;border:1px solid #33404b;padding:2px 6px;margin-bottom:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080c10;border:1px solid var(--line);padding:14px;color:#c7d7e1;font-size:12px;line-height:1.8}
+.note{border-left:2px solid var(--red);padding:4px 0 4px 14px;color:#aab5be;font-size:12px}
+.media{display:block;border:1px dashed #35414b;padding:22px;text-align:center;color:var(--muted);text-decoration:none;font-size:12px}
+footer{border-top:1px solid var(--line);padding-top:18px;color:#687681;font-size:10px;letter-spacing:.12em}
+@media(max-width:650px){main{padding-top:30px}.grid{grid-template-columns:1fr}h1{margin-top:52px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span>CASE FILE // K-2004</span><span class="signal">ARCHIVE INDEX</span></div>
+<h1>KRIPER2004</h1>
+<p class="sub">Собранные материалы, цифровые следы и заметки расследования. Архив фиксирует известные элементы ARG, не выдавая предположения за подтверждённые факты.</p>
+<div class="rule"></div>
+<nav>
+<a href="#timeline">ХРОНОЛОГИЯ</a><a href="#media">МАТЕРИАЛЫ</a><a href="#codes">ШИФРЫ</a><a href="#audio">АУДИО</a><a href="#open">НЕРАЗГАДАННОЕ</a>
+</nav>
+<section id="timeline">
+<div class="eyebrow">01 / timeline</div><h2>Хронология и контекст</h2>
+<div class="grid">
+<article><span class="tag">ИСТОРИЯ ARG</span><h3>Kriper2004</h3><p>Центральный никнейм расследования. Написание важно: <code>kriper2004</code>, не Creeper2004.</p></article>
+<article><span class="tag">ВИДЕО</span><h3>«конец»</h3><p>В расследовании упоминалось закрытое видео с названием «конец». Ссылка и точные метаданные требуют отдельной проверки.</p></article>
+<article><span class="tag">РАССЛЕДОВАНИЕ</span><h3>Station 20-04</h3><p>Название и связанные материалы упоминались в ходе разбора. Сюда будут добавлены подтверждённые кадры и источники.</p></article>
+<article><span class="tag">ТРАНСЛЯЦИЯ</span><h3>Стрим #6</h3><p>Упоминание стрима сохранено как ориентир для дальнейшей сверки. Неизвестные детали пока не реконструируются.</p></article>
+</div>
+</section>
+<section id="media">
+<div class="eyebrow">02 / evidence</div><h2>Медиаархив</h2>
+<div class="grid">
+<article><h3>Изображения</h3><p>Оригиналы кадров, аватаров, скриншотов и визуальных подсказок будут храниться в каталоге <code>media/images/</code>.</p></article>
+<article><h3>Видео и звук</h3><p>Видео, аудиофрагменты и спектрограммы будут храниться в <code>media/video/</code> и <code>media/audio/</code>.</p></article>
+</div>
+<a class="media" href="./media/README.md">ОТКРЫТЬ ОПИСАНИЕ ПАПКИ MEDIA →</a>
+<p class="note">В репозитории пока нет исходных вложений из прежних чатов. Здесь не размещены выдуманные скриншоты или поддельные доказательства.</p>
+</section>
+<section id="codes">
+<div class="eyebrow">03 / encoded data</div><h2>Текстовые пасхалки</h2>
+<div class="grid">
+<article><span class="tag">HEX / ASCII</span><h3>Идентификатор ника</h3><p>Строка в шестнадцатеричном представлении ASCII для <code>kriper2004</code>:</p><pre>6B 72 69 70 65 72 32 30 30 34</pre><p>Без пробелов: <code>6B726970657232303034</code>.</p></article>
+<article><span class="tag">NUMERIC NOISE</span><h3>Цифровой шум</h3><p>В материалах использовалась длинная последовательность цифр без очевидного визуального порядка. Точная финальная версия должна быть приложена из исходного ролика.</p></article>
+</div>
+</section>
+<section id="audio">
+<div class="eyebrow">04 / spectrogram</div><h2>Аудиоспектрограмма</h2>
+<article><span class="tag">CAESAR / SHIFT 7</span><h3>Скрытая фраза</h3><p>В спектрограмме предусмотрено сообщение, зашифрованное сдвигом Цезаря на 7 позиций. Визуальный текст перевёрнут на 180° и зеркально отражён по горизонтали.</p><pre>ПОЧЕМУ ВЫ ВЕДЁТЕСЬ НА ЭТО?</pre><p>Число <code>7</code> связано с величиной сдвига и использовалось как минималистичное название ролика.</p></article>
+</section>
+<section id="open">
+<div class="eyebrow">05 / pending</div><h2>Требует подтверждения</h2>
+<div class="grid">
+<article><h3>Исходные кадры</h3><p>Нужны оригинальные изображения и их источники, чтобы зафиксировать точные названия и порядок появления.</p></article>
+<article><h3>Видео и временные отметки</h3><p>Нужны оригинальные ссылки и проверенные таймкоды. До этого любые детали остаются неподтверждёнными.</p></article>
+</div>
+</section>
+<footer>KRIPER2004 // INVESTIGATION ARCHIVE · STATIC RECORD · 2026</footer>
+</main>
+</body>
+</html>
