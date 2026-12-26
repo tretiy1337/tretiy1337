@@ -42,9 +42,9 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:#687681;font-size
 <div class="eyebrow">01 / timeline</div><h2>Хронология и контекст</h2>
 <div class="grid">
 <article><span class="tag">ИСТОРИЯ ARG</span><h3>Kriper2004</h3><p>Центральный никнейм расследования. Написание важно: <code>kriper2004</code>, не Creeper2004.</p></article>
-<article><span class="tag">ВИДЕО</span><h3>«конец»</h3><p>В расследовании упоминалось закрытое видео с названием «конец». Ссылка и точные метаданные требуют отдельной проверки.</p></article>
-<article><span class="tag">РАССЛЕДОВАНИЕ</span><h3>Station 20-04</h3><p>Название и связанные материалы упоминались в ходе разбора. Сюда будут добавлены подтверждённые кадры и источники.</p></article>
-<article><span class="tag">ТРАНСЛЯЦИЯ</span><h3>Стрим #6</h3><p>Упоминание стрима сохранено как ориентир для дальнейшей сверки. Неизвестные детали пока не реконструируются.</p></article>
+<article><span class="tag">ВИДЕО 07</span><h3>«конец»</h3><p>Седьмой ролик основной цепочки. В нём показано отдельное криптографическое задание; в доступном независимом разборе оно остаётся нерешённым.</p></article>
+<article><span class="tag">БОКОВАЯ ВЕТКА</span><h3>Station 20-04</h3><p>Отдельный эфир от 19 декабря на канале «Доронин Сергей». Кадры и таймлайн опубликованы в независимом разборе; принадлежность к основной семивидеоцепочке не доказана.</p></article>
+<article><span class="tag">ОФИЦИАЛЬНО · 23.12.2026</span><h3>«Информация»</h3><p>Отдельное обращение на официальном канале Крипера: не платить за «ключ» и не открывать присланные файлы.</p></article>
 </div>
 </section>
 
@@ -184,9 +184,8 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:#687681;font-size
     };
 
     image.dataset.watermarkState = "waiting";
-    if (image.complete) {
-      if (image.naturalWidth > 0) draw();
-      else image.dataset.watermarkState = "failed";
+    if (image.complete && image.naturalWidth > 0) {
+      draw();
     } else {
       image.addEventListener("load", draw, { once: true });
       image.addEventListener("error", () => {
