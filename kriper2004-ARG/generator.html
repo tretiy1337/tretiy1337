@@ -299,6 +299,18 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <span class="engine-state"><span class="dot" id="engineDot"></span><span id="engineStatus">Проверка MediaRecorder…</span></span>
 <span>TRETIY1337 / WATERMARK STUDIO ENGINE</span>
 </div>
+<div class="field" style="max-width:420px;margin:0 0 12px">
+<label for="exportAspect">Формат кадра / разрешение</label>
+<select id="exportAspect">
+<option value="5:4">5:4 · 1350 × 1080</option>
+<option value="4:3">4:3 · 1440 × 1080</option>
+<option value="16:9" selected>16:9 · 1920 × 1080</option>
+<option value="3:2">3:2 · 1620 × 1080</option>
+<option value="2:3">2:3 · 720 × 1080 · телефон</option>
+<option value="21:9">21:9 · 2520 × 1080</option>
+<option value="2:1">2:1 · 2160 × 1080</option>
+</select>
+</div>
 <div class="actions">
 <button class="action primary" id="exportMp4" type="button">ЭКСПОРТ MP4</button>
 <button class="action" id="exportWebm" type="button">ЭКСПОРТ WEBM</button>
@@ -1315,12 +1327,12 @@ function downloadCanvas(canvas,filename,statusId){
  },"image/png");
 }
 document.getElementById("saveTextPng").addEventListener("click",()=>{
- drawTextScene();downloadCanvas(textCanvas,"creeper-arg-text.png","textStatus");
+ drawTextScene();downloadCanvas(makeExportCanvas(textCanvas),"creeper-arg-text-"+getExportDimensions().join("x")+".png","textStatus");
 });
 document.getElementById("saveQuizPng").addEventListener("click",()=>{
  saveQuizForm();
  const safe=String(cards[cardIndex].number||cardIndex+1).replace(/[^a-z0-9_-]/gi,"");
- downloadCanvas(quizCanvas,"creeper-arg-quiz-"+safe+".png","quizStatus");
+ downloadCanvas(makeExportCanvas(quizCanvas),"creeper-arg-quiz-"+safe+"-"+getExportDimensions().join("x")+".png","quizStatus");
 });
 document.getElementById("exportJson").addEventListener("click",()=>{
  saveQuizForm();
@@ -1641,6 +1653,49 @@ function fitAudioBuffer(buffer,duration){
  }
  return fitted;
 }
+const EXPORT_RATIOS={
+ "5:4":[1350,1080],
+ "4:3":[1440,1080],
+ "16:9":[1920,1080],
+ "3:2":[1620,1080],
+ "2:3":[720,1080],
+ "21:9":[2520,1080],
+ "2:1":[2160,1080]
+};
+function getExportDimensions(){
+ const ratio=document.getElementById("exportAspect")?.value||"16:9";
+ return EXPORT_RATIOS[ratio]||EXPORT_RATIOS["16:9"];
+}
+function createExportCanvas(){
+ const [width,height]=getExportDimensions();
+ const canvas=document.createElement("canvas");
+ canvas.width=width;
+ canvas.height=height;
+ return canvas;
+}
+function drawExportFrame(source,target){
+ const width=target.width,height=target.height;
+ const ctx=target.getContext("2d");
+ ctx.clearRect(0,0,width,height);
+ const scale=Math.max(width/source.width,height/source.height);
+ const coverW=source.width*scale,coverH=source.height*scale;
+ ctx.save();
+ ctx.filter="blur(32px) brightness(.42)";
+ ctx.drawImage(source,(width-coverW)/2,(height-coverH)/2,coverW,coverH);
+ ctx.restore();
+ ctx.fillStyle="rgba(2,6,14,.28)";
+ ctx.fillRect(0,0,width,height);
+ const fit=Math.min(width/source.width,height/source.height);
+ const fitW=source.width*fit,fitH=source.height*fit;
+ ctx.imageSmoothingEnabled=true;
+ ctx.imageSmoothingQuality="high";
+ ctx.drawImage(source,(width-fitW)/2,(height-fitH)/2,fitW,fitH);
+}
+function makeExportCanvas(source){
+ const canvas=createExportCanvas();
+ drawExportFrame(source,canvas);
+ return canvas;
+}
 function getVideoDuration(){
  if(currentMode==="text"){
   return Math.max(1,Math.min(180,Number(document.getElementById("textDuration").value)||5));
@@ -1679,7 +1734,9 @@ async function exportVideo(format){
   persistRealQuestions();
   try{await ensureRealQuizAudioDecoded();}catch(error){setStatus("exportStatus","Не удалось загрузить музыку викторины: "+error.message);return;}
  }else drawTextScene();
- const canvas=currentMode==="text"?textCanvas:(currentMode==="realQuiz"?realQuizCanvas:quizCanvas);
+ const sourceCanvas=currentMode==="text"?textCanvas:(currentMode==="realQuiz"?realQuizCanvas:quizCanvas);
+ const canvas=createExportCanvas();
+ const [outputWidth,outputHeight]=getExportDimensions();
  const duration=getVideoDuration();
  const frameCount=Math.max(1,Math.ceil(duration*FPS));
  const controller=new AbortController();
@@ -1688,7 +1745,7 @@ async function exportVideo(format){
  document.getElementById("exportMp4").disabled=true;
  document.getElementById("exportWebm").disabled=true;
  document.getElementById("progressBar").style.width="0%";
- setStatus("exportStatus","Подготовка "+format.toUpperCase()+" · "+duration.toFixed(2)+" сек.");
+ setStatus("exportStatus","Подготовка "+format.toUpperCase()+" · "+outputWidth+" × "+outputHeight+" · "+duration.toFixed(2)+" сек.");
  let fittedAudio=null;
  let exportedAudioInfo=null;
  try{
@@ -1719,6 +1776,7 @@ async function exportVideo(format){
     for(let frame=0;frame<frameCount;frame++){
      if(signal.aborted)throw signal.reason||new DOMException("Aborted","AbortError");
      renderForExport(frame);
+     drawExportFrame(sourceCanvas,canvas);
      if(frame%6===0){
       document.getElementById("progressBar").style.width=Math.min(100,(frame/frameCount)*100).toFixed(1)+"%";
       setStatus("exportStatus","Кадр "+(frame+1)+" / "+frameCount+" · "+Math.round((frame+1)/frameCount*100)+"%");
@@ -1730,12 +1788,12 @@ async function exportVideo(format){
   });
   const ext=format==="mp4"?"mp4":"webm";
   const safeName=currentMode==="text"?"creeper-arg-text":(currentMode==="realQuiz"?"creeper-real-quiz":"creeper-arg-quiz");
-  engine.downloadRecording(blob,safeName+"."+ext);
+  engine.downloadRecording(blob,safeName+"-"+outputWidth+"x"+outputHeight+"."+ext);
   document.getElementById("progressBar").style.width="100%";
   const audioSummary=exportedAudioInfo
    ?" · аудио "+(exportedAudioInfo.sampleRate/1000).toFixed(1)+" кГц / "+(exportedAudioInfo.channels===2?"стерео":"моно")+" / "+Math.round((exportedAudioInfo.actualBitrate||exportedAudioInfo.requestedBitrate)/1000)+" кбит/с"
    :"";
-  setStatus("exportStatus","Сохранено: "+safeName+"."+ext+" · "+Math.round(blob.size/1024/1024*10)/10+" MB"+audioSummary);
+  setStatus("exportStatus","Сохранено: "+safeName+"-"+outputWidth+"x"+outputHeight+"."+ext+" · "+Math.round(blob.size/1024/1024*10)/10+" MB"+audioSummary);
  }catch(error){
   if(error&&error.name==="AbortError"){
    setStatus("exportStatus","Экспорт отменён.");
