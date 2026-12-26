@@ -1007,6 +1007,7 @@ function loadRealQuizData(data){
   if(data.settings.timer)document.getElementById("realTimerSeconds").value=String(data.settings.timer);
   if(data.settings.intro)document.getElementById("realIntroSeconds").value=String(data.settings.intro);
   if(data.settings.reveal)document.getElementById("realRevealSeconds").value=String(data.settings.reveal);
+  if(data.settings.audio)document.getElementById("realAudioSeconds").value=String(data.settings.audio);
  }
  realQuestionIndex=0;
  persistRealQuestions();
