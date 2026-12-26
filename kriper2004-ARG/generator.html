@@ -552,40 +552,73 @@ function drawQuizBackground(ctx,timeSeconds){
  });
 }
 
+function drawPixelQuestionMark(ctx,x,y,height,colour,rotation=0){
+ const bitmap=[
+  "000011111100",
+  "001111111110",
+  "011100000111",
+  "111000000011",
+  "110000000011",
+  "000000000111",
+  "000000001110",
+  "000000011100",
+  "000000111000",
+  "000001110000",
+  "000011100000",
+  "000011000000",
+  "000000000000",
+  "000011000000",
+  "000011000000"
+ ];
+ const cell=height/bitmap.length;
+ const cols=bitmap[0].length;
+ const active=[];
+ for(let row=0;row<bitmap.length;row++){
+  for(let col=0;col<cols;col++){
+   if(bitmap[row][col]==="1")active.push([col,row]);
+  }
+ }
+ const occupied=new Set(active.map(p=>p[0]+","+p[1]));
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.rotate(rotation*Math.PI/180);
+ ctx.translate(-(cols*cell)/2,-(bitmap.length*cell)/2);
+ ctx.fillStyle="#080510";
+ for(const p of active){
+  for(let oy=-1;oy<=1;oy++){
+   for(let ox=-1;ox<=1;ox++){
+    if(!occupied.has((p[0]+ox)+","+(p[1]+oy))){
+     ctx.fillRect((p[0]+ox)*cell,(p[1]+oy)*cell,cell,cell);
+    }
+   }
+  }
+ }
+ ctx.fillStyle="#e5e3e5";
+ for(const p of active){
+  const col=p[0],row=p[1];
+  if(!occupied.has(col+","+(row-1)))ctx.fillRect(col*cell,row*cell,cell,Math.max(1,cell*.24));
+  if(!occupied.has((col-1)+","+row))ctx.fillRect(col*cell,row*cell,Math.max(1,cell*.24),cell);
+ }
+ ctx.fillStyle=colour;
+ for(const p of active)ctx.fillRect(p[0]*cell,p[1]*cell,cell,cell);
+ ctx.restore();
+}
 function drawQuestionMarks(ctx,timeSeconds){
  const marks=[
-  [70,160,100,-7,"#d1e600"],[320,-18,84,7,"#f2e7f2"],
-  [610,-32,102,-5,"#f2e7f2"],[930,-8,84,6,"#d5e400"],
-  [1120,154,108,8,"#f1d9ee"],[1260,120,112,-6,"#d2e500"],
-  [-18,405,86,8,"#ffffff"],[58,600,94,-5,"#f0d9ef"],
-  [315,700,82,6,"#e8e8ed"],[590,690,92,-7,"#d2e500"],
-  [910,700,100,6,"#f1d9ee"],[1190,620,104,-8,"#d2e500"],
-  [180,342,72,5,"#f3d9ee"],[1080,360,82,-5,"#d0e500"],
-  [470,90,76,8,"#e9e9ee"],[770,88,84,-7,"#d4e500"]
+  [70,62,100,-5,"#b6cb12"],[280,48,98,4,"#d7dce5"],
+  [585,62,106,-3,"#b7c916"],[820,50,100,5,"#d2d3db"],
+  [1125,130,110,-6,"#b5c714"],[1245,350,112,4,"#d8dce2"],
+  [42,400,108,-5,"#b6cb12"],[310,345,82,5,"#d0d5df"],
+  [90,650,100,-3,"#d5d9e3"],[480,670,95,5,"#b6ca10"],
+  [780,665,98,-4,"#bd84c3"],[1060,650,105,4,"#d7dbe3"],
+  [1200,570,98,-5,"#b6c70c"],[665,310,78,3,"#c28bc7"]
  ];
  marks.forEach((m,index)=>{
-  const phase=timeSeconds*(.72+index*.018)+index*1.17;
-  const driftX=Math.sin(phase)*68;
-  const driftY=Math.cos(phase*.79+index*.2)*58;
-  const tilt=m[3]+Math.sin(phase*.62)*9;
-  const x=m[0]+driftX;
-  const y=m[1]+driftY;
-  ctx.save();
-  ctx.translate(x,y);
-  ctx.rotate(tilt*Math.PI/180);
-  ctx.font=readyFont("quiz",m[2]);
-  ctx.textAlign="center";
-  ctx.textBaseline="middle";
-  ctx.lineJoin="miter";
-  ctx.lineWidth=12;
-  ctx.strokeStyle="#08000f";
-  ctx.strokeText("?",0,2);
-  ctx.lineWidth=4;
-  ctx.strokeStyle="#eeeeef";
-  ctx.strokeText("?",0,0);
-  ctx.fillStyle=m[4];
-  ctx.fillText("?",0,0);
-  ctx.restore();
+  const phase=timeSeconds*(.66+index*.019)+index*1.21;
+  const dx=Math.sin(phase)*40;
+  const dy=Math.cos(phase*.82)*34;
+  const rot=m[3]+Math.sin(phase*.55)*5;
+  drawPixelQuestionMark(ctx,m[0]+dx,m[1]+dy,m[2],m[4],rot);
  });
 }
 
