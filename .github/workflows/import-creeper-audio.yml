@@ -1,0 +1,54 @@
+name: Import Creeper quiz audio
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-creeper-audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download the two audio tracks
+        run: |
+          set -euo pipefail
+          mkdir -p kriper2004-ARG/media/audio
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 \
+            "https://files.catbox.moe/7q2h8w.mp3" \
+            --output kriper2004-ARG/media/audio/creeper-intro.mp3
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 \
+            "https://files.catbox.moe/s93ow4.mp3" \
+            --output kriper2004-ARG/media/audio/creeper-loop.mp3
+          test -s kriper2004-ARG/media/audio/creeper-intro.mp3
+          test -s kriper2004-ARG/media/audio/creeper-loop.mp3
+          file kriper2004-ARG/media/audio/creeper-intro.mp3
+          file kriper2004-ARG/media/audio/creeper-loop.mp3
+
+      - name: Inspect audio metadata
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+          for f in kriper2004-ARG/media/audio/creeper-intro.mp3 kriper2004-ARG/media/audio/creeper-loop.mp3; do
+            echo "=== $f ==="
+            ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,sample_rate,channels -of json "$f"
+          done
+
+      - name: Commit imported audio
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kriper2004-ARG/media/audio/creeper-intro.mp3 kriper2004-ARG/media/audio/creeper-loop.mp3
+          git commit -m "Add Creeper quiz intro and loop audio"
+          git push origin HEAD:main
