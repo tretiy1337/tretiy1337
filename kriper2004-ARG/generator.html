@@ -257,6 +257,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <input id="realJsonFile" type="file" accept="application/json,.json" hidden>
 </div>
 <label class="check"><input id="realQuizWatermark" type="checkbox"> Водяной знак tretiy1337.github.io</label>
+<p class="hint" id="realQuizAudioStatus">Музыка: вступление один раз, затем основная дорожка по кругу. Файлы загружаются при первом прослушивании или экспорте.</p>
 <p class="hint">Экспортируй готовую викторину в MP4 или WebM ниже. JSON позволяет переносить вопросы и настройки между устройствами.</p>
 </div>
 <div class="panel preview-panel">
@@ -352,6 +353,10 @@ let sourceAudioStart=101;
 let sourceAudioEnd=109;
 let previewAudioContext=null;
 let previewAudioSource=null;
+let realQuizIntroBuffer=null;
+let realQuizLoopBuffer=null;
+let realQuizAudioLoading=null;
+let realQuizAudioSources=[];
 let activeExportController=null;
 let mediabunnyPromise=null;
 let recordingEnginePromise=null;
@@ -1142,8 +1147,7 @@ cardsEditor.addEventListener("click",event=>{
 
 textTab.addEventListener("click",()=>{
  switchMode("text");
- if(previewAudioSource){try{previewAudioSource.stop();}catch(error){}previewAudioSource=null;}
- document.getElementById("stopAudio").disabled=true;
+ stopQuizAudio();
 });
 quizTab.addEventListener("click",()=>{
  switchMode("quiz");
@@ -1461,28 +1465,79 @@ document.getElementById("extractAudio").addEventListener("click",async()=>{
   button.disabled=false;
  }
 });
+function removeRealQuizAudioSource(source){
+ const index=realQuizAudioSources.indexOf(source);
+ if(index>=0)realQuizAudioSources.splice(index,1);
+}
+async function ensureRealQuizAudioDecoded(){
+ if(realQuizIntroBuffer&&realQuizLoopBuffer)return {intro:realQuizIntroBuffer,loop:realQuizLoopBuffer};
+ if(realQuizAudioLoading)return realQuizAudioLoading;
+ const context=ensureAudioContext();
+ realQuizAudioLoading=(async()=>{
+  const loadTrack=async path=>{
+   const response=await fetch(path,{cache:"force-cache"});
+   if(!response.ok)throw new Error("HTTP "+response.status+" при загрузке "+path);
+   const bytes=await response.arrayBuffer();
+   return context.decodeAudioData(bytes);
+  };
+  const [intro,loop]=await Promise.all([
+   loadTrack("./media/audio/creeper-intro.mp3"),
+   loadTrack("./media/audio/creeper-loop.mp3")
+  ]);
+  if(intro.sampleRate!==loop.sampleRate)throw new Error("У вступления и основной дорожки разные частоты дискретизации.");
+  realQuizIntroBuffer=intro;
+  realQuizLoopBuffer=loop;
+  setStatus("realQuizAudioStatus","Загружено: вступление "+intro.duration.toFixed(2)+" с · основная дорожка "+loop.duration.toFixed(2)+" с · 48 кГц, стерео.");
+  return {intro,loop};
+ })();
+ try{
+  return await realQuizAudioLoading;
+ }finally{
+  realQuizAudioLoading=null;
+ }
+}
 async function stopQuizAudio(message){
  if(previewAudioSource){try{previewAudioSource.stop();}catch(error){}previewAudioSource=null;}
+ for(const source of realQuizAudioSources){try{source.stop();}catch(error){}}
+ realQuizAudioSources=[];
  document.getElementById("stopAudio").disabled=true;
  if(message)setStatus("audioStatus",message);
 }
 async function playRealQuizAudio(){
- try{await ensureSelectedAudioDecoded();}catch(error){setStatus("audioStatus","Ошибка декодирования аудио: "+error.message);return;}
- if(!sourceAudioBuffer)return;
+ const context=ensureAudioContext();
  try{
-  const context=ensureAudioContext();
   await context.resume();
-  stopQuizAudio();
-  const source=context.createBufferSource();
-  source.buffer=sourceAudioBuffer;
-  source.loop=true;
-  source.connect(context.destination);
-  previewAudioSource=source;
-  source.onended=()=>{if(previewAudioSource===source)previewAudioSource=null;};
-  source.start();
-  source.stop(context.currentTime+realQuizSettings().audio);
-  setStatus("audioStatus","Фоновый звук викторины запущен на "+realQuizSettings().audio+" сек.");
- }catch(error){setStatus("audioStatus","Не удалось запустить звук: "+error.message);}
+  await ensureRealQuizAudioDecoded();
+ }catch(error){
+  setStatus("realQuizAudioStatus","Не удалось загрузить музыку: "+error.message);
+  return;
+ }
+ try{
+  await stopQuizAudio();
+  const totalSeconds=realQuizSettings().audio;
+  const startAt=context.currentTime+0.04;
+  const introSource=context.createBufferSource();
+  introSource.buffer=realQuizIntroBuffer;
+  introSource.connect(context.destination);
+  introSource.onended=()=>removeRealQuizAudioSource(introSource);
+  realQuizAudioSources.push(introSource);
+  introSource.start(startAt);
+  if(totalSeconds<=realQuizIntroBuffer.duration){
+   introSource.stop(startAt+totalSeconds);
+  }else{
+   const loopSource=context.createBufferSource();
+   loopSource.buffer=realQuizLoopBuffer;
+   loopSource.loop=true;
+   loopSource.connect(context.destination);
+   loopSource.onended=()=>removeRealQuizAudioSource(loopSource);
+   realQuizAudioSources.push(loopSource);
+   loopSource.start(startAt+realQuizIntroBuffer.duration);
+   loopSource.stop(startAt+totalSeconds);
+  }
+  setStatus("realQuizAudioStatus","Играет вступление, затем основная дорожка по кругу. Общая длительность: "+totalSeconds+" сек.");
+ }catch(error){
+  setStatus("realQuizAudioStatus","Не удалось запустить музыку: "+error.message);
+ }
 }
 async function playPreviewAudio(){
  try{await ensureSelectedAudioDecoded();}catch(error){setStatus("audioStatus","Ошибка декодирования аудио: "+error.message);return;}
@@ -1490,7 +1545,7 @@ async function playPreviewAudio(){
  try{
   const context=ensureAudioContext();
   await context.resume();
-  if(previewAudioSource){try{previewAudioSource.stop();}catch(error){}}
+  await stopQuizAudio();
   previewAudioSource=context.createBufferSource();
   previewAudioSource.buffer=sourceAudioBuffer;
   previewAudioSource.connect(context.destination);
@@ -1521,6 +1576,31 @@ function fitAudioBufferLoop(buffer,totalDuration,playDuration){
   }
  }
  return fitted;
+}
+function fitRealQuizAudio(totalDuration,playDuration){
+ if(!realQuizIntroBuffer||!realQuizLoopBuffer)return null;
+ const intro=realQuizIntroBuffer;
+ const loop=realQuizLoopBuffer;
+ const context=ensureAudioContext();
+ const sampleRate=loop.sampleRate;
+ const frames=Math.max(1,Math.ceil(totalDuration*sampleRate));
+ const activeFrames=Math.min(frames,Math.ceil(playDuration*sampleRate));
+ const channels=Math.min(2,Math.max(intro.numberOfChannels,loop.numberOfChannels));
+ const output=context.createBuffer(channels,frames,sampleRate);
+ const introFrames=Math.min(activeFrames,Math.ceil(intro.duration*sampleRate));
+ for(let channel=0;channel<channels;channel++){
+  const introData=intro.getChannelData(Math.min(channel,intro.numberOfChannels-1));
+  const loopData=loop.getChannelData(Math.min(channel,loop.numberOfChannels-1));
+  const target=output.getChannelData(channel);
+  target.set(introData.subarray(0,introFrames),0);
+  let cursor=introFrames;
+  while(cursor<activeFrames){
+   const count=Math.min(loop.length,activeFrames-cursor);
+   target.set(loopData.subarray(0,count),cursor);
+   cursor+=count;
+  }
+ }
+ return output;
 }
 function fitAudioBuffer(buffer,duration){
  if(!buffer)return null;
@@ -1575,7 +1655,7 @@ async function exportVideo(format){
   try{await ensureSelectedAudioDecoded();}catch(error){setStatus("exportStatus","Не удалось декодировать аудио: "+error.message);return;}
  }else if(currentMode==="realQuiz"){
   persistRealQuestions();
-  try{await ensureSelectedAudioDecoded();}catch(error){setStatus("exportStatus","Не удалось декодировать аудио: "+error.message);return;}
+  try{await ensureRealQuizAudioDecoded();}catch(error){setStatus("exportStatus","Не удалось загрузить музыку викторины: "+error.message);return;}
  }else drawTextScene();
  const canvas=currentMode==="text"?textCanvas:(currentMode==="realQuiz"?realQuizCanvas:quizCanvas);
  const duration=getVideoDuration();
@@ -1591,7 +1671,7 @@ async function exportVideo(format){
  let exportedAudioInfo=null;
  try{
   if(currentMode==="quiz"&&sourceAudioBuffer)fittedAudio=fitAudioBuffer(sourceAudioBuffer,duration);
-  if(currentMode==="realQuiz"&&sourceAudioBuffer)fittedAudio=fitAudioBufferLoop(sourceAudioBuffer,duration,realQuizSettings().audio);
+  if(currentMode==="realQuiz"&&realQuizIntroBuffer&&realQuizLoopBuffer)fittedAudio=fitRealQuizAudio(duration,realQuizSettings().audio);
   const blob=await engine.recordCanvas(canvas,{
    format:format,
    fps:FPS,
