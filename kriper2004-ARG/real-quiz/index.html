@@ -9,6 +9,7 @@
 :root{color-scheme:dark;--bg:#080c14;--panel:#111b28;--line:#28394a;--muted:#91a1b0;--text:#e5edf5;--cyan:#66e8ff;--yellow:#ffec42}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% -15%,#1a2e43 0,transparent 58%),#080c14;color:var(--text);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;min-height:100vh}
 header{max-width:1500px;margin:auto;padding:28px 24px 12px;display:flex;justify-content:space-between;align-items:end;gap:20px}h1{font:400 clamp(25px,4vw,38px)/1.2 "BonePixel",monospace;letter-spacing:.02em;margin:0;text-transform:uppercase}header p{margin:6px 0 0;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.layout{max-width:1500px;margin:auto;padding:16px 24px 48px;display:grid;grid-template-columns:minmax(320px,.9fr) minmax(420px,1.1fr);gap:18px}.panel{background:linear-gradient(150deg,#142131,#0d151f);border:1px solid var(--line);border-radius:0;padding:20px;box-shadow:5px 5px 0 #03070c}h2{font:400 14px/1.4 "BonePixel",monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px;color:#d9e7f2}.field{display:grid;gap:7px;margin:12px 0}.field label,.small-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#91a1b0}.field input,.field select,.field textarea,.question input,.question textarea{width:100%;border:1px solid #2a4052;border-radius:0;background:#070e17;color:var(--text);padding:11px 12px;font:12px/1.5 ui-monospace,monospace;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.question input:focus,.question textarea:focus{border-color:#62e3fa;box-shadow:0 0 0 2px #62e3fa1c}.field textarea,.question textarea{resize:vertical;min-height:66px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}button,.file-button{border:1px solid #30475a;border-radius:0;padding:10px 14px;background:#0d1520;color:var(--text);font:11px/1.2 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 #03070c}button.primary{background:#173043;color:#e8fbff;border-color:#65dff4}button.danger{background:#28151d;color:#ffdce3;border-color:#78404b}button:disabled{opacity:.45;cursor:not-allowed}.questions{display:grid;gap:10px;margin-top:12px}.question{border:1px solid #28394a;border-radius:0;padding:13px;background:#0b121d;box-shadow:3px 3px 0 #03070c}.question-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#b7c8db;font-size:10px;letter-spacing:.1em}.question-grid{display:grid;gap:7px}.option-row{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center}.option-row label{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:10px}.option-row input[type=radio]{accent-color:#73e4a4}.hint{font-size:10px;color:var(--muted);margin:10px 0 0}.preview{position:sticky;top:14px;align-self:start}.preview-head{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;letter-spacing:.1em;margin-bottom:12px}.screen{width:100%;aspect-ratio:16/9;border-radius:0;overflow:hidden;background:#050910;border:1px solid #65dff4;box-shadow:5px 5px 0 #03070c}.screen canvas{display:block;width:100%;height:100%;image-rendering:pixelated}.status{margin-top:12px;color:var(--muted);font-size:11px;min-height:18px}.progress{height:5px;background:#ffffff16;border-radius:0;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;width:0;background:#66e8ff;transition:width .15s}.file{display:none}.pill{display:inline-flex;padding:5px 8px;border:1px solid #65dff4;border-radius:0;color:#b6c8d8;font-size:9px;letter-spacing:.1em}.footer-note{font-size:10px;color:#8192a8;margin-top:14px}
+.player{margin-top:14px;padding:12px;border:1px solid #2a4052;background:#080f19;box-shadow:3px 3px 0 #03070c}.player-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.player-top button{padding:8px 11px}.player-clock{margin-left:auto;color:#c7d6e5;font:12px "BonePixel",monospace;white-space:nowrap}.player input[type=range]{width:100%;margin:12px 0 8px;accent-color:#66e8ff;cursor:pointer}.timeline{display:flex;gap:7px;overflow-x:auto;padding:3px 2px 7px;scrollbar-color:#35566a #09111b}.chapter{flex:0 0 auto;border:1px solid #30475a;background:#101b29;color:#c4d2df;padding:7px 9px;font:10px/1.35 ui-monospace,monospace;cursor:pointer;text-align:left}.chapter small{display:block;color:#8da2b6;font-size:9px}.chapter.active{border-color:#66e8ff;background:#153044;color:#fff}.chapter.active small{color:#8cecff}.player-hint{margin:6px 0 0;color:#8296aa;font-size:9px;letter-spacing:.06em}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.preview{position:static;grid-row:1}header{align-items:start;flex-direction:column}}@media(max-width:520px){header,.layout{padding-left:13px;padding-right:13px}.panel{padding:14px}.grid2{grid-template-columns:1fr}.option-row{grid-template-columns:1fr}.actions button{flex:1}}
 </style>
 </head>
@@ -38,6 +39,11 @@ header{max-width:1500px;margin:auto;padding:28px 24px 12px;display:flex;justify-
 <section class="panel preview">
 <div class="preview-head"><span>ПРЕДПРОСМОТР · 1280 × 720</span><span id="previewLabel">ГОТОВО</span></div>
 <div class="screen"><canvas id="canvas" width="1280" height="720"></canvas></div>
+<div class="player">
+ <div class="player-top"><button class="primary" id="previewPlay">ВОСПРОИЗВЕСТИ</button><button id="previewStop" class="danger">СНАЧАЛА</button><span class="player-clock" id="playerTime">00:00 / 00:00</span></div>
+ <input id="playerSeek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Позиция предпросмотра">
+ <div class="timeline" id="timeline"></div><p class="player-hint">Нажми на метку вопроса, чтобы перейти к его началу. Таймкоды пересчитываются при изменении длительности.</p>
+</div>
 <div class="actions"><button class="primary" id="exportWebm">ЭКСПОРТ WEBM</button><button id="exportMp4">ЭКСПОРТ MP4</button><button class="danger" id="stopExport" disabled>ОСТАНОВИТЬ</button></div>
 <div class="progress"><span id="progress"></span></div><div class="status" id="status">Добавь вопросы и запусти предпросмотр.</div>
 <p class="footer-note">Экспорт выполняется локально в браузере. Доступность MP4 зависит от поддержки MediaRecorder в браузере.</p>
@@ -50,10 +56,19 @@ const canvas=$("canvas"),ctx=canvas.getContext("2d");
 const W=1280,H=720,FPS=30;
 let questions=[{text:"Первый вопрос",options:["Вариант ответа 1","Вариант ответа 2","Вариант ответа 3"],correct:0}];
 let raf=0,stopRequested=false,activeRecorder=null;
+let quizPreviewPlaying=false,quizPreviewPosition=0,quizPreviewStartedAt=0,quizPreviewAudioBuffer=null,quizPreviewAudioSource=null;
 let audioContext=null,introAudioBuffer=null,loopAudioBuffer=null,audioLoadPromise=null,previewAudioSource=null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ease=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
 const settings=()=>({timer:clamp(Number($("timer").value)||30,5,300),intro:clamp(Number($("intro").value)||3,1,15),reveal:clamp(Number($("reveal").value)||2,.5,10)});
+function formatTime(value){const seconds=Math.max(0,Math.floor(value));return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+function questionStart(index){const s=settings();return 2.4+index*(s.intro+s.timer+s.reveal)}
+function renderTimeline(){
+ const root=$("timeline");if(!root)return;root.innerHTML="";
+ const add=(label,sub,start,index)=>{const b=document.createElement("button");b.className="chapter";b.dataset.start=String(start);b.dataset.index=String(index);b.innerHTML="<span>"+label+"</span><small>"+formatTime(start)+" · "+sub+"</small>";b.onclick=()=>seekPreview(start);root.append(b)};
+ add("ЗАСТАВКА","название",0,-1);questions.forEach((q,i)=>add("ВОПРОС "+String(i+1).padStart(2,"0"),(q.text||"Без текста").trim().slice(0,32),questionStart(i),i));
+ updatePreviewControls(quizPreviewPosition);
+}
 function renderEditor(){
  $("questions").innerHTML="";
  questions.forEach((q,i)=>{
@@ -72,6 +87,7 @@ function renderEditor(){
   });
   card.append(opts);$("questions").append(card);
  });
+ renderTimeline();
 }
 function duration(){const s=settings();return 2.4+questions.length*(s.intro+s.timer+s.reveal)}
 let quizBackgroundCanvas=null;
@@ -184,12 +200,23 @@ function render(t){
  drawQuestion(questions[idx]||questions[0],local,idx,questions.length);
 }
 function drawAt(t){render(t);$("previewLabel").textContent="ГОТОВО"}
-async function preview(){
- cancelAnimationFrame(raf);await stopMusicPreview();await playMusicPreview();
- const start=performance.now(),total=duration();
- function frame(now){const t=(now-start)/1000;render(t);$("previewLabel").textContent="ПРЕДПРОСМОТР";if(t<total)raf=requestAnimationFrame(frame);else{$("previewLabel").textContent="ГОТОВО";stopMusicPreview();drawAt(0)}}
- raf=requestAnimationFrame(frame);
+function updatePreviewControls(position){
+ const total=duration(),t=clamp(position,0,total);$("playerTime").textContent=formatTime(t)+" / "+formatTime(total);$("playerSeek").max=String(total);$("playerSeek").value=String(t);
+ const current=t<2.4?-1:Math.min(questions.length-1,Math.floor((t-2.4)/(settings().intro+settings().timer+settings().reveal)));
+ Array.from($("timeline").children).forEach(ch=>ch.classList.toggle("active",Number(ch.dataset.index)===current));
+ $("previewPlay").textContent=quizPreviewPlaying?"ПАУЗА":(t>0?"ПРОДОЛЖИТЬ":"ВОСПРОИЗВЕСТИ");
 }
+function stopQuizPreviewAudio(){if(quizPreviewAudioSource){try{quizPreviewAudioSource.stop()}catch(e){}quizPreviewAudioSource=null}}
+async function startQuizPreviewAudio(position){
+ try{const loaded=await loadAudio();quizPreviewAudioBuffer=makeQuizAudioBuffer(duration(),Math.max(0,Number($("musicDuration").value)||0)||duration(),loaded);const ac=getAudioContext();await ac.resume();if(position<quizPreviewAudioBuffer.duration){quizPreviewAudioSource=ac.createBufferSource();quizPreviewAudioSource.buffer=quizPreviewAudioBuffer;quizPreviewAudioSource.connect(ac.destination);quizPreviewAudioSource.start(0,position)}}catch(error){$("musicStatus").textContent="Звук предпросмотра: "+error.message}
+}
+function seekPreview(position){quizPreviewPosition=clamp(Number(position)||0,0,duration());render(quizPreviewPosition);updatePreviewControls(quizPreviewPosition);$("previewLabel").textContent="ПРЕДПРОСМОТР";if(quizPreviewPlaying){stopQuizPreviewAudio();startQuizPreviewAudio(quizPreviewPosition);quizPreviewStartedAt=performance.now()}}
+function previewFrame(now){if(!quizPreviewPlaying)return;quizPreviewPosition=clamp(quizPreviewPosition+(now-quizPreviewStartedAt)/1000,0,duration());quizPreviewStartedAt=now;render(quizPreviewPosition);updatePreviewControls(quizPreviewPosition);$("previewLabel").textContent="ПРЕДПРОСМОТР";if(quizPreviewPosition>=duration()){stopPreview();return}raf=requestAnimationFrame(previewFrame)}
+async function togglePreview(){
+ if(quizPreviewPlaying){quizPreviewPosition=clamp(quizPreviewPosition+(performance.now()-quizPreviewStartedAt)/1000,0,duration());quizPreviewPlaying=false;cancelAnimationFrame(raf);stopQuizPreviewAudio();updatePreviewControls(quizPreviewPosition);$("previewLabel").textContent="ПАУЗА";return}
+ if(quizPreviewPosition>=duration())quizPreviewPosition=0;quizPreviewPlaying=true;quizPreviewStartedAt=performance.now();updatePreviewControls(quizPreviewPosition);await startQuizPreviewAudio(quizPreviewPosition);raf=requestAnimationFrame(previewFrame);
+}
+function stopPreview(){quizPreviewPlaying=false;cancelAnimationFrame(raf);stopQuizPreviewAudio();quizPreviewPosition=0;render(0);updatePreviewControls(0);$("previewLabel").textContent="ГОТОВО"}
 function selectedDimensions(){
  const map={"5:4":[1350,1080],"4:3":[1440,1080],"16:9":[1920,1080],"3:2":[1620,1080],"2:3":[720,1080],"21:9":[2520,1080],"2:1":[2160,1080]};
  return map[$("aspect").value]||map["16:9"];
@@ -283,10 +310,11 @@ async function exportVideo(type){
  finally{if(sourceNode){try{sourceNode.stop()}catch(e){}}if(stream)stream.getTracks().forEach(t=>t.stop());if(audioCtx)await audioCtx.close();activeRecorder=null;$("exportWebm").disabled=$("exportMp4").disabled=false;$("stopExport").disabled=true}
 }
 $("addQuestion").onclick=()=>{questions.push({text:"Новый вопрос",options:["Вариант 1","Вариант 2","Вариант 3"],correct:0});renderEditor();drawAt(0)};
-$("previewPlay").onclick=preview;$("exportWebm").onclick=()=>exportVideo("webm");$("exportMp4").onclick=()=>exportVideo("mp4");$("stopExport").onclick=()=>{stopRequested=true;$("status").textContent="Остановка после текущего кадра…"};
+$("previewPlay").onclick=togglePreview;$("previewStop").onclick=stopPreview;$("playerSeek").oninput=e=>seekPreview(e.target.value);$("exportWebm").onclick=()=>exportVideo("webm");$("exportMp4").onclick=()=>exportVideo("mp4");$("stopExport").onclick=()=>{stopRequested=true;$("status").textContent="Остановка после текущего кадра…"};
 $("saveJson").onclick=()=>{const data={version:1,title:$("quizTitle").value,settings:{timer:$("timer").value,intro:$("intro").value,reveal:$("reveal").value,aspect:$("aspect").value},questions};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="quiz-project.json";a.click();URL.revokeObjectURL(url)};
 $("loadJson").onclick=()=>$("jsonFile").click();$("jsonFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.questions)||!d.questions.length)throw new Error("В файле нет вопросов");questions=d.questions.map(q=>({text:String(q.text||""),options:[0,1,2].map(i=>String((q.options||[])[i]||"")),correct:clamp(Number(q.correct)||0,0,2)}));$("quizTitle").value=d.title||"Викторина";if(d.settings){$("timer").value=d.settings.timer||30;$("intro").value=d.settings.intro||3;$("reveal").value=d.settings.reveal||2;$("aspect").value=d.settings.aspect||"16:9"}renderEditor();drawAt(0);$("status").textContent="Проект загружен."}catch(err){$("status").textContent="Ошибка JSON: "+err.message}e.target.value=""};
-$("music").onchange=()=>{$("musicStatus").textContent=$("music").files[0]?"Выбрана собственная музыка: "+$("music").files[0].name+". Она заменит встроенные ARG-дорожки.":"Используются встроенные ARG-дорожки."};
+$("music").onchange=()=>{quizPreviewAudioBuffer=null;$("musicStatus").textContent=$("music").files[0]?"Выбрана собственная музыка: "+$("music").files[0].name+". Она заменит встроенные ARG-дорожки.":"Используются встроенные ARG-дорожки."};
+["timer","intro","reveal"].forEach(id=>$(id).addEventListener("input",()=>{renderTimeline();updatePreviewControls(quizPreviewPosition)}));
 $("musicPreview").onclick=playMusicPreview;$("musicStop").onclick=stopMusicPreview;
 renderEditor();drawAt(0);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>drawAt(0));
 })();
