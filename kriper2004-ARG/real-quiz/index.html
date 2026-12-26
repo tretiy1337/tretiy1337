@@ -144,8 +144,10 @@ async function exportVideo(type){
   const chunks=[];activeRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:12000000,audioBitsPerSecond:320000});
   activeRecorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   const finished=new Promise((resolve,reject)=>{activeRecorder.onstop=()=>resolve(new Blob(chunks,{type:mime}));activeRecorder.onerror=e=>reject(e.error||new Error("Ошибка MediaRecorder"))});
-  activeRecorder.start(500);if(sourceNode)sourceNode.start();
-  const total=duration(),frames=Math.ceil(total*FPS),start=performance.now();let frame=0;
+  activeRecorder.start(500);
+  const total=duration();
+  if(sourceNode){const offset=Math.max(0,Number($("musicStart").value)||0)%Math.max(.001,audio.duration);const requested=Math.max(0,Number($("musicDuration").value)||0);const musicLength=requested>0?Math.min(requested,total):total;audioGain.gain.setValueAtTime(1,audioCtx.currentTime);if(musicLength>0){audioGain.gain.setValueAtTime(1,audioCtx.currentTime+Math.max(0,musicLength-.15));audioGain.gain.linearRampToValueAtTime(0,audioCtx.currentTime+musicLength)}sourceNode.start(0,offset)}
+  const frames=Math.ceil(total*FPS),start=performance.now();let frame=0;
   while(frame<frames&&!stopRequested){
    const t=frame/FPS;render(t);drawOutput(canvas,out);frame++;
    if(frame%6===0){$("progress").style.width=(frame/frames*100).toFixed(1)+"%";$("status").textContent="Рендер: "+Math.round(frame/frames*100)+"%"}
