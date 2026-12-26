@@ -1082,10 +1082,16 @@ function fitAudioBuffer(buffer,duration){
  if(!buffer)return null;
  const context=ensureAudioContext();
  const frames=Math.max(1,Math.ceil(duration*buffer.sampleRate));
- const fitted=context.createBuffer(buffer.numberOfChannels,frames,buffer.sampleRate);
+ const fitted=context.createBuffer(
+  Math.min(2,buffer.numberOfChannels),
+  frames,
+  buffer.sampleRate
+ );
  const count=Math.min(frames,buffer.length);
- for(let channel=0;channel<buffer.numberOfChannels;channel++){
-  fitted.getChannelData(channel).set(buffer.getChannelData(channel).subarray(0,count));
+ for(let channel=0;channel<fitted.numberOfChannels;channel++){
+  fitted.getChannelData(channel).set(
+   buffer.getChannelData(channel).subarray(0,count)
+  );
  }
  return fitted;
 }
@@ -1136,8 +1142,14 @@ async function exportVideo(format){
    format:format,
    fps:FPS,
    videoBitsPerSecond:12_000_000,
-   audioBitsPerSecond:192_000,
+   audioBitsPerSecond:320_000,
    audioBuffer:fittedAudio||undefined,
+   audioContext:fittedAudio?ensureAudioContext():undefined,
+   audioSampleRate:fittedAudio?.sampleRate||48_000,
+   onAudioInfo:info=>{
+    const kbps=info.actualBitrate?Math.round(info.actualBitrate/1000):Math.round(info.requestedBitrate/1000);
+    setStatus("exportStatus","Аудио: "+(info.sampleRate/1000).toFixed(1)+" кГц · "+(info.channels===2?"стерео":"моно")+" · "+kbps+" кбит/с");
+   },
    signal:controller.signal,
    onState:state=>{
     if(state==="preparing")setStatus("exportStatus","Подготовка записи…");
