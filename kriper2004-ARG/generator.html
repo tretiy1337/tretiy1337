@@ -861,7 +861,7 @@ function drawRealQuizScene(question,elapsed,updateUI=true){
  const titleScale=.62+titleIn*.48+titleOut*.78;
  const titleY=365-titleOut*650;
  const titleAlpha=titleIn*(1-titleOut);
- const questionY=430-questionIn*190;
+ const questionY=-135+questionIn*375;
  ctx.clearRect(0,0,W,H);
  ctx.save();
  ctx.scale(1.5,1.5);
@@ -873,7 +873,7 @@ function drawRealQuizScene(question,elapsed,updateUI=true){
  if(titleAlpha>.002){
   ctx.save();
   ctx.globalAlpha=titleAlpha;
-  ctx.translate(510,titleY);
+  ctx.translate(640,titleY);
   ctx.scale(titleScale,titleScale);
   ctx.textAlign="center";
   ctx.textBaseline="middle";
@@ -899,16 +899,16 @@ function drawRealQuizScene(question,elapsed,updateUI=true){
   ctx.fillStyle="#08000f";
   roundedPanelPath(ctx,35,questionY+8,1210,112,12);ctx.fill();
   ctx.fillStyle="#101b29";
-  roundedPanelPath(ctx,27,questionY,1210,112,12);ctx.fill();
+  roundedPanelPath(ctx,35,questionY,1210,112,12);ctx.fill();
   ctx.lineWidth=5;
   ctx.strokeStyle="#68dff2";
-  roundedPanelPath(ctx,27,questionY,1210,112,12);ctx.stroke();
+  roundedPanelPath(ctx,35,questionY,1210,112,12);ctx.stroke();
   ctx.textAlign="center";
   ctx.textBaseline="middle";
   ctx.font=readyFont("quiz",30);
   ctx.fillStyle="#f1f5fa";
   const questionLines=wrapLines(ctx,String(q.question||"").trim(),1120).slice(0,2);
-  questionLines.forEach((line,i)=>ctx.fillText(line,632,questionY+56+(i-(questionLines.length-1)/2)*38,1120));
+  questionLines.forEach((line,i)=>ctx.fillText(line,640,questionY+56+(i-(questionLines.length-1)/2)*38,1120));
   ctx.restore();
  }
 
@@ -924,7 +924,7 @@ function drawRealQuizScene(question,elapsed,updateUI=true){
   ctx.fillStyle=correct?"#073b25":"#08000f";
   roundedPanelPath(ctx,45,drawY+7,1190,82,12);ctx.fill();
   ctx.fillStyle=correct?"#0d6840":"#111b29";
-  roundedPanelPath(ctx,35,drawY,1190,82,12);ctx.fill();
+  roundedPanelPath(ctx,45,drawY,1190,82,12);ctx.fill();
   ctx.lineWidth=5;
   ctx.strokeStyle=correct?"#63ff9c":"#e5df35";
   roundedPanelPath(ctx,35,drawY,1190,82,12);ctx.stroke();
@@ -932,7 +932,7 @@ function drawRealQuizScene(question,elapsed,updateUI=true){
   ctx.textBaseline="middle";
   ctx.font=readyFont("quiz",25);
   ctx.fillStyle=correct?"#caffd9":"#f1f2df";
-  ctx.fillText(String((q.options||[])[index]||""),630,drawY+41,1110);
+  ctx.fillText(String((q.options||[])[index]||""),640,drawY+41,1110);
   ctx.restore();
  });
 
