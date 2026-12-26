@@ -177,7 +177,7 @@ $("previewPlay").onclick=preview;$("exportWebm").onclick=()=>exportVideo("webm")
 $("saveJson").onclick=()=>{const data={version:1,title:$("quizTitle").value,settings:{timer:$("timer").value,intro:$("intro").value,reveal:$("reveal").value,aspect:$("aspect").value},questions};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="quiz-project.json";a.click();URL.revokeObjectURL(url)};
 $("loadJson").onclick=()=>$("jsonFile").click();$("jsonFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.questions)||!d.questions.length)throw new Error("В файле нет вопросов");questions=d.questions.map(q=>({text:String(q.text||""),options:[0,1,2].map(i=>String((q.options||[])[i]||"")),correct:clamp(Number(q.correct)||0,0,2)}));$("quizTitle").value=d.title||"Викторина";if(d.settings){$("timer").value=d.settings.timer||30;$("intro").value=d.settings.intro||3;$("reveal").value=d.settings.reveal||2;$("aspect").value=d.settings.aspect||"16:9"}renderEditor();drawAt(0);$("status").textContent="Проект загружен."}catch(err){$("status").textContent="Ошибка JSON: "+err.message}e.target.value=""};
 $("music").onchange=()=>{$("status").textContent=$("music").files[0]?"Музыка выбрана: "+$("music").files[0].name:"Музыка не выбрана"};
-renderEditor();drawAt(0);
+renderEditor();drawAt(0);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>drawAt(0));
 })();
 </script>
 </body>
