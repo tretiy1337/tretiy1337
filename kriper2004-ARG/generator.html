@@ -240,7 +240,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <p class="card-editor-help">Самостоятельный формат: заставка поднимается вверх, появляется вопрос, три ответа и обратный отсчёт. После нуля правильный вариант подсвечивается зелёным.</p>
 <div class="real-quiz-settings">
 <div class="field"><label for="realTimerSeconds">Таймер, секунд</label><input id="realTimerSeconds" type="number" min="1" max="300" step="1" value="30"></div>
-<div class="field"><label for="realIntroSeconds">Движение заголовка, секунд</label><input id="realIntroSeconds" type="number" min="0.5" max="8" step="0.5" value="2"></div>
+<div class="field"><label for="realIntroSeconds">Вступительная анимация, секунд</label><input id="realIntroSeconds" type="number" min="2" max="12" step="0.5" value="5"></div>
 <div class="field"><label for="realRevealSeconds">Показ ответа, секунд</label><input id="realRevealSeconds" type="number" min="0.5" max="10" step="0.5" value="2"></div>
 <div class="field"><label for="realAudioSeconds">Общая длительность музыки, секунд</label><input id="realAudioSeconds" type="number" min="1" max="300" step="1" value="30"></div>
 </div>
@@ -836,7 +836,7 @@ function realQuizSettings(){
  return {
   timer:Math.max(1,Math.min(300,Number(document.getElementById("realTimerSeconds").value)||30)),
   audio:Math.max(1,Math.min(300,Number(document.getElementById("realAudioSeconds").value)||30)),
-  intro:Math.max(.5,Math.min(8,Number(document.getElementById("realIntroSeconds").value)||2)),
+  intro:Math.max(2,Math.min(12,Number(document.getElementById("realIntroSeconds").value)||5)),
   reveal:Math.max(.5,Math.min(10,Number(document.getElementById("realRevealSeconds").value)||2))
  };
 }
@@ -848,12 +848,20 @@ function drawRealQuizScene(question,elapsed,updateUI=true){
  const q=question||realQuestions[realQuestionIndex]||realQuestions[0];
  const ctx=realQuizCtx;
  const settings=realQuizSettings();
- const intro=Math.max(0,Math.min(settings.intro,elapsed));
- const introProgress=Math.min(1,intro/settings.intro);
- const eased=1-Math.pow(1-introProgress,3);
- const timerElapsed=Math.max(0,elapsed-settings.intro);
+ const intro= settings.intro;
+ const timerElapsed=Math.max(0,elapsed-intro);
  const remaining=Math.max(0,settings.timer-timerElapsed);
  const reveal=timerElapsed>=settings.timer;
+ const clamp=v=>Math.max(0,Math.min(1,v));
+ const ease=v=>{v=clamp(v);return v*v*(3-2*v);};
+ const titleIn=ease(elapsed/0.85);
+ const titleOut=ease((elapsed-1.65)/1.15);
+ const questionIn=ease((elapsed-2.45)/1.0);
+ const answerIn=[2.95,3.35,3.75].map(t=>ease((elapsed-t)/0.72));
+ const titleScale=.62+titleIn*.48+titleOut*.78;
+ const titleY=365-titleOut*650;
+ const titleAlpha=titleIn*(1-titleOut);
+ const questionY=430-questionIn*190;
  ctx.clearRect(0,0,W,H);
  ctx.save();
  ctx.scale(1.5,1.5);
@@ -861,27 +869,75 @@ function drawRealQuizScene(question,elapsed,updateUI=true){
  drawQuizBackground(ctx,elapsed);
  drawQuestionMarks(ctx,elapsed*.45);
 
- // Title starts in the middle and travels to the top.
- const titleY=355-eased*270;
- ctx.save();
- ctx.fillStyle="#08000f";
- roundedPanelPath(ctx,88,titleY-53,860,88,10);ctx.fill();
- ctx.fillStyle="#10001b";
- roundedPanelPath(ctx,80,titleY-62,860,88,10);ctx.fill();
- ctx.lineWidth=5;
- ctx.strokeStyle="#b7c900";
- roundedPanelPath(ctx,80,titleY-62,860,88,10);ctx.stroke();
- ctx.textAlign="center";
- ctx.textBaseline="middle";
- ctx.font=readyFont("quiz",42);
- ctx.fillStyle="#f1f3d9";
- ctx.shadowColor="rgba(0,0,0,.7)";
- ctx.shadowBlur=5;
- ctx.fillText(String(q.heading||"Викторина").slice(0,54),510,titleY-18,790);
- ctx.restore();
+ // Cinematic opening title: "Викторина" grows, glows and exits the video frame.
+ if(titleAlpha>.002){
+  ctx.save();
+  ctx.globalAlpha=titleAlpha;
+  ctx.translate(510,titleY);
+  ctx.scale(titleScale,titleScale);
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.font=readyFont("quiz",76);
+  ctx.shadowColor="#8bffdf";
+  ctx.shadowBlur=34+Math.sin(elapsed*8)*8;
+  ctx.fillStyle="rgba(5,12,22,.92)";
+  ctx.fillText("Викторина",4,7,1000);
+  ctx.shadowBlur=18;
+  ctx.lineWidth=3;
+  ctx.strokeStyle="#b7f4e9";
+  ctx.strokeText("Викторина",0,0,1000);
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#ffffff";
+  ctx.fillText("Викторина",0,0,1000);
+  ctx.restore();
+ }
 
- if(elapsed>=settings.intro){
-  // Countdown at the top, beside the raised title.
+ // Question rises into position after the title starts leaving the frame.
+ if(questionIn>.001){
+  ctx.save();
+  ctx.globalAlpha=questionIn;
+  ctx.fillStyle="#08000f";
+  roundedPanelPath(ctx,35,questionY+8,1210,112,12);ctx.fill();
+  ctx.fillStyle="#101b29";
+  roundedPanelPath(ctx,27,questionY,1210,112,12);ctx.fill();
+  ctx.lineWidth=5;
+  ctx.strokeStyle="#68dff2";
+  roundedPanelPath(ctx,27,questionY,1210,112,12);ctx.stroke();
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.font=readyFont("quiz",30);
+  ctx.fillStyle="#f1f5fa";
+  const questionLines=wrapLines(ctx,String(q.question||"").trim(),1120).slice(0,2);
+  questionLines.forEach((line,i)=>ctx.fillText(line,632,questionY+56+(i-(questionLines.length-1)/2)*38,1120));
+  ctx.restore();
+ }
+
+ // Answers arrive one after another, sliding upward into their final positions.
+ const rows=[365,472,579];
+ rows.forEach((y,index)=>{
+  const progress=answerIn[index];
+  if(progress<=.001)return;
+  const correct=reveal&&index===Number(q.correctIndex);
+  const drawY=y+(1-progress)*72;
+  ctx.save();
+  ctx.globalAlpha=progress;
+  ctx.fillStyle=correct?"#073b25":"#08000f";
+  roundedPanelPath(ctx,45,drawY+7,1190,82,12);ctx.fill();
+  ctx.fillStyle=correct?"#0d6840":"#111b29";
+  roundedPanelPath(ctx,35,drawY,1190,82,12);ctx.fill();
+  ctx.lineWidth=5;
+  ctx.strokeStyle=correct?"#63ff9c":"#e5df35";
+  roundedPanelPath(ctx,35,drawY,1190,82,12);ctx.stroke();
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.font=readyFont("quiz",25);
+  ctx.fillStyle=correct?"#caffd9":"#f1f2df";
+  ctx.fillText(String((q.options||[])[index]||""),630,drawY+41,1110);
+  ctx.restore();
+ });
+
+ // Countdown appears only after the opening sequence has finished.
+ if(elapsed>=intro){
   ctx.save();
   ctx.fillStyle="#08000f";
   roundedPanelPath(ctx,1010,104,224,92,9);ctx.fill();
@@ -898,42 +954,6 @@ function drawRealQuizScene(question,elapsed,updateUI=true){
   ctx.fillStyle=reveal?"#59ef91":"#e6dc36";
   ctx.fillRect(1018,179,208*Math.max(0,remaining/settings.timer),8);
   ctx.restore();
-
-  // Question panel.
-  ctx.save();
-  ctx.fillStyle="#08000f";
-  roundedPanelPath(ctx,35,226,1210,112,12);ctx.fill();
-  ctx.fillStyle="#101b29";
-  roundedPanelPath(ctx,27,218,1210,112,12);ctx.fill();
-  ctx.lineWidth=5;
-  ctx.strokeStyle="#68dff2";
-  roundedPanelPath(ctx,27,218,1210,112,12);ctx.stroke();
-  ctx.textAlign="center";
-  ctx.textBaseline="middle";
-  ctx.font=readyFont("quiz",30);
-  ctx.fillStyle="#f1f5fa";
-  const questionLines=wrapLines(ctx,String(q.question||"").trim(),1120).slice(0,2);
-  questionLines.forEach((line,i)=>ctx.fillText(line,632,265+(i-(questionLines.length-1)/2)*38,1120));
-  ctx.restore();
-
-  const rows=[365,472,579];
-  rows.forEach((y,index)=>{
-   const correct=reveal&&index===Number(q.correctIndex);
-   ctx.save();
-   ctx.fillStyle=correct?"#073b25":"#08000f";
-   roundedPanelPath(ctx,45,y+7,1190,82,12);ctx.fill();
-   ctx.fillStyle=correct?"#0d6840":"#111b29";
-   roundedPanelPath(ctx,35,y,1190,82,12);ctx.fill();
-   ctx.lineWidth=5;
-   ctx.strokeStyle=correct?"#63ff9c":"#e5df35";
-   roundedPanelPath(ctx,35,y,1190,82,12);ctx.stroke();
-   ctx.textAlign="center";
-   ctx.textBaseline="middle";
-   ctx.font=readyFont("quiz",25);
-   ctx.fillStyle=correct?"#caffd9":"#f1f2df";
-   ctx.fillText(String((q.options||[])[index]||""),630,y+41,1110);
-   ctx.restore();
-  });
  }
  ctx.restore();
  const oldMode=currentMode;
