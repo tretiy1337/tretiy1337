@@ -2,65 +2,86 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b12">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
 <title>CREEPER ARG // GENERATOR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080b12;--panel:#111925;--panel2:#0b111a;--line:#253342;--text:#e7edf4;--muted:#91a0ad;--cyan:#62eaff;--blue:#1025b5;--yellow:#ffe943}
+:root{color-scheme:dark;--bg:#080c14;--panel:#111b28;--panel2:#0b121d;--line:#28394a;--text:#e5edf5;--muted:#91a1b0;--cyan:#66e8ff;--yellow:#ffec42;--blue:#091a91}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#172b41 0,transparent 58%),var(--bg);color:var(--text);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
-main{width:min(1240px,calc(100% - 32px));margin:auto;padding:28px 0 70px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--muted);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
-a{color:var(--cyan);text-decoration:none}
-a:hover{text-decoration:underline}
-h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.07em;line-height:1;margin:38px 0 9px}
-.sub{color:var(--muted);margin:0 0 24px;max-width:760px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0 18px}
-.tab{border:1px solid var(--line);background:#0d141e;color:#b8c5d0;padding:10px 15px;font:inherit;cursor:pointer}
-.tab.active{background:#172a38;border-color:#5cdff0;color:#e5fbff}
-.layout{display:grid;grid-template-columns:minmax(290px,390px) minmax(0,1fr);gap:16px;align-items:start}
-.panel{background:linear-gradient(155deg,#141e2b,#0d131c);border:1px solid var(--line);padding:17px;min-width:0}
-.panel h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 15px;color:#dce8f1}
-.field{display:grid;gap:6px;margin:0 0 13px}
-.field label,.field-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-input[type=text],textarea,select{width:100%;border:1px solid #2b3c4c;background:#070c12;color:#e8f4fa;padding:10px 11px;font:13px/1.5 ui-monospace,monospace;border-radius:0;outline:none}
-textarea{resize:vertical;min-height:110px}
-input[type=text]:focus,textarea:focus,select:focus{border-color:#59dff2;box-shadow:0 0 0 2px #59dff21e}
-input[type=color]{width:100%;height:34px;background:#070c12;border:1px solid #2b3c4c;padding:3px}
-input[type=range]{width:100%;accent-color:#58def0}
-input[type=checkbox]{accent-color:#58def0}
-.range-line{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+body{margin:0;background:radial-gradient(ellipse at 48% -15%,#1a2e43 0,transparent 58%),var(--bg);color:var(--text);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+main{width:min(1420px,calc(100% - 34px));margin:auto;padding:26px 0 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.07em;line-height:1;margin:38px 0 9px}
+.sub{max-width:820px;color:var(--muted);margin:0 0 24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}
+.tab{border:1px solid var(--line);background:#0d1520;color:#aebdca;padding:11px 16px;cursor:pointer;font:inherit;letter-spacing:.08em}
+.tab.active{background:#173043;border-color:#65dff4;color:#e8fbff}
+.layout{display:grid;grid-template-columns:minmax(305px,390px) minmax(0,1fr);gap:15px;align-items:start}
+.panel{min-width:0;background:linear-gradient(150deg,#142131,#0d151f);border:1px solid var(--line);padding:17px}
+.panel h2{margin:0 0 15px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d9e7f2}
+.field{display:grid;gap:6px;margin:0 0 14px}
+.field label,.field-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+input[type=text],input[type=number],textarea,select{width:100%;border:1px solid #2a4052;background:#070e17;color:#e8f4fa;padding:10px 11px;font:13px/1.5 ui-monospace,monospace;border-radius:0;outline:none}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:#62e3fa;box-shadow:0 0 0 2px #62e3fa1c}
+input[type=range]{width:100%;accent-color:#69e8fa}
+input[type=color]{width:100%;height:36px;background:#07101a;border:1px solid #2b3c4c;padding:3px}
+input[type=checkbox]{accent-color:#60e4f8}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.check{display:flex;gap:9px;align-items:center;color:#c5d0d9;font-size:12px;margin:10px 0}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.range-line{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.check{display:flex;align-items:center;gap:9px;color:#c6d1db;font-size:11px;margin:9px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 button{font:inherit}
-.action{border:1px solid #304658;background:#172534;color:#e5f2fa;padding:10px 12px;cursor:pointer}
+.action{border:1px solid #355064;background:#172738;color:#e5f4fb;padding:10px 12px;cursor:pointer}
 .action.primary{background:#c9f8ff;color:#061118;border-color:#c9f8ff;font-weight:800}
-.action.danger{border-color:#684047;color:#f2bdc3;background:#24141a}
-.action:disabled{opacity:.4;cursor:not-allowed}
-.preview-panel{padding:14px}
-.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-.canvas-wrap{width:100%;background:#03060a;border:1px solid #2a3948;overflow:hidden}
+.action.warn{border-color:#67464a;background:#25171d;color:#ffc3c8}
+.action:disabled{opacity:.42;cursor:not-allowed}
+.preview-panel{padding:13px}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.canvas-wrap{width:100%;background:#03060a;border:1px solid #2a3a4b;overflow:hidden}
 canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
-.hint{color:#7f909e;font-size:10px;margin:12px 0 0}
+.hint{font-size:10px;color:#7f909f;margin:12px 0 0}
 #quizPanel{display:none}
-.card-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 14px}
-.counter{color:var(--muted);font-size:11px;margin-right:auto}
-.opt{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;margin-bottom:10px}
-.opt-number{width:22px;height:22px;display:grid;place-items:center;border:1px solid #344757;color:#9eb0bf;font-size:10px}
-.opt textarea{min-height:62px}
-.small-note{font-size:10px;color:#81919e;margin:8px 0}
+.card-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.counter{color:var(--muted);font-size:10px;margin-right:auto;white-space:nowrap}
+.small-btn{padding:8px 10px}
+.option-edit{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;margin-bottom:9px}
+.option-no{width:22px;height:22px;border:1px solid #35495b;display:grid;place-items:center;color:#a9bac8;font-size:10px}
+.option-edit textarea{min-height:58px}
+.rulebox{padding:10px;border:1px solid #3c4651;background:#0a121b;margin:10px 0}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
-footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:#667785;font-size:10px;letter-spacing:.1em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.preview-panel{order:-1}}
-@media(max-width:520px){main{width:calc(100% - 20px);padding-top:18px}.panel{padding:13px}.two{grid-template-columns:1fr}.tabs .tab{flex:1}}
+.audio-panel{margin-top:15px}
+.audio-grid{display:grid;grid-template-columns:minmax(0,1fr) 1fr 1fr;gap:12px;align-items:end}
+.file-drop{position:relative;border:1px dashed #496175;background:#0a131d;padding:13px;min-height:72px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.file-drop input{width:100%;font-size:11px;color:#a8b7c4}
+.file-name{font-size:10px;color:#9badbb;overflow-wrap:anywhere}
+.audio-status{font-size:11px;color:#94a7b6;margin-top:11px;min-height:17px}
+.engine-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:10px}
+.engine-state{display:inline-flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:#9eacb8;display:inline-block}
+.dot.ok{background:#79edb1;box-shadow:0 0 10px #79edb1}
+.dot.bad{background:#f6b85d;box-shadow:0 0 10px #f6b85d}
+.progress{height:5px;background:#263543;margin-top:13px;overflow:hidden}
+.progress > span{display:block;height:100%;width:0;background:#6be8ff;transition:width .1s}
+.status-line{font-size:11px;color:#95a7b6;min-height:18px;margin-top:9px}
+#cancelExport{display:none}
+#customFont{max-width:100%;font-size:11px;color:#a8b7c4}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);margin-top:24px;padding-top:14px;color:#6d7f8e;font-size:10px;letter-spacing:.1em}
+@media(max-width:940px){.layout{grid-template-columns:1fr}.preview-panel{order:-1}}
+@media(max-width:640px){main{width:calc(100% - 20px);padding-top:17px}.panel{padding:13px}.two,.audio-grid{grid-template-columns:1fr 1fr}.tabs .tab{flex:1;padding:10px 8px;font-size:11px}.preview-head{font-size:9px}}
+@media(max-width:420px){.two,.audio-grid{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><span>CREEPER ARG / CREATION TOOLS</span><a href="./index.html">← В АРХИВ</a></div>
+<header><span>CREEPER ARG / CREATION TOOLS</span><a href="./index.html">← В АРХИВ</a></header>
 <h1>ARG GENERATOR</h1>
-<p class="sub">Два инструмента для создания собственных экранов в духе Creeper ARG: голубой текст на синем фоне и карточки викторины. Результат рисуется на Canvas и сохраняется в PNG.</p>
+<p class="sub">Собирай синие текстовые экраны и карточки викторины в стиле ролика «0 0». Предпросмотр, шрифт, звук, Canvas и экспорт видео.</p>
 
 <div class="tabs">
 <button class="tab active" id="textTab" type="button">ТЕКСТОВЫЙ ЭКРАН</button>
@@ -69,514 +90,938 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:#
 
 <section class="layout" id="textPanel">
 <div class="panel">
-<h2>Параметры текста</h2>
+<h2>Текстовый экран</h2>
 <div class="field">
-<label for="screenText">Текст на экране</label>
-<textarea id="screenText" spellcheck="false">СООБЩЕНИЕ НЕ НАЙДЕНО
-ПОПРОБУЙТЕ ЕЩЁ РАЗ</textarea>
+<label for="screenLabel">Верхняя плашка</label>
+<input id="screenLabel" type="text" maxlength="90" value="шестая большая правда">
 </div>
 <div class="field">
-<label for="fontSize">Размер шрифта</label>
-<div class="range-line"><span>Мелкий</span><output id="fontSizeValue">66 px</output></div>
-<input id="fontSize" type="range" min="34" max="104" value="66">
+<label for="screenText">Основной текст</label>
+<textarea id="screenText" spellcheck="false">Когда всё станет равным, я достигну предела
+Завтра оставляет мне больше имён, чем сегодня
+Послезавтра исчезнет даже различие
+Между началом и концом</textarea>
+</div>
+<div class="field">
+<label for="textFont">Шрифт</label>
+<select id="textFont">
+<option value="Pixelify Sans">Pixelify Sans · пиксельный</option>
+<option value="Press Start 2P">Press Start 2P · аркадный</option>
+<option value="Courier New">Courier New · терминал</option>
+<option value="custom" disabled>Свой шрифт не загружен</option>
+</select>
+</div>
+<div class="field">
+<label for="customFont">Загрузить свой TTF / OTF</label>
+<input id="customFont" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf">
+</div>
+<div class="field">
+<label for="textSize">Размер текста</label>
+<div class="range-line"><span>Меньше</span><output id="textSizeValue">58 px</output><span>Больше</span></div>
+<input id="textSize" type="range" min="34" max="90" value="58">
 </div>
 <div class="two">
 <div class="field">
 <label for="textColor">Цвет текста</label>
-<input id="textColor" type="color" value="#59e8ff">
+<input id="textColor" type="color" value="#62e8ff">
 </div>
 <div class="field">
-<label for="backgroundColor">Цвет фона</label>
-<input id="backgroundColor" type="color" value="#0617a8">
+<label for="backgroundColor">Синий фон</label>
+<input id="backgroundColor" type="color" value="#07178f">
 </div>
 </div>
 <div class="two">
 <div class="field">
 <label for="textAlign">Выравнивание</label>
-<select id="textAlign"><option value="center">По центру</option><option value="left">Слева</option><option value="right">Справа</option></select>
+<select id="textAlign"><option value="left">Слева</option><option value="center">По центру</option><option value="right">Справа</option></select>
 </div>
 <div class="field">
-<label for="pixelMode">Стиль букв</label>
-<select id="pixelMode"><option value="pixel">Пиксельный</option><option value="smooth">Чёткий</option></select>
+<label for="lineSpacing">Интервал строк</label>
+<input id="lineSpacing" type="range" min="92" max="145" value="116">
 </div>
 </div>
-<label class="check"><input id="scanlines" type="checkbox" checked> Тонкие горизонтальные линии</label>
-<label class="check"><input id="watermarkText" type="checkbox" checked> Водяной знак tretiy1337.github.io</label>
+<label class="check"><input id="scanlines" type="checkbox" checked> Горизонтальные линии / CRT</label>
+<label class="check"><input id="textWatermark" type="checkbox" checked> Водяной знак tretiy1337.github.io</label>
+<div class="field">
+<label for="textDuration">Длительность видео, секунд</label>
+<input id="textDuration" type="number" min="1" max="180" step="0.5" value="5">
+</div>
 <div class="actions">
-<button class="action primary" id="saveText" type="button">СОХРАНИТЬ PNG</button>
+<button class="action primary" id="saveTextPng" type="button">СОХРАНИТЬ PNG</button>
 <button class="action" id="resetText" type="button">СБРОСИТЬ</button>
 </div>
 </div>
 <div class="panel preview-panel">
-<div class="preview-head"><span>CANVAS PREVIEW · 1280 × 720</span><span id="textStatus">READY</span></div>
-<div class="canvas-wrap"><canvas id="preview" width="1280" height="720"></canvas></div>
-<p class="hint">Текст можно переносить на новые строки вручную. Длинные строки автоматически переносятся по ширине изображения. Водяной знак впечатывается в PNG при экспорте.</p>
+<div class="preview-head"><span>ORIGINAL-STYLE SCREEN · 1920 × 1080</span><span id="textStatus">READY</span></div>
+<div class="canvas-wrap"><canvas id="textCanvas" width="1920" height="1080"></canvas></div>
+<p class="hint">Плашка находится у верхнего края. Основной текст располагается в центральной области кадра, как в референсе. Фон, сканлайны и водяной знак также рисуются на Canvas.</p>
 </div>
 </section>
 
 <section class="layout" id="quizPanel">
 <div class="panel">
-<h2>Редактор карточек викторины</h2>
+<h2>Викторина · редактор карточек</h2>
 <div class="card-nav">
-<button class="action" id="prevCard" type="button">←</button>
-<span class="counter" id="cardCounter">КАРТОЧКА 1 / 1</span>
-<button class="action" id="nextCard" type="button">→</button>
-<button class="action" id="addCard" type="button">+ ДОБАВИТЬ</button>
-<button class="action danger" id="deleteCard" type="button">УДАЛИТЬ</button>
-</div>
-<div class="field">
-<label for="quizHeading">Заголовок</label>
-<input id="quizHeading" type="text" value="Викторина" maxlength="40">
+<button class="action small-btn" id="prevCard" type="button">←</button>
+<span class="counter" id="cardCounter">КАРТОЧКА 1 / 8</span>
+<button class="action small-btn" id="nextCard" type="button">→</button>
+<button class="action small-btn" id="addCard" type="button">+ ДОБАВИТЬ</button>
+<button class="action warn small-btn" id="deleteCard" type="button">УДАЛИТЬ</button>
 </div>
 <div class="two">
 <div class="field">
-<label for="quizNumber">Номер карточки</label>
-<input id="quizNumber" type="text" value="1" maxlength="4">
+<label for="quizNumber">Номер</label>
+<input id="quizNumber" type="text" maxlength="4" value="1">
 </div>
 <div class="field">
-<label for="quizTime">Время</label>
-<input id="quizTime" type="text" value="1:41" maxlength="8">
+<label for="quizTime">Таймкод</label>
+<input id="quizTime" type="text" maxlength="8" value="1:41">
 </div>
 </div>
 <div class="field">
-<label>Три утверждения / варианта</label>
+<label for="quizHeading">Заголовок</label>
+<input id="quizHeading" type="text" maxlength="40" value="Викторина">
 </div>
-<div class="opt"><span class="opt-number">1</span><textarea id="option0" maxlength="140">Это настоящие зашифрованные сообщения</textarea></div>
-<div class="opt"><span class="opt-number">2</span><textarea id="option1" maxlength="140">Это просто ARG без шифров</textarea></div>
-<div class="opt"><span class="opt-number">3</span><textarea id="option2" maxlength="140">Это ARG со спрятанными подсказками</textarea></div>
 <div class="field">
-<label for="correctOption">Правильный вариант (для файла викторины)</label>
-<select id="correctOption"><option value="0">Вариант 1</option><option value="1">Вариант 2</option><option value="2" selected>Вариант 3</option></select>
+<label for="quizFont">Шрифт утверждений</label>
+<select id="quizFont">
+<option value="Pixelify Sans">Pixelify Sans · пиксельный</option>
+<option value="Press Start 2P">Press Start 2P · аркадный</option>
+<option value="Courier New">Courier New · терминал</option>
+<option value="custom" disabled>Свой шрифт не загружен</option>
+</select>
 </div>
+<div class="field">
+<label>Три утверждения</label>
+<div class="option-edit"><span class="option-no">1</span><textarea id="option0" maxlength="140">Средний символ заменить первым</textarea></div>
+<div class="option-edit"><span class="option-no">2</span><textarea id="option1" maxlength="140">Начинать нужно с конца</textarea></div>
+<div class="option-edit"><span class="option-no">3</span><textarea id="option2" maxlength="140">Ответ уже был показан</textarea></div>
+</div>
+<div class="rulebox">
 <label class="check"><input id="ruleHint" type="checkbox"> Показать метку «ОДНА ЛОЖЬ — ПРАВДА»</label>
-<label class="check"><input id="watermarkQuiz" type="checkbox" checked> Водяной знак tretiy1337.github.io</label>
+<label class="check"><input id="quizWatermark" type="checkbox" checked> Водяной знак tretiy1337.github.io</label>
+</div>
+<div class="field">
+<label for="cardDuration">Длительность каждой карточки, секунд</label>
+<input id="cardDuration" type="number" min="0.25" max="20" step="0.05" value="1">
+</div>
 <div class="actions">
-<button class="action primary" id="saveQuiz" type="button">СОХРАНИТЬ КАРТОЧКУ PNG</button>
+<button class="action primary" id="saveQuizPng" type="button">СОХРАНИТЬ PNG</button>
 <button class="action" id="exportJson" type="button">ЭКСПОРТ JSON</button>
 <button class="action" id="importJson" type="button">ИМПОРТ JSON</button>
 <input id="jsonFile" type="file" accept="application/json,.json" hidden>
 </div>
-<p class="small-note">Правильный вариант сохраняется только в JSON. На картинке ответ не раскрывается.</p>
+<p class="hint">Стартовый набор содержит восемь карточек, три строки на каждой и повтор правила на карточках №2 и №7. Карточки идут подряд с резкой сменой экрана.</p>
 </div>
 <div class="panel preview-panel">
-<div class="preview-head"><span>QUIZ CARD · 1280 × 720</span><span id="quizStatus">READY</span></div>
-<div class="canvas-wrap"><canvas id="quizPreview" width="1280" height="720"></canvas></div>
-<p class="hint">Карточка стилизована под яркую викторину из ARG: диагональный фон, знаки вопроса, заголовок и три чёрные плашки с жёлтой рамкой.</p>
+<div class="preview-head"><span>QUIZ FRAME · 1920 × 1080</span><span id="quizStatus">CARD 1 / 8</span></div>
+<div class="canvas-wrap"><canvas id="quizCanvas" width="1920" height="1080"></canvas></div>
+<p class="hint">Яркие диагональные полосы, вопросительные знаки, чёрные поля с жёлтой рамкой и цветной пиксельный текст.</p>
 </div>
 </section>
 
-<footer><span>KRIPER ARG GENERATOR</span><span>LOCAL CANVAS RENDER · NO SERVER UPLOAD</span></footer>
+<section class="panel audio-panel">
+<h2>Звук викторины · извлечение из исходного видео</h2>
+<p class="hint">В исходном ролике «0 0» викторина находится примерно на 1:41–1:49. Загрузи файл видео или отдельный аудиофайл: дорожка будет прочитана локально в браузере, а выбранный фрагмент добавится в MP4.</p>
+<div class="audio-grid">
+<div class="file-drop">
+<label for="mediaInput" class="field-label">Исходное видео / аудио</label>
+<input id="mediaInput" type="file" accept="video/mp4,video/webm,video/quicktime,audio/*,.mp4,.webm,.mov,.m4a,.mp3,.wav,.ogg,.aac,.flac">
+<span class="file-name" id="mediaFileName">Файл не выбран</span>
+</div>
+<div class="field">
+<label for="audioStart">Начало фрагмента, сек</label>
+<input id="audioStart" type="number" min="0" step="0.1" value="101">
+</div>
+<div class="field">
+<label for="audioEnd">Конец фрагмента, сек</label>
+<input id="audioEnd" type="number" min="0.1" step="0.1" value="109">
+</div>
+</div>
+<div class="actions">
+<button class="action primary" id="extractAudio" type="button">ИЗВЛЕЧЬ ЗВУК</button>
+<button class="action" id="previewAudio" type="button" disabled>ПРОСЛУШАТЬ</button>
+<button class="action warn" id="stopAudio" type="button" disabled>СТОП</button>
+</div>
+<div class="audio-status" id="audioStatus">Аудиодорожка ещё не загружена. В текущем сообщении был только скриншот, поэтому реальный звук не подставлен.</div>
+</section>
+
+<section class="panel audio-panel">
+<h2>Экспорт видео</h2>
+<div class="engine-row">
+<span class="engine-state"><span class="dot" id="engineDot"></span><span id="engineStatus">Проверка MediaRecorder…</span></span>
+<span>TRETIY1337 / WATERMARK STUDIO ENGINE</span>
+</div>
+<div class="actions">
+<button class="action primary" id="exportMp4" type="button">ЭКСПОРТ MP4</button>
+<button class="action" id="exportWebm" type="button">ЭКСПОРТ WEBM</button>
+<button class="action warn" id="cancelExport" type="button">ОТМЕНИТЬ</button>
+</div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="status-line" id="exportStatus">Текстовый экран: 5 секунд. Викторина: 8 карточек по 1 секунде.</div>
+<p class="hint">Экспорт выполняется твоим модулем <code>video-recording-engine.js</code>, который пишет Canvas и AudioBuffer через MediaRecorder. MP4 доступен только в браузерах, где есть поддержка MP4 MIME type; WebM оставлен как запасной формат.</p>
+</section>
+
+<footer><span>KRIPER ARG GENERATOR</span><span>CANVAS 2D · LOCAL AUDIO · MP4 / WEBM</span><span><a href="./VIDEO-ENGINE-NOTICE.md">ENGINE / LICENSE</a></span></footer>
 </main>
 
-<script>
-(() => {
-"use strict";
-const W = 1280;
-const H = 720;
-const domain = "tretiy1337.github.io";
-const preview = document.getElementById("preview");
-const pctx = preview.getContext("2d");
-const quizPreview = document.getElementById("quizPreview");
-const qctx = quizPreview.getContext("2d");
-const textPanel = document.getElementById("textPanel");
-const quizPanel = document.getElementById("quizPanel");
-const textTab = document.getElementById("textTab");
-const quizTab = document.getElementById("quizTab");
-let cards = [{
-  heading:"Викторина", number:"1", time:"1:41",
-  options:[
-    "Это настоящие зашифрованные сообщения",
-    "Это просто ARG без шифров",
-    "Это ARG со спрятанными подсказками"
-  ],
-  correct:2, rule:false
-}];
-let cardIndex = 0;
+<script type="module">
+import {recordCanvas,downloadRecording,chooseRecordingMimeType} from "./video-recording-engine.js";
 
-function drawWatermark(ctx, enabled) {
-  if (!enabled) return;
-  const text = domain;
-  const size = 21;
-  const pad = 13;
-  ctx.save();
-  ctx.font = "600 " + size + "px monospace";
-  const tw = ctx.measureText(text).width;
-  const bw = tw + pad * 2;
-  const bh = size + pad * 1.5;
-  const x = W - bw - 20;
-  const y = H - bh - 18;
-  ctx.fillStyle = "rgba(3,7,12,.76)";
-  ctx.fillRect(x,y,bw,bh);
-  ctx.strokeStyle = "rgba(180,225,239,.68)";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(x+1,y+1,bw-2,bh-2);
-  ctx.fillStyle = "#f3fbff";
-  ctx.textBaseline = "middle";
-  ctx.fillText(text,x+pad,y+bh/2);
-  ctx.restore();
+const W=1920;
+const H=1080;
+const FPS=30;
+const domain="tretiy1337.github.io";
+const textCanvas=document.getElementById("textCanvas");
+const quizCanvas=document.getElementById("quizCanvas");
+const textCtx=textCanvas.getContext("2d");
+const quizCtx=quizCanvas.getContext("2d");
+const textPanel=document.getElementById("textPanel");
+const quizPanel=document.getElementById("quizPanel");
+const textTab=document.getElementById("textTab");
+const quizTab=document.getElementById("quizTab");
+const pixelFonts=["Pixelify Sans","Press Start 2P","Courier New"];
+let currentMode="text";
+let customFontFamily="";
+let customFontObjectUrl="";
+let sourceAudioBuffer=null;
+let sourceAudioName="";
+let sourceAudioStart=101;
+let sourceAudioEnd=109;
+let previewAudioContext=null;
+let previewAudioSource=null;
+let activeExportController=null;
+let mediabunnyPromise=null;
+
+const initialCards=[
+ {number:"1",time:"1:41",heading:"Викторина",options:["Средний символ заменить первым","Начинать нужно с конца","Ответ уже был показан"],rule:false},
+ {number:"2",time:"1:42",heading:"Викторина",options:["Ноль заменить единицей","Одна ложь — правда","Инвертировать первый регистр"],rule:true},
+ {number:"3",time:"1:43",heading:"Викторина",options:["Единицу заменить нулём","В ответе есть дефис","Последние два символа одинаковы"],rule:false},
+ {number:"4",time:"1:44",heading:"Викторина",options:["Пробелы имеют значение","Все ответы на русском","Нужных символов 12"],rule:false},
+ {number:"5",time:"1:45",heading:"Викторина",options:["Телескопы имеют значение","Порядок не имеет значения","Описание даёт подсказку"],rule:false},
+ {number:"6",time:"1:46",heading:"Викторина",options:["Регистр зависит от языка","Последний символ всегда цифра","Гласные не учитываются"],rule:false},
+ {number:"7",time:"1:47",heading:"Викторина",options:["Одна ложь — правда","Порядок неправильный","В ответе есть знак &"],rule:true},
+ {number:"8",time:"1:48",heading:"Викторина",options:["Разгадка зависит от даты","Цифр больше, чем букв","Ни одна запись не повторяется"],rule:false}
+];
+let cards=initialCards.map(card=>({...card,options:[...card.options]}));
+let cardIndex=0;
+
+function fontFamily(mode){
+ const id=mode==="quiz"?"quizFont":"textFont";
+ const selected=document.getElementById(id).value;
+ if(selected==="custom"&&customFontFamily)return '"'+customFontFamily+'"';
+ return '"'+(selected||"Pixelify Sans")+'"';
 }
-
-function splitLines(ctx, text, maxWidth) {
-  const result = [];
-  const paragraphs = String(text || "").split(/\r?\n/);
-  paragraphs.forEach((paragraph) => {
-    const words = paragraph.split(/\s+/).filter(Boolean);
-    if (!words.length) { result.push(""); return; }
-    let line = "";
-    words.forEach((word) => {
-      const candidate = line ? line + " " + word : word;
-      if (line && ctx.measureText(candidate).width > maxWidth) {
-        result.push(line);
-        line = word;
-      } else {
-        line = candidate;
-      }
-    });
-    result.push(line);
-  });
-  return result;
+function readyFont(mode,size){
+ return "700 "+size+"px "+fontFamily(mode)+", monospace";
 }
-
-function renderText() {
-  const text = document.getElementById("screenText").value;
-  const fontSize = Number(document.getElementById("fontSize").value);
-  const color = document.getElementById("textColor").value;
-  const bg = document.getElementById("backgroundColor").value;
-  const align = document.getElementById("textAlign").value;
-  const pixel = document.getElementById("pixelMode").value === "pixel";
-  const scanlines = document.getElementById("scanlines").checked;
-  const watermark = document.getElementById("watermarkText").checked;
-
-  pctx.fillStyle = bg;
-  pctx.fillRect(0,0,W,H);
-
-  const scale = pixel ? 0.5 : 1;
-  const layer = document.createElement("canvas");
-  layer.width = Math.round(W * scale);
-  layer.height = Math.round(H * scale);
-  const lctx = layer.getContext("2d");
-  lctx.scale(scale,scale);
-
-  const family = "Courier New, monospace";
-  const baseFont = "900 " + fontSize + "px " + family;
-  lctx.font = baseFont;
-  lctx.textBaseline = "middle";
-  const maxWidth = 1060;
-  const lines = splitLines(lctx,text,maxWidth);
-  const lineHeight = fontSize * 1.48;
-  const totalHeight = lines.length * lineHeight;
-  const startY = (H - totalHeight) / 2 + lineHeight / 2;
-
-  lines.forEach((line,i) => {
-    let x = 110;
-    if (align === "center") x = W/2;
-    if (align === "right") x = W - 110;
-    lctx.textAlign = align;
-    lctx.lineJoin = "miter";
-    lctx.lineWidth = Math.max(2,fontSize * 0.045);
-    lctx.strokeStyle = "#08277e";
-    lctx.shadowColor = color;
-    lctx.shadowBlur = pixel ? 7 : 12;
-    lctx.strokeText(line,x,startY+i*lineHeight,maxWidth);
-    lctx.fillStyle = color;
-    lctx.fillText(line,x,startY+i*lineHeight,maxWidth);
-  });
-
-  pctx.imageSmoothingEnabled = !pixel;
-  pctx.drawImage(layer,0,0,W,H);
-
-  if (scanlines) {
-    pctx.save();
-    pctx.fillStyle = "rgba(0,5,45,.11)";
-    for (let y=0;y<H;y+=5) pctx.fillRect(0,y,W,2);
-    pctx.restore();
-  }
-  drawWatermark(pctx,watermark);
-  document.getElementById("fontSizeValue").textContent = fontSize + " px";
-  document.getElementById("textStatus").textContent = pixel ? "PIXEL MODE" : "SMOOTH MODE";
+async function waitFonts(){
+ await Promise.all([
+  document.fonts.load('700 58px "Pixelify Sans"'),
+  document.fonts.load('400 40px "Press Start 2P"')
+ ]);
+ await document.fonts.ready;
 }
-
-function wrapOneLine(ctx,text,maxWidth) {
-  const words = String(text || "").split(/\s+/).filter(Boolean);
-  if (!words.length) return [""];
-  const lines=[];
+function wrapLines(ctx,text,maxWidth){
+ const lines=[];
+ const paragraphs=String(text||"").replace(/\r/g,"").split("\n");
+ for(const paragraph of paragraphs){
+  const words=paragraph.split(/\s+/).filter(Boolean);
+  if(!words.length){lines.push("");continue;}
   let line="";
-  words.forEach(word=>{
-    const next=line?line+" "+word:word;
-    if(line && ctx.measureText(next).width>maxWidth){lines.push(line);line=word;}
-    else line=next;
-  });
-  lines.push(line);
-  return lines;
-}
-
-function drawRainbowText(ctx,text,x,y,maxWidth,fontSize) {
-  let size=fontSize;
-  let lines=wrapOneLine(ctx,text,maxWidth);
-  ctx.font="bold "+size+"px monospace";
-  while(lines.length>2 && size>22){
-    size-=2;
-    ctx.font="bold "+size+"px monospace";
-    lines=wrapOneLine(ctx,text,maxWidth);
-  }
-  const lineHeight=size*1.25;
-  const total=lines.length*lineHeight;
-  const start=y-total/2+lineHeight/2;
-  lines.forEach((line,index)=>{
-    const yy=start+index*lineHeight;
-    ctx.font="bold "+size+"px monospace";
-    ctx.textAlign="center";
-    ctx.textBaseline="middle";
-    ctx.lineJoin="round";
-    ctx.lineWidth=5;
-    ctx.strokeStyle="#f5f0ff";
-    ctx.strokeText(line,x,yy,maxWidth);
-    const measured=ctx.measureText(line).width;
-    let cx=x-measured/2;
-    for(const ch of line){
-      const cw=ctx.measureText(ch).width;
-      const palette=["#ffdf31","#5df2ff","#ff5d43","#aaff35","#fb78ff","#ffffff"];
-      ctx.lineWidth=2;
-      ctx.strokeStyle="#23052c";
-      ctx.strokeText(ch,cx+cw/2,yy);
-      ctx.fillStyle=palette[(Math.floor(cx/8)+index)%palette.length];
-      ctx.fillText(ch,cx+cw/2,yy);
-      cx+=cw;
+  for(const word of words){
+   const candidate=line?line+" "+word:word;
+   if(line&&ctx.measureText(candidate).width>maxWidth){
+    lines.push(line);
+    line=word;
+   }else{
+    line=candidate;
+   }
+   if(ctx.measureText(line).width>maxWidth){
+    let part="";
+    for(const char of line){
+     if(part&&ctx.measureText(part+char).width>maxWidth){
+      lines.push(part);
+      part=char;
+     }else{
+      part+=char;
+     }
     }
-  });
-}
-
-function renderQuiz() {
-  const card=cards[cardIndex];
-  if(!card)return;
-  qctx.clearRect(0,0,W,H);
-  qctx.fillStyle="#f000d8";
-  qctx.fillRect(0,0,W,H);
-
-  // Bright diagonal stripes with a late-90s video palette.
-  for(let x=-H;x<W+H;x+=92){
-    qctx.beginPath();
-    qctx.moveTo(x,0);
-    qctx.lineTo(x+H,H);
-    qctx.lineTo(x+H+38,H);
-    qctx.lineTo(x+38,0);
-    qctx.closePath();
-    qctx.fillStyle=(Math.floor((x+H)/92)%2===0)?"#00d9ec":"#f000d8";
-    qctx.fill();
+    line=part;
+   }
   }
-  for(let x=-H;x<W+H;x+=276){
-    qctx.beginPath();
-    qctx.moveTo(x,0);qctx.lineTo(x+H,H);
-    qctx.lineTo(x+H+11,H);qctx.lineTo(x+11,0);
-    qctx.closePath();qctx.fillStyle="#f8ee38";qctx.fill();
+  lines.push(line);
+ }
+ return lines;
+}
+function drawWatermark(ctx){
+ const enabled=currentMode==="text"
+  ?document.getElementById("textWatermark").checked
+  :document.getElementById("quizWatermark").checked;
+ if(!enabled)return;
+ ctx.save();
+ const size=20;
+ const pad=17;
+ ctx.font="600 "+size+"px ui-monospace,monospace";
+ const width=ctx.measureText(domain).width+pad*2;
+ const height=size+pad*1.35;
+ const x=W-width-22;
+ const y=H-height-22;
+ ctx.fillStyle="rgba(2,7,15,.74)";
+ ctx.fillRect(x,y,width,height);
+ ctx.strokeStyle="rgba(191,224,239,.58)";
+ ctx.lineWidth=2;
+ ctx.strokeRect(x+1,y+1,width-2,height-2);
+ ctx.fillStyle="rgba(243,250,255,.94)";
+ ctx.textBaseline="middle";
+ ctx.fillText(domain,x+pad,y+height/2);
+ ctx.restore();
+}
+
+function drawTextScene(){
+ const label=document.getElementById("screenLabel").value.trim();
+ const text=document.getElementById("screenText").value;
+ const size=Number(document.getElementById("textSize").value);
+ const textColor=document.getElementById("textColor").value;
+ const backgroundColor=document.getElementById("backgroundColor").value;
+ const align=document.getElementById("textAlign").value;
+ const lineFactor=Number(document.getElementById("lineSpacing").value)/100;
+ const scanlines=document.getElementById("scanlines").checked;
+
+ const gradient=textCtx.createLinearGradient(0,0,0,H);
+ gradient.addColorStop(0,backgroundColor);
+ gradient.addColorStop(.58,backgroundColor);
+ gradient.addColorStop(1,"#000b5d");
+ textCtx.fillStyle=gradient;
+ textCtx.fillRect(0,0,W,H);
+
+ // Soft blue bands and fine horizontal CRT scanlines.
+ textCtx.save();
+ textCtx.fillStyle="rgba(90,160,255,.035)";
+ for(let y=72;y<H;y+=118)textCtx.fillRect(0,y,W,3);
+ if(scanlines){
+  textCtx.fillStyle="rgba(0,0,25,.22)";
+  for(let y=0;y<H;y+=6)textCtx.fillRect(0,y,W,1.35);
+  textCtx.fillStyle="rgba(115,170,255,.035)";
+  for(let y=3;y<H;y+=18)textCtx.fillRect(0,y,W,1);
+ }
+ textCtx.restore();
+
+ // Top-left black label plaque, like the source video.
+ if(label){
+  textCtx.save();
+  textCtx.font='28px "Courier New",monospace';
+  textCtx.textBaseline="middle";
+  const labelWidth=Math.min(W-24,textCtx.measureText(label).width+42);
+  textCtx.fillStyle="rgba(0,0,0,.96)";
+  textCtx.fillRect(0,0,labelWidth,66);
+  textCtx.fillStyle="#625d62";
+  textCtx.fillText(label,12,34,labelWidth-24);
+  textCtx.restore();
+ }
+
+ // Main text stays vertically centered, with editable line alignment.
+ textCtx.save();
+ textCtx.font=readyFont("text",size);
+ textCtx.textBaseline="middle";
+ const maxWidth=W-92;
+ const lines=wrapLines(textCtx,text,maxWidth);
+ const lineHeight=size*lineFactor;
+ const totalHeight=(lines.length-1)*lineHeight;
+ const startY=H/2-totalHeight/2;
+ const x=align==="left"?48:align==="right"?W-48:W/2;
+ textCtx.textAlign=align;
+ textCtx.lineJoin="miter";
+ textCtx.lineWidth=Math.max(2,size*.065);
+ textCtx.strokeStyle="#063080";
+ textCtx.shadowColor="rgba(0,31,130,.65)";
+ textCtx.shadowBlur=2;
+ lines.forEach((line,i)=>{
+  const y=startY+i*lineHeight;
+  textCtx.strokeText(line,x,y,maxWidth);
+  textCtx.fillStyle=textColor;
+  textCtx.fillText(line,x,y,maxWidth);
+ });
+ textCtx.restore();
+
+ const oldMode=currentMode;
+ currentMode="text";
+ drawWatermark(textCtx);
+ currentMode=oldMode;
+ document.getElementById("textSizeValue").textContent=size+" px";
+ document.getElementById("textStatus").textContent=lines.length+" LINES";
+}
+
+function drawRainbowText(ctx,text,x,y,maxWidth,fontSize){
+ let size=fontSize;
+ let lines=wrapLines(ctx,text,maxWidth);
+ while(lines.length>2&&size>18){
+  size-=1;
+  ctx.font=readyFont("quiz",size);
+  lines=wrapLines(ctx,text,maxWidth);
+ }
+ const lineHeight=size*1.22;
+ const total=lines.length*lineHeight;
+ const start=y-total/2+lineHeight/2;
+ const palette=["#ffe947","#5defff","#ff6255","#b4ff47","#ff79ea","#ffffff"];
+ lines.forEach((line,index)=>{
+  ctx.font=readyFont("quiz",size);
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  const lineWidth=ctx.measureText(line).width;
+  let cx=x-lineWidth/2;
+  for(let i=0;i<line.length;i++){
+   const ch=line[i];
+   const width=ctx.measureText(ch).width;
+   const charX=cx+width/2;
+   const charY=start+index*lineHeight;
+   ctx.lineJoin="round";
+   ctx.lineWidth=6;
+   ctx.strokeStyle="#18031f";
+   ctx.strokeText(ch,charX,charY);
+   ctx.lineWidth=2.2;
+   ctx.strokeStyle="#fff6ff";
+   ctx.strokeText(ch,charX,charY);
+   ctx.fillStyle=palette[(i+index)%palette.length];
+   ctx.fillText(ch,charX,charY);
+   cx+=width;
   }
-
-  const marks=[
-    [75,190,92,-8],[265,140,68,9],[1135,165,92,8],[1210,360,95,-5],
-    [95,625,94,5],[350,680,72,-8],[900,685,84,6],[1180,625,78,-7],
-    [670,100,78,6],[520,650,70,-3],[40,395,76,8],[1260,480,88,-8]
-  ];
-  marks.forEach((m,i)=>{
-    qctx.save();
-    qctx.translate(m[0],m[1]);qctx.rotate(m[3]*Math.PI/180);
-    qctx.font="900 "+m[2]+"px monospace";
-    qctx.textAlign="center";qctx.textBaseline="middle";
-    qctx.lineWidth=7;qctx.strokeStyle="#18042b";qctx.strokeText("?",0,0);
-    qctx.lineWidth=3;qctx.strokeStyle="#f7edff";qctx.strokeText("?",0,0);
-    qctx.fillStyle=i%2?"#ffe947":"#52eaff";qctx.fillText("?",0,0);
-    qctx.restore();
-  });
-
-  // Header plaque.
-  qctx.save();
-  qctx.shadowColor="#14001d";qctx.shadowBlur=0;qctx.shadowOffsetX=8;qctx.shadowOffsetY=8;
-  qctx.fillStyle="#16051e";qctx.fillRect(355,66,570,124);
-  qctx.restore();
-  qctx.lineWidth=8;qctx.strokeStyle="#ffe93e";qctx.strokeRect(355,66,570,124);
-  qctx.lineWidth=3;qctx.strokeStyle="#28e9fa";qctx.strokeRect(365,76,550,104);
-
-  qctx.font="900 66px monospace";
-  qctx.textAlign="center";qctx.textBaseline="middle";
-  const heading=String(card.heading||"Викторина").slice(0,40);
-  const chars=Array.from(heading);
-  const palette=["#ffdf31","#4befff","#ff5c51","#b5ff3e","#ff72e9","#ffffff"];
-  let fontSize=66;
-  while(qctx.measureText(heading).width>500 && fontSize>30){
-    fontSize-=2;qctx.font="900 "+fontSize+"px monospace";
-  }
-  let x=640-qctx.measureText(heading).width/2;
-  chars.forEach((ch,i)=>{
-    qctx.font="900 "+fontSize+"px monospace";
-    qctx.lineWidth=5;qctx.strokeStyle="#170420";qctx.strokeText(ch,x+qctx.measureText(ch).width/2,128);
-    qctx.fillStyle=palette[i%palette.length];
-    qctx.fillText(ch,x+qctx.measureText(ch).width/2,128);
-    x+=qctx.measureText(ch).width;
-  });
-
-  // Card number and time.
-  qctx.fillStyle="rgba(5,8,18,.92)";
-  qctx.fillRect(24,18,190,48);
-  qctx.fillStyle="#fff";qctx.font="bold 25px monospace";
-  qctx.textAlign="left";qctx.fillText(String(card.number||cardIndex+1)+" · "+String(card.time||"0:00"),38,49);
-
-  if(card.rule){
-    qctx.fillStyle="rgba(115,45,0,.96)";
-    qctx.fillRect(1010,18,246,48);
-    qctx.fillStyle="#fff2a3";qctx.font="bold 17px monospace";
-    qctx.textAlign="center";qctx.fillText("ОДНА ЛОЖЬ — ПРАВДА",1133,49,232);
-  }
-
-  const rows=[250,390,530];
-  (card.options||["","",""]).slice(0,3).forEach((value,i)=>{
-    const y=rows[i];
-    qctx.fillStyle="#17051f";
-    qctx.fillRect(34,y,1212,102);
-    qctx.lineWidth=8;qctx.strokeStyle="#ffe93c";qctx.strokeRect(34,y,1212,102);
-    qctx.lineWidth=3;qctx.strokeStyle="#05e4f2";qctx.strokeRect(43,y+8,1194,86);
-    qctx.fillStyle="rgba(0,0,0,.28)";
-    qctx.fillRect(53,y+16,1174,70);
-    qctx.save();
-    drawRainbowText(qctx,value,640,y+51,1120,32);
-    qctx.restore();
-  });
-  drawWatermark(qctx,document.getElementById("watermarkQuiz").checked);
-  document.getElementById("quizStatus").textContent="CARD "+(cardIndex+1)+" / "+cards.length;
-  document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
+ });
 }
+function drawQuizScene(card){
+ const c=card||cards[cardIndex];
+ const ctx=quizCtx;
+ ctx.clearRect(0,0,W,H);
+ ctx.save();
+ ctx.scale(1.5,1.5);
 
-function updateTextFromControls(){
-  renderText();
-}
-["screenText","fontSize","textColor","backgroundColor","textAlign","pixelMode","scanlines","watermarkText"].forEach(id=>{
-  document.getElementById(id).addEventListener("input",updateTextFromControls);
-  document.getElementById(id).addEventListener("change",updateTextFromControls);
-});
+ ctx.fillStyle="#f300d8";
+ ctx.fillRect(0,0,1280,720);
+ const stripeColors=["#08d9ef","#f300d8","#ffe93d","#08d9ef","#f300d8"];
+ let i=0;
+ for(let x=-780;x<1500;x+=132){
+  ctx.beginPath();
+  ctx.moveTo(x,0);
+  ctx.lineTo(x+66,0);
+  ctx.lineTo(x+786,720);
+  ctx.lineTo(x+720,720);
+  ctx.closePath();
+  ctx.fillStyle=stripeColors[i%stripeColors.length];
+  ctx.fill();
+  i++;
+ }
 
-function fillQuizForm(){
-  const c=cards[cardIndex];
-  document.getElementById("quizHeading").value=c.heading||"Викторина";
-  document.getElementById("quizNumber").value=c.number||String(cardIndex+1);
-  document.getElementById("quizTime").value=c.time||"0:00";
-  for(let i=0;i<3;i++)document.getElementById("option"+i).value=(c.options||[])[i]||"";
-  document.getElementById("correctOption").value=String(c.correct||0);
-  document.getElementById("ruleHint").checked=!!c.rule;
-  document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
-  renderQuiz();
+ const marks=[
+  [82,185,88,-7,"#ffeb33"],[254,120,70,7,"#53efff"],[1120,170,94,5,"#f7ef38"],
+  [1210,370,102,-8,"#ffffff"],[90,620,92,4,"#50eaff"],[350,680,72,-6,"#ffec36"],
+  [900,685,88,7,"#f9f2ff"],[1185,620,92,-7,"#ffed3f"],[665,90,84,6,"#ffffff"],
+  [510,645,68,-3,"#55efff"],[40,405,78,7,"#ffec40"],[1260,480,88,-8,"#ff77e9"]
+ ];
+ marks.forEach((m)=>{
+  ctx.save();
+  ctx.translate(m[0],m[1]);
+  ctx.rotate(m[3]*Math.PI/180);
+  ctx.font='900 '+m[2]+'px "Pixelify Sans",monospace';
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.lineWidth=8;ctx.strokeStyle="#13051c";ctx.strokeText("?",0,0);
+  ctx.lineWidth=3;ctx.strokeStyle="#fff6ff";ctx.strokeText("?",0,0);
+  ctx.fillStyle=m[4];ctx.fillText("?",0,0);
+  ctx.restore();
+ });
+
+ // The dark title plaque and double pixel border.
+ ctx.fillStyle="#17051e";
+ ctx.fillRect(350,66,580,128);
+ ctx.lineWidth=8;ctx.strokeStyle="#ffed3b";ctx.strokeRect(350,66,580,128);
+ ctx.lineWidth=3;ctx.strokeStyle="#2de7f5";ctx.strokeRect(362,78,556,104);
+
+ const heading=String(c.heading||"Викторина").slice(0,40);
+ ctx.font=readyFont("quiz",67);
+ ctx.textAlign="center";ctx.textBaseline="middle";
+ let titleSize=67;
+ while(ctx.measureText(heading).width>520&&titleSize>30){
+  titleSize-=2;ctx.font=readyFont("quiz",titleSize);
+ }
+ let titleX=640-ctx.measureText(heading).width/2;
+ const titlePalette=["#ffde34","#5befff","#ff5b50","#b3ff4a","#ff79e7","#ffffff"];
+ Array.from(heading).forEach((ch,index)=>{
+  ctx.font=readyFont("quiz",titleSize);
+  const charWidth=ctx.measureText(ch).width;
+  ctx.lineWidth=5;ctx.strokeStyle="#16031d";
+  ctx.strokeText(ch,titleX+charWidth/2,130);
+  ctx.fillStyle=titlePalette[index%titlePalette.length];
+  ctx.fillText(ch,titleX+charWidth/2,130);
+  titleX+=charWidth;
+ });
+
+ // Number and time plaque.
+ ctx.fillStyle="rgba(4,8,18,.94)";
+ ctx.fillRect(22,18,190,48);
+ ctx.font='bold 25px ui-monospace,monospace';
+ ctx.textAlign="left";ctx.textBaseline="middle";
+ ctx.fillStyle="#ffffff";
+ ctx.fillText(String(c.number||cardIndex+1)+" · "+String(c.time||"0:00"),36,42,165);
+
+ if(c.rule){
+  ctx.fillStyle="rgba(113,44,0,.96)";
+  ctx.fillRect(1000,18,256,48);
+  ctx.font='bold 17px "Pixelify Sans",monospace';
+  ctx.textAlign="center";
+  ctx.fillStyle="#fff3a4";
+  ctx.fillText("ОДНА ЛОЖЬ — ПРАВДА",1128,42,240);
+ }
+
+ const rowYs=[250,390,530];
+ (c.options||["","",""]).slice(0,3).forEach((value,row)=>{
+  const y=rowYs[row];
+  ctx.fillStyle="#16051e";
+  ctx.fillRect(34,y,1212,104);
+  ctx.lineWidth=8;ctx.strokeStyle="#ffec3c";ctx.strokeRect(34,y,1212,104);
+  ctx.lineWidth=3;ctx.strokeStyle="#06e5f5";ctx.strokeRect(43,y+8,1194,88);
+  ctx.fillStyle="rgba(0,0,0,.22)";
+  ctx.fillRect(53,y+17,1174,70);
+  ctx.save();
+  drawRainbowText(ctx,String(value||""),640,y+52,1110,35);
+  ctx.restore();
+ });
+ ctx.restore();
+
+ const oldMode=currentMode;
+ currentMode="quiz";
+ drawWatermark(ctx);
+ currentMode=oldMode;
+ document.getElementById("quizStatus").textContent="CARD "+(cardIndex+1)+" / "+cards.length;
+ document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
 }
-function saveQuizForm(){
-  const c=cards[cardIndex];
-  c.heading=document.getElementById("quizHeading").value;
-  c.number=document.getElementById("quizNumber").value;
-  c.time=document.getElementById("quizTime").value;
-  c.options=[0,1,2].map(i=>document.getElementById("option"+i).value);
-  c.correct=Number(document.getElementById("correctOption").value);
-  c.rule=document.getElementById("ruleHint").checked;
-  renderQuiz();
-  try{localStorage.setItem("creeperArgQuizCards",JSON.stringify(cards));}catch(e){}
-}
-["quizHeading","quizNumber","quizTime","option0","option1","option2","correctOption","ruleHint","watermarkQuiz"].forEach(id=>{
-  document.getElementById(id).addEventListener("input",()=>{saveQuizForm();});
-  document.getElementById(id).addEventListener("change",()=>{saveQuizForm();});
-});
 
 function switchMode(mode){
-  const isText=mode==="text";
-  textPanel.style.display=isText?"grid":"none";
-  quizPanel.style.display=isText?"none":"grid";
-  textTab.classList.toggle("active",isText);
-  quizTab.classList.toggle("active",!isText);
-  if(!isText)renderQuiz();else renderText();
+ currentMode=mode;
+ const text=mode==="text";
+ textPanel.style.display=text?"grid":"none";
+ quizPanel.style.display=text?"none":"grid";
+ textTab.classList.toggle("active",text);
+ quizTab.classList.toggle("active",!text);
+ renderActive();
 }
+function renderActive(){
+ if(currentMode==="text")drawTextScene();
+ else drawQuizScene(cards[cardIndex]);
+}
+function fillQuizForm(){
+ const c=cards[cardIndex];
+ document.getElementById("quizNumber").value=c.number||String(cardIndex+1);
+ document.getElementById("quizTime").value=c.time||"0:00";
+ document.getElementById("quizHeading").value=c.heading||"Викторина";
+ for(let i=0;i<3;i++)document.getElementById("option"+i).value=(c.options||[])[i]||"";
+ document.getElementById("ruleHint").checked=!!c.rule;
+ document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
+ drawQuizScene(c);
+}
+function saveQuizForm(){
+ const c=cards[cardIndex];
+ c.number=document.getElementById("quizNumber").value;
+ c.time=document.getElementById("quizTime").value;
+ c.heading=document.getElementById("quizHeading").value;
+ c.options=[0,1,2].map(i=>document.getElementById("option"+i).value);
+ c.rule=document.getElementById("ruleHint").checked;
+ drawQuizScene(c);
+ try{localStorage.setItem("creeperArgQuizCards",JSON.stringify(cards));}catch(error){}
+}
+function setStatus(id,message){document.getElementById(id).textContent=message;}
+
+[
+ "screenLabel","screenText","textSize","textColor","backgroundColor","textAlign",
+ "lineSpacing","scanlines","textWatermark","textFont"
+].forEach(id=>{
+ const el=document.getElementById(id);
+ el.addEventListener("input",drawTextScene);
+ el.addEventListener("change",drawTextScene);
+});
+[
+ "quizHeading","quizNumber","quizTime","option0","option1","option2","ruleHint","quizFont","quizWatermark"
+].forEach(id=>{
+ const el=document.getElementById(id);
+ el.addEventListener("input",saveQuizForm);
+ el.addEventListener("change",saveQuizForm);
+});
+
 textTab.addEventListener("click",()=>switchMode("text"));
 quizTab.addEventListener("click",()=>switchMode("quiz"));
 
-function downloadCanvas(canvas,filename,statusId){
-  canvas.toBlob(blob=>{
-    if(!blob){document.getElementById(statusId).textContent="EXPORT ERROR";return;}
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;a.download=filename;
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1200);
-    document.getElementById(statusId).textContent="PNG SAVED";
-  },"image/png");
-}
-document.getElementById("saveText").addEventListener("click",()=>{
-  renderText();downloadCanvas(preview,"creeper-arg-text.png","textStatus");
+document.getElementById("customFont").addEventListener("change",async event=>{
+ const file=event.target.files&&event.target.files[0];
+ if(!file)return;
+ try{
+  const bytes=await file.arrayBuffer();
+  const family="ARGUploadedFont";
+  const face=new FontFace(family,bytes,{weight:"100 900"});
+  await face.load();
+  document.fonts.add(face);
+  customFontFamily=family;
+  ["textFont","quizFont"].forEach(id=>{
+   const select=document.getElementById(id);
+   let option=select.querySelector('option[value="custom"]');
+   if(option){option.disabled=false;option.textContent="Загруженный шрифт";}
+   select.value="custom";
+  });
+  await document.fonts.ready;
+  drawTextScene();drawQuizScene(cards[cardIndex]);
+  setStatus("textStatus","CUSTOM FONT READY");
+ }catch(error){
+  setStatus("textStatus","FONT LOAD ERROR");
+ }
 });
+
 document.getElementById("resetText").addEventListener("click",()=>{
-  document.getElementById("screenText").value="СООБЩЕНИЕ НЕ НАЙДЕНО\nПОПРОБУЙТЕ ЕЩЁ РАЗ";
-  document.getElementById("fontSize").value="66";
-  document.getElementById("textColor").value="#59e8ff";
-  document.getElementById("backgroundColor").value="#0617a8";
-  document.getElementById("textAlign").value="center";
-  document.getElementById("pixelMode").value="pixel";
-  document.getElementById("scanlines").checked=true;
-  document.getElementById("watermarkText").checked=true;
-  renderText();
+ document.getElementById("screenLabel").value="шестая большая правда";
+ document.getElementById("screenText").value="Когда всё станет равным, я достигну предела\nЗавтра оставляет мне больше имён, чем сегодня\nПослезавтра исчезнет даже различие\nМежду началом и концом";
+ document.getElementById("textSize").value="58";
+ document.getElementById("textColor").value="#62e8ff";
+ document.getElementById("backgroundColor").value="#07178f";
+ document.getElementById("textAlign").value="left";
+ document.getElementById("lineSpacing").value="116";
+ document.getElementById("scanlines").checked=true;
+ document.getElementById("textWatermark").checked=true;
+ drawTextScene();
 });
-document.getElementById("saveQuiz").addEventListener("click",()=>{
-  saveQuizForm();
-  const c=cards[cardIndex];
-  const safe=String(c.number||cardIndex+1).replace(/[^a-z0-9_-]/gi,"");
-  downloadCanvas(quizPreview,"creeper-arg-quiz-"+safe+".png","quizStatus");
-});
+
 document.getElementById("prevCard").addEventListener("click",()=>{
-  saveQuizForm();cardIndex=(cardIndex-1+cards.length)%cards.length;fillQuizForm();
+ saveQuizForm();
+ cardIndex=(cardIndex-1+cards.length)%cards.length;
+ fillQuizForm();
 });
 document.getElementById("nextCard").addEventListener("click",()=>{
-  saveQuizForm();cardIndex=(cardIndex+1)%cards.length;fillQuizForm();
+ saveQuizForm();
+ cardIndex=(cardIndex+1)%cards.length;
+ fillQuizForm();
 });
 document.getElementById("addCard").addEventListener("click",()=>{
-  saveQuizForm();
-  cards.push({heading:"Викторина",number:String(cards.length+1),time:"0:00",options:["Первое утверждение","Второе утверждение","Третье утверждение"],correct:0,rule:false});
-  cardIndex=cards.length-1;fillQuizForm();saveQuizForm();
+ saveQuizForm();
+ const n=cards.length+1;
+ cards.push({number:String(n),time:"0:00",heading:"Викторина",options:["Первое утверждение","Второе утверждение","Третье утверждение"],rule:false});
+ cardIndex=cards.length-1;
+ fillQuizForm();saveQuizForm();
 });
 document.getElementById("deleteCard").addEventListener("click",()=>{
-  if(cards.length<=1)return;
-  cards.splice(cardIndex,1);cardIndex=Math.max(0,cardIndex-1);fillQuizForm();saveQuizForm();
+ if(cards.length<=1)return;
+ cards.splice(cardIndex,1);
+ cardIndex=Math.max(0,cardIndex-1);
+ fillQuizForm();saveQuizForm();
+});
+
+function downloadCanvas(canvas,filename,statusId){
+ canvas.toBlob(blob=>{
+  if(!blob){setStatus(statusId,"PNG EXPORT ERROR");return;}
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1200);
+  setStatus(statusId,"PNG SAVED");
+ },"image/png");
+}
+document.getElementById("saveTextPng").addEventListener("click",()=>{
+ drawTextScene();downloadCanvas(textCanvas,"creeper-arg-text.png","textStatus");
+});
+document.getElementById("saveQuizPng").addEventListener("click",()=>{
+ saveQuizForm();
+ const safe=String(cards[cardIndex].number||cardIndex+1).replace(/[^a-z0-9_-]/gi,"");
+ downloadCanvas(quizCanvas,"creeper-arg-quiz-"+safe+".png","quizStatus");
 });
 document.getElementById("exportJson").addEventListener("click",()=>{
-  saveQuizForm();
-  const blob=new Blob([JSON.stringify({format:"creeper-arg-quiz",version:1,cards:cards},null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");a.href=url;a.download="creeper-arg-quiz.json";
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+ saveQuizForm();
+ const data={format:"creeper-arg-quiz",version:2,cardDuration:Number(document.getElementById("cardDuration").value)||1,cards:cards};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="creeper-arg-quiz.json";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
 });
 document.getElementById("importJson").addEventListener("click",()=>document.getElementById("jsonFile").click());
 document.getElementById("jsonFile").addEventListener("change",event=>{
-  const file=event.target.files&&event.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const data=JSON.parse(String(reader.result||""));
-      if(!data||data.format!=="creeper-arg-quiz"||!Array.isArray(data.cards)||!data.cards.length)throw new Error("bad format");
-      cards=data.cards.map((c,i)=>({
-        heading:String(c.heading||"Викторина").slice(0,40),
-        number:String(c.number||i+1).slice(0,4),
-        time:String(c.time||"0:00").slice(0,8),
-        options:[0,1,2].map(n=>String((c.options||[])[n]||"").slice(0,140)),
-        correct:Math.max(0,Math.min(2,Number(c.correct)||0)),
-        rule:!!c.rule
-      }));
-      cardIndex=0;fillQuizForm();saveQuizForm();
-      document.getElementById("quizStatus").textContent="JSON LOADED";
-    }catch(error){document.getElementById("quizStatus").textContent="INVALID JSON";}
-    event.target.value="";
-  };
-  reader.readAsText(file);
+ const file=event.target.files&&event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(String(reader.result||""));
+   if(data.format!=="creeper-arg-quiz"||!Array.isArray(data.cards)||!data.cards.length)throw new Error("invalid quiz");
+   cards=data.cards.map((c,i)=>({
+    number:String(c.number||i+1).slice(0,4),
+    time:String(c.time||"0:00").slice(0,8),
+    heading:String(c.heading||"Викторина").slice(0,40),
+    options:[0,1,2].map(n=>String((c.options||[])[n]||"").slice(0,140)),
+    rule:!!c.rule
+   }));
+   if(data.cardDuration)document.getElementById("cardDuration").value=String(data.cardDuration);
+   cardIndex=0;fillQuizForm();saveQuizForm();
+   setStatus("quizStatus","JSON LOADED");
+  }catch(error){setStatus("quizStatus","INVALID JSON");}
+  event.target.value="";
+ };
+ reader.readAsText(file);
 });
 
-try{
-  const saved=localStorage.getItem("creeperArgQuizCards");
-  if(saved){
-    const parsed=JSON.parse(saved);
-    if(Array.isArray(parsed)&&parsed.length)cards=parsed;
+function ensureAudioContext(){
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)throw new Error("Web Audio не поддерживается этим браузером.");
+ if(!previewAudioContext||previewAudioContext.state==="closed")previewAudioContext=new AudioContextClass();
+ return previewAudioContext;
+}
+async function loadMediabunny(){
+ if(!mediabunnyPromise){
+  mediabunnyPromise=import("https://cdn.jsdelivr.net/npm/mediabunny@1.64.0/dist/bundles/mediabunny.min.mjs");
+ }
+ return mediabunnyPromise;
+}
+async function extractAudioFromFile(file,startSeconds,endSeconds){
+ const lib=await loadMediabunny();
+ const input=new lib.Input({formats:lib.ALL_FORMATS,source:new lib.BlobSource(file)});
+ try{
+  const track=await input.getPrimaryAudioTrack();
+  if(!track)throw new Error("В файле не найдена аудиодорожка.");
+  if(!(await track.canDecode()))throw new Error("Браузер не может декодировать аудиокодек этого файла.");
+  const sourceDuration=await input.computeDuration();
+  let start=Math.max(0,startSeconds);
+  let end=Math.min(sourceDuration,endSeconds);
+  if(start>=sourceDuration){
+   start=0;
+   end=Math.min(sourceDuration,Math.max(1,endSeconds-startSeconds));
   }
-}catch(e){}
-renderText();
+  if(end<=start)throw new Error("Конец фрагмента должен быть позже начала.");
+  const sink=new lib.AudioBufferSink(track);
+  const chunks=[];
+  for await(const entry of sink.buffers(start,end)){
+   chunks.push(entry);
+  }
+  if(!chunks.length)throw new Error("В выбранном промежутке нет аудиоданных.");
+
+  const first=chunks[0].buffer;
+  const sampleRate=first.sampleRate;
+  const channelCount=first.numberOfChannels;
+  const frameCount=Math.max(1,Math.ceil((end-start)*sampleRate));
+  const audioContext=ensureAudioContext();
+  const output=audioContext.createBuffer(channelCount,frameCount,sampleRate);
+
+  chunks.forEach(entry=>{
+   const buffer=entry.buffer;
+   const timestamp=Number(entry.timestamp)||0;
+   const sourceStart=Math.max(0,Math.round((start-timestamp)*sampleRate));
+   const targetStart=Math.max(0,Math.round((timestamp-start)*sampleRate));
+   const copyLength=Math.min(buffer.length-sourceStart,frameCount-targetStart);
+   if(copyLength<=0)return;
+   for(let channel=0;channel<channelCount;channel++){
+    const sourceChannel=Math.min(channel,buffer.numberOfChannels-1);
+    const sourceData=buffer.getChannelData(sourceChannel);
+    const destination=output.getChannelData(channel);
+    destination.set(sourceData.subarray(sourceStart,sourceStart+copyLength),targetStart);
+   }
+  });
+  return {buffer:output,start,end,sourceDuration};
+ }finally{
+  input.dispose();
+ }
+}
+
+document.getElementById("mediaInput").addEventListener("change",event=>{
+ const file=event.target.files&&event.target.files[0];
+ sourceAudioBuffer=null;
+ sourceAudioName="";
+ document.getElementById("previewAudio").disabled=true;
+ document.getElementById("stopAudio").disabled=true;
+ if(!file){
+  document.getElementById("mediaFileName").textContent="Файл не выбран";
+  setStatus("audioStatus","Аудио не загружено.");
+  return;
+ }
+ sourceAudioName=file.name;
+ document.getElementById("mediaFileName").textContent=file.name+" · "+Math.round(file.size/1024/1024*10)/10+" MB";
+ setStatus("audioStatus","Файл выбран. Нажми «ИЗВЛЕЧЬ ЗВУК».");
+ const startField=document.getElementById("audioStart");
+ const endField=document.getElementById("audioEnd");
+ const start=Number(startField.value);
+ const end=Number(endField.value);
+ if(start>=end){startField.value="0";endField.value="8";}
+});
+
+document.getElementById("extractAudio").addEventListener("click",async()=>{
+ const file=document.getElementById("mediaInput").files&&document.getElementById("mediaInput").files[0];
+ if(!file){setStatus("audioStatus","Сначала выбери исходное видео или аудиофайл.");return;}
+ const button=document.getElementById("extractAudio");
+ button.disabled=true;
+ setStatus("audioStatus","Читаю аудиодорожку локально…");
+ try{
+  const result=await extractAudioFromFile(
+   file,
+   Number(document.getElementById("audioStart").value),
+   Number(document.getElementById("audioEnd").value)
+  );
+  sourceAudioBuffer=result.buffer;
+  sourceAudioStart=result.start;
+  sourceAudioEnd=result.end;
+  document.getElementById("audioStart").value=result.start.toFixed(2);
+  document.getElementById("audioEnd").value=result.end.toFixed(2);
+  document.getElementById("previewAudio").disabled=false;
+  setStatus("audioStatus","Звук извлечён: "+result.buffer.duration.toFixed(2)+" сек. Источник: "+file.name+". Фрагмент "+result.start.toFixed(2)+"–"+result.end.toFixed(2)+" сек.");
+ }catch(error){
+  setStatus("audioStatus","Не удалось извлечь звук: "+(error&&error.message?error.message:String(error)));
+ }finally{
+  button.disabled=false;
+ }
+});
+document.getElementById("previewAudio").addEventListener("click",async()=>{
+ if(!sourceAudioBuffer)return;
+ try{
+  const context=ensureAudioContext();
+  await context.resume();
+  if(previewAudioSource){try{previewAudioSource.stop();}catch(error){}}
+  previewAudioSource=context.createBufferSource();
+  previewAudioSource.buffer=sourceAudioBuffer;
+  previewAudioSource.connect(context.destination);
+  previewAudioSource.onended=()=>{document.getElementById("stopAudio").disabled=true;};
+  previewAudioSource.start();
+  document.getElementById("stopAudio").disabled=false;
+  setStatus("audioStatus","Воспроизведение фрагмента…");
+ }catch(error){setStatus("audioStatus","Не удалось прослушать: "+error.message);}
+});
+document.getElementById("stopAudio").addEventListener("click",()=>{
+ if(previewAudioSource){try{previewAudioSource.stop();}catch(error){}previewAudioSource=null;}
+ document.getElementById("stopAudio").disabled=true;
+ setStatus("audioStatus",sourceAudioBuffer?"Аудиофрагмент загружен.":"Аудио не загружено.");
+});
+
+function fitAudioBuffer(buffer,duration){
+ if(!buffer)return null;
+ const context=ensureAudioContext();
+ const frames=Math.max(1,Math.ceil(duration*buffer.sampleRate));
+ const fitted=context.createBuffer(buffer.numberOfChannels,frames,buffer.sampleRate);
+ const count=Math.min(frames,buffer.length);
+ for(let channel=0;channel<buffer.numberOfChannels;channel++){
+  fitted.getChannelData(channel).set(buffer.getChannelData(channel).subarray(0,count));
+ }
+ return fitted;
+}
+function getVideoDuration(){
+ if(currentMode==="text"){
+  return Math.max(1,Math.min(180,Number(document.getElementById("textDuration").value)||5));
+ }
+ const perCard=Math.max(.25,Math.min(20,Number(document.getElementById("cardDuration").value)||1));
+ return cards.length*perCard;
+}
+function renderForExport(frame){
+ if(currentMode==="text"){
+  drawTextScene();
+  return;
+ }
+ const perCard=Math.max(.25,Math.min(20,Number(document.getElementById("cardDuration").value)||1));
+ const index=Math.min(cards.length-1,Math.floor((frame/FPS)/perCard));
+ drawQuizScene(cards[index]);
+}
+async function exportVideo(format){
+ if(activeExportController)return;
+ const mime=chooseRecordingMimeType(format);
+ if(!mime){
+  setStatus("exportStatus",format.toUpperCase()+" недоступен в этом браузере через MediaRecorder. Выбери другой формат.");
+  return;
+ }
+ await waitFonts();
+ if(currentMode==="quiz")saveQuizForm();else drawTextScene();
+ const canvas=currentMode==="text"?textCanvas:quizCanvas;
+ const duration=getVideoDuration();
+ const frameCount=Math.max(1,Math.ceil(duration*FPS));
+ const controller=new AbortController();
+ activeExportController=controller;
+ document.getElementById("cancelExport").style.display="inline-block";
+ document.getElementById("exportMp4").disabled=true;
+ document.getElementById("exportWebm").disabled=true;
+ document.getElementById("progressBar").style.width="0%";
+ setStatus("exportStatus","Подготовка "+format.toUpperCase()+" · "+duration.toFixed(2)+" сек.");
+ let fittedAudio=null;
+ try{
+  if(sourceAudioBuffer)fittedAudio=fitAudioBuffer(sourceAudioBuffer,duration);
+  const blob=await recordCanvas(canvas,{
+   format:format,
+   fps:FPS,
+   videoBitsPerSecond:12_000_000,
+   audioBitsPerSecond:192_000,
+   audioBuffer:fittedAudio||undefined,
+   signal:controller.signal,
+   onState:state=>{
+    if(state==="preparing")setStatus("exportStatus","Подготовка записи…");
+    if(state==="recording")setStatus("exportStatus","Идёт запись "+format.toUpperCase()+"…");
+    if(state==="complete")setStatus("exportStatus","Файл готов.");
+    if(state==="error")setStatus("exportStatus","Ошибка видеозаписи.");
+   },
+   render:async({signal,waitForFrame})=>{
+    for(let frame=0;frame<frameCount;frame++){
+     if(signal.aborted)throw signal.reason||new DOMException("Aborted","AbortError");
+     renderForExport(frame);
+     if(frame%6===0){
+      document.getElementById("progressBar").style.width=Math.min(100,(frame/frameCount)*100).toFixed(1)+"%";
+      setStatus("exportStatus","Кадр "+(frame+1)+" / "+frameCount+" · "+Math.round((frame+1)/frameCount*100)+"%");
+     }
+     await waitForFrame(signal,1000/FPS);
+    }
+   }
+  });
+  const ext=format==="mp4"?"mp4":"webm";
+  const safeName=currentMode==="text"?"creeper-arg-text":"creeper-arg-quiz";
+  downloadRecording(blob,safeName+"."+ext);
+  document.getElementById("progressBar").style.width="100%";
+  setStatus("exportStatus","Сохранено: "+safeName+"."+ext+" · "+Math.round(blob.size/1024/1024*10)/10+" MB");
+ }catch(error){
+  if(error&&error.name==="AbortError"){
+   setStatus("exportStatus","Экспорт отменён.");
+  }else{
+   setStatus("exportStatus","Ошибка: "+(error&&error.message?error.message:String(error)));
+  }
+ }finally{
+  activeExportController=null;
+  document.getElementById("cancelExport").style.display="none";
+  document.getElementById("exportMp4").disabled=false;
+  document.getElementById("exportWebm").disabled=false;
+ }
+}
+document.getElementById("exportMp4").addEventListener("click",()=>exportVideo("mp4"));
+document.getElementById("exportWebm").addEventListener("click",()=>exportVideo("webm"));
+document.getElementById("cancelExport").addEventListener("click",()=>{
+ if(activeExportController)activeExportController.abort();
+});
+
+function updateEngineStatus(){
+ const mp4=chooseRecordingMimeType("mp4");
+ const webm=chooseRecordingMimeType("webm");
+ const dot=document.getElementById("engineDot");
+ if(mp4){
+  dot.className="dot ok";
+  setStatus("engineStatus","MP4 поддерживается: "+mp4);
+ }else if(webm){
+  dot.className="dot bad";
+  setStatus("engineStatus","MP4 не поддерживается; доступен WebM.");
+ }else{
+  dot.className="dot bad";
+  setStatus("engineStatus","MediaRecorder недоступен в этом браузере.");
+ }
+}
+
+try{
+ const saved=localStorage.getItem("creeperArgQuizCards");
+ if(saved){
+  const parsed=JSON.parse(saved);
+  if(Array.isArray(parsed)&&parsed.length){
+   cards=parsed.map((c,i)=>({
+    number:String(c.number||i+1).slice(0,4),
+    time:String(c.time||"0:00").slice(0,8),
+    heading:String(c.heading||"Викторина").slice(0,40),
+    options:[0,1,2].map(n=>String((c.options||[])[n]||"").slice(0,140)),
+    rule:!!c.rule
+   }));
+  }
+ }
+}catch(error){}
+document.getElementById("cardDuration").value="1";
 fillQuizForm();
-})();
+waitFonts().then(()=>{drawTextScene();drawQuizScene(cards[cardIndex]);}).catch(()=>{drawTextScene();drawQuizScene(cards[cardIndex]);});
+updateEngineStatus();
 </script>
 </body>
 </html>
