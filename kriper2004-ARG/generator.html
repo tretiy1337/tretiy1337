@@ -154,7 +154,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <div class="panel preview-panel">
 <div class="preview-head"><span>ORIGINAL-STYLE SCREEN · 1920 × 1080</span><span id="textStatus">READY</span></div>
 <div class="canvas-wrap"><canvas id="textCanvas" width="1920" height="1080"></canvas></div>
-<p class="hint">Плашка находится у верхнего края. Основной текст располагается в центральной области кадра, как в референсе. Фон, сканлайны и водяной знак также рисуются на Canvas.</p>
+<p class="hint">Плашка находится у верхнего края. Основной текст располагается в центральной области кадра, как в референсе. По умолчанию выбран Pixelify Sans с поддержкой кириллицы; точный исходный файл шрифта в одном скриншоте не определяется. Для точного совпадения можно загрузить оригинальный TTF/OTF.</p>
 </div>
 </section>
 
@@ -222,7 +222,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 
 <section class="panel audio-panel">
 <h2>Звук викторины · извлечение из исходного видео</h2>
-<p class="hint">В исходном ролике «0 0» викторина находится примерно на 1:41–1:49. Загрузи файл видео или отдельный аудиофайл: дорожка будет прочитана локально в браузере, а выбранный фрагмент добавится в MP4.</p>
+<p class="hint">В исходном ролике <a href="https://youtu.be/LXYMa45krME" target="_blank" rel="noopener">«0 0»</a> викторина находится примерно на 1:41–1:49. Загрузи файл видео или отдельный аудиофайл: дорожка будет прочитана локально в браузере, а выбранный фрагмент добавится в MP4. Файл не отправляется на сервер.</p>
 <div class="audio-grid">
 <div class="file-drop">
 <label for="mediaInput" class="field-label">Исходное видео / аудио</label>
@@ -629,7 +629,7 @@ function saveQuizForm(){
  c.options=[0,1,2].map(i=>document.getElementById("option"+i).value);
  c.rule=document.getElementById("ruleHint").checked;
  drawQuizScene(c);
- try{localStorage.setItem("creeperArgQuizCards",JSON.stringify(cards));}catch(error){}
+ try{localStorage.setItem("creeperArgQuizCardsV2",JSON.stringify(cards));}catch(error){}
 }
 function setStatus(id,message){document.getElementById(id).textContent=message;}
 
@@ -1008,7 +1008,7 @@ function updateEngineStatus(){
 }
 
 try{
- const saved=localStorage.getItem("creeperArgQuizCards");
+ const saved=localStorage.getItem("creeperArgQuizCardsV2");
  if(saved){
   const parsed=JSON.parse(saved);
   if(Array.isArray(parsed)&&parsed.length){
