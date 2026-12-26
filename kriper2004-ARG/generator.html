@@ -433,7 +433,9 @@ function wrapLines(ctx,text,maxWidth){
 function drawWatermark(ctx){
  const enabled=currentMode==="text"
   ?document.getElementById("textWatermark").checked
-  :document.getElementById("quizWatermark").checked;
+  :(currentMode==="realQuiz"
+    ?document.getElementById("realQuizWatermark").checked
+    :document.getElementById("quizWatermark").checked);
  if(!enabled)return;
  ctx.save();
  const size=20;
@@ -854,19 +856,19 @@ function drawRealQuizScene(question,elapsed,updateUI=true){
  const titleY=355-eased*270;
  ctx.save();
  ctx.fillStyle="#08000f";
- roundedPanelPath(ctx,142,titleY-53,996,88,10);ctx.fill();
+ roundedPanelPath(ctx,88,titleY-53,860,88,10);ctx.fill();
  ctx.fillStyle="#10001b";
- roundedPanelPath(ctx,132,titleY-62,996,88,10);ctx.fill();
+ roundedPanelPath(ctx,80,titleY-62,860,88,10);ctx.fill();
  ctx.lineWidth=5;
  ctx.strokeStyle="#b7c900";
- roundedPanelPath(ctx,132,titleY-62,996,88,10);ctx.stroke();
+ roundedPanelPath(ctx,80,titleY-62,860,88,10);ctx.stroke();
  ctx.textAlign="center";
  ctx.textBaseline="middle";
  ctx.font=readyFont("quiz",42);
  ctx.fillStyle="#f1f3d9";
  ctx.shadowColor="rgba(0,0,0,.7)";
  ctx.shadowBlur=5;
- ctx.fillText(String(q.heading||"Викторина").slice(0,54),630,titleY-18,920);
+ ctx.fillText(String(q.heading||"Викторина").slice(0,54),510,titleY-18,790);
  ctx.restore();
 
  if(elapsed>=settings.intro){
