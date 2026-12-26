@@ -71,6 +71,16 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .quiz-edit-card .two{grid-template-columns:1fr 1fr}
 .quiz-edit-card .option-edit{margin-bottom:6px}
 .quiz-edit-card .option-edit textarea{min-height:54px}
+.real-questions-editor{display:grid;gap:10px;max-height:690px;overflow:auto;padding-right:4px}
+.real-question-edit{border:1px solid #33495b;background:#09121d;padding:12px}
+.real-question-edit.active{border-color:#67dff5;box-shadow:inset 3px 0 #67dff5}
+.real-question-edit .field{margin-bottom:9px}
+.real-question-edit textarea{min-height:58px}
+.real-question-edit .answer-edit{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;margin-bottom:7px}
+.real-question-edit .answer-edit textarea{min-height:48px}
+.real-quiz-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.real-quiz-preview{margin-top:14px}
+@media(max-width:640px){.real-quiz-settings{grid-template-columns:1fr}}
 .quiz-edit-card .option-no{margin-top:4px}
 .card-editor-help{font-size:10px;color:#7f93a5;margin:-5px 0 11px}
 .card-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}
@@ -107,11 +117,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <main>
 <header><span>CREEPER ARG / CREATION TOOLS</span><a href="./index.html">← В АРХИВ</a></header>
 <h1>ARG GENERATOR</h1>
-<p class="sub">Собирай синие текстовые экраны и карточки викторины в стиле ролика «0 0». Предпросмотр, шрифт, звук, Canvas и экспорт видео.</p>
+<p class="sub">Создавай текстовые экраны, ARG-карточки и полноценные викторины с таймером, тремя ответами и автоматическим показом правильного варианта.</p>
 
 <div class="tabs">
 <button class="tab active" id="textTab" type="button">ТЕКСТОВЫЙ ЭКРАН</button>
-<button class="tab" id="quizTab" type="button">ВИКТОРИНА</button>
+<button class="tab" id="quizTab" type="button">ARG-КАРТОЧКИ</button>
+<button class="tab" id="realQuizTab" type="button">РЕАЛЬНАЯ ВИКТОРИНА</button>
 </div>
 
 <section class="layout" id="textPanel">
@@ -222,6 +233,36 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 </div>
 </section>
 
+
+<section class="layout" id="realQuizPanel" style="display:none">
+<div class="panel">
+<h2>Реальная викторина</h2>
+<p class="card-editor-help">Самостоятельный формат: заставка поднимается вверх, появляется вопрос, три ответа и обратный отсчёт. После нуля правильный вариант подсвечивается зелёным.</p>
+<div class="real-quiz-settings">
+<div class="field"><label for="realTimerSeconds">Таймер, секунд</label><input id="realTimerSeconds" type="number" min="1" max="300" step="1" value="30"></div>
+<div class="field"><label for="realIntroSeconds">Движение заголовка, секунд</label><input id="realIntroSeconds" type="number" min="0.5" max="8" step="0.5" value="2"></div>
+<div class="field"><label for="realRevealSeconds">Показ ответа, секунд</label><input id="realRevealSeconds" type="number" min="0.5" max="10" step="0.5" value="2"></div>
+</div>
+<div class="actions" style="margin:0 0 12px">
+<button class="action primary" id="realAddQuestion" type="button">+ ДОБАВИТЬ ВОПРОС</button>
+<span class="counter" id="realQuestionCounter">1 ВОПРОС</span>
+</div>
+<div id="realQuestionsEditor" class="real-questions-editor"></div>
+<div class="actions">
+<button class="action" id="realExportJson" type="button">ЭКСПОРТ ВИКТОРИНЫ</button>
+<button class="action" id="realImportJson" type="button">ИМПОРТ ВИКТОРИНЫ</button>
+<input id="realJsonFile" type="file" accept="application/json,.json" hidden>
+</div>
+<label class="check"><input id="realQuizWatermark" type="checkbox"> Водяной знак tretiy1337.github.io</label>
+<p class="hint">Экспортируй готовую викторину в MP4 или WebM ниже. JSON позволяет переносить вопросы и настройки между устройствами.</p>
+</div>
+<div class="panel preview-panel">
+<div class="preview-head"><span>LIVE QUIZ · 1920 × 1080</span><span id="realQuizStatus">QUESTION 1 / 1</span></div>
+<div class="canvas-wrap"><canvas id="realQuizCanvas" width="1920" height="1080"></canvas></div>
+<p class="hint">Предпросмотр автоматически повторяет цикл выбранного вопроса. В итоговом видео все вопросы идут последовательно.</p>
+</div>
+</section>
+
 <section class="panel audio-panel">
 <h2>Звук викторины · встроенная дорожка</h2>
 <p class="hint">Музыка извлечена из твоего загруженного видео и уже лежит в репозитории. При открытии страницы она загружается автоматически; при экспорте MP4/WebM попадает внутрь видео. Для прослушивания нажми кнопку ниже или просто перейди во вкладку «Викторина».</p>
@@ -260,7 +301,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <button class="action warn" id="cancelExport" type="button">ОТМЕНИТЬ</button>
 </div>
 <div class="progress"><span id="progressBar"></span></div>
-<div class="status-line" id="exportStatus">Текстовый экран: 5 секунд. Викторина: 8 карточек по 1 секунде.</div>
+<div class="status-line" id="exportStatus">Текстовый экран, ARG-карточки или реальная викторина с настраиваемым таймером.</div>
 <p class="hint">Экспорт выполняется твоим модулем <code>video-recording-engine.js</code>, который пишет Canvas и AudioBuffer через MediaRecorder. MP4 доступен только в браузерах, где есть поддержка MP4 MIME type; WebM оставлен как запасной формат.</p>
 </section>
 
@@ -281,13 +322,25 @@ let morsePreviewOffset=0;
 const domain="tretiy1337.github.io";
 const textCanvas=document.getElementById("textCanvas");
 const quizCanvas=document.getElementById("quizCanvas");
+const realQuizCanvas=document.getElementById("realQuizCanvas");
 const textCtx=textCanvas.getContext("2d");
 const quizCtx=quizCanvas.getContext("2d");
+const realQuizCtx=realQuizCanvas.getContext("2d");
 const textPanel=document.getElementById("textPanel");
 const quizPanel=document.getElementById("quizPanel");
+const realQuizPanel=document.getElementById("realQuizPanel");
 const textTab=document.getElementById("textTab");
 const quizTab=document.getElementById("quizTab");
+const realQuizTab=document.getElementById("realQuizTab");
 let currentMode="text";
+let realQuestions=[{
+ heading:"Вопрос 1",
+ question:"Какой вариант является правильным?",
+ options:["Первый вариант ответа","Второй вариант ответа","Третий вариант ответа"],
+ correctIndex:0
+}];
+let realQuestionIndex=0;
+let realPreviewEpoch=performance.now();
 let customFontFamily="";
 let customFontObjectUrl="";
 let sourceAudioBuffer=null;
@@ -768,28 +821,224 @@ function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animati
   document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
  }
 }
+
+function realQuizSettings(){
+ return {
+  timer:Math.max(1,Math.min(300,Number(document.getElementById("realTimerSeconds").value)||30)),
+  intro:Math.max(.5,Math.min(8,Number(document.getElementById("realIntroSeconds").value)||2)),
+  reveal:Math.max(.5,Math.min(10,Number(document.getElementById("realRevealSeconds").value)||2))
+ };
+}
+function realQuestionDuration(){
+ const settings=realQuizSettings();
+ return settings.intro+settings.timer+settings.reveal;
+}
+function drawRealQuizScene(question,elapsed,updateUI=true){
+ const q=question||realQuestions[realQuestionIndex]||realQuestions[0];
+ const ctx=realQuizCtx;
+ const settings=realQuizSettings();
+ const intro=Math.max(0,Math.min(settings.intro,elapsed));
+ const introProgress=Math.min(1,intro/settings.intro);
+ const eased=1-Math.pow(1-introProgress,3);
+ const timerElapsed=Math.max(0,elapsed-settings.intro);
+ const remaining=Math.max(0,settings.timer-timerElapsed);
+ const reveal=timerElapsed>=settings.timer;
+ ctx.clearRect(0,0,W,H);
+ ctx.save();
+ ctx.scale(1.5,1.5);
+ ctx.imageSmoothingEnabled=false;
+ drawQuizBackground(ctx,elapsed);
+ drawQuestionMarks(ctx,elapsed*.45);
+
+ // Title starts in the middle and travels to the top.
+ const titleY=355-eased*270;
+ ctx.save();
+ ctx.fillStyle="#08000f";
+ roundedPanelPath(ctx,142,titleY-53,996,88,10);ctx.fill();
+ ctx.fillStyle="#10001b";
+ roundedPanelPath(ctx,132,titleY-62,996,88,10);ctx.fill();
+ ctx.lineWidth=5;
+ ctx.strokeStyle="#b7c900";
+ roundedPanelPath(ctx,132,titleY-62,996,88,10);ctx.stroke();
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ ctx.font=readyFont("quiz",42);
+ ctx.fillStyle="#f1f3d9";
+ ctx.shadowColor="rgba(0,0,0,.7)";
+ ctx.shadowBlur=5;
+ ctx.fillText(String(q.heading||"Викторина").slice(0,54),630,titleY-18,920);
+ ctx.restore();
+
+ if(elapsed>=settings.intro){
+  // Countdown at the top, beside the raised title.
+  ctx.save();
+  ctx.fillStyle="#08000f";
+  roundedPanelPath(ctx,1010,104,224,92,9);ctx.fill();
+  ctx.lineWidth=4;
+  ctx.strokeStyle=reveal?"#58ef91":"#e6dc36";
+  roundedPanelPath(ctx,1010,104,224,92,9);ctx.stroke();
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.font='700 42px ui-monospace,monospace';
+  ctx.fillStyle=reveal?"#7dffac":"#fff7a1";
+  ctx.fillText(reveal?"00:00":String(Math.ceil(remaining)).padStart(2,"0"),1122,146);
+  ctx.fillStyle="#27313a";
+  ctx.fillRect(1018,179,208,8);
+  ctx.fillStyle=reveal?"#59ef91":"#e6dc36";
+  ctx.fillRect(1018,179,208*Math.max(0,remaining/settings.timer),8);
+  ctx.restore();
+
+  // Question panel.
+  ctx.save();
+  ctx.fillStyle="#08000f";
+  roundedPanelPath(ctx,35,226,1210,112,12);ctx.fill();
+  ctx.fillStyle="#101b29";
+  roundedPanelPath(ctx,27,218,1210,112,12);ctx.fill();
+  ctx.lineWidth=5;
+  ctx.strokeStyle="#68dff2";
+  roundedPanelPath(ctx,27,218,1210,112,12);ctx.stroke();
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.font=readyFont("quiz",30);
+  ctx.fillStyle="#f1f5fa";
+  const questionLines=wrapLines(ctx,String(q.question||"").trim(),1120).slice(0,2);
+  questionLines.forEach((line,i)=>ctx.fillText(line,632,265+(i-(questionLines.length-1)/2)*38,1120));
+  ctx.restore();
+
+  const rows=[365,472,579];
+  rows.forEach((y,index)=>{
+   const correct=reveal&&index===Number(q.correctIndex);
+   ctx.save();
+   ctx.fillStyle=correct?"#073b25":"#08000f";
+   roundedPanelPath(ctx,45,y+7,1190,82,12);ctx.fill();
+   ctx.fillStyle=correct?"#0d6840":"#111b29";
+   roundedPanelPath(ctx,35,y,1190,82,12);ctx.fill();
+   ctx.lineWidth=5;
+   ctx.strokeStyle=correct?"#63ff9c":"#e5df35";
+   roundedPanelPath(ctx,35,y,1190,82,12);ctx.stroke();
+   ctx.textAlign="center";
+   ctx.textBaseline="middle";
+   ctx.font=readyFont("quiz",25);
+   ctx.fillStyle=correct?"#caffd9":"#f1f2df";
+   ctx.fillText(String((q.options||[])[index]||""),630,y+41,1110);
+   ctx.restore();
+  });
+ }
+ ctx.restore();
+ const oldMode=currentMode;
+ currentMode="realQuiz";
+ drawWatermark(ctx);
+ currentMode=oldMode;
+ if(updateUI){
+  document.getElementById("realQuizStatus").textContent="QUESTION "+(realQuestionIndex+1)+" / "+realQuestions.length;
+ }
+}
+function drawRealQuizTimeline(timeSeconds,updateUI=false){
+ const perQuestion=realQuestionDuration();
+ const total=perQuestion*realQuestions.length;
+ const safeTime=Math.max(0,Math.min(timeSeconds,Math.max(0,total-1/FPS)));
+ const index=Math.min(realQuestions.length-1,Math.floor(safeTime/perQuestion));
+ const localTime=safeTime-index*perQuestion;
+ drawRealQuizScene(realQuestions[index],localTime,updateUI);
+}
+function persistRealQuestions(){
+ try{localStorage.setItem("creeperRealQuizV1",JSON.stringify(realQuestions));}catch(error){}
+}
+function renderRealQuestionEditors(){
+ const host=document.getElementById("realQuestionsEditor");
+ if(!host)return;
+ document.getElementById("realQuestionCounter").textContent=realQuestions.length+" ВОПРОСОВ";
+ host.innerHTML=realQuestions.map((q,index)=>{
+  const heading=escapeHtml(q.heading||("Вопрос "+(index+1)));
+  const question=escapeHtml(q.question||"");
+  const answers=[0,1,2].map(n=>escapeHtml((q.options||[])[n]||""));
+  const correct=Number(q.correctIndex)||0;
+  return '<article class="real-question-edit'+(index===realQuestionIndex?" active":"")+'" data-real-index="'+index+'">'
+   +'<div class="quiz-edit-head"><strong>ВОПРОС '+(index+1)+'</strong>'
+   +'<button class="action small-btn" type="button" data-real-action="preview">ПРЕДПРОСМОТР</button>'
+   +'<button class="action warn small-btn" type="button" data-real-action="delete">УДАЛИТЬ</button></div>'
+   +'<div class="field"><label>Заголовок / заставка</label><input type="text" maxlength="54" data-real-field="heading" value="'+heading+'"></div>'
+   +'<div class="field"><label>Текст вопроса</label><textarea maxlength="220" data-real-field="question">'+question+'</textarea></div>'
+   +'<div class="field"><label>Варианты ответа</label>'
+   +'<div class="answer-edit"><span class="option-no">1</span><textarea maxlength="150" data-real-option="0">'+answers[0]+'</textarea></div>'
+   +'<div class="answer-edit"><span class="option-no">2</span><textarea maxlength="150" data-real-option="1">'+answers[1]+'</textarea></div>'
+   +'<div class="answer-edit"><span class="option-no">3</span><textarea maxlength="150" data-real-option="2">'+answers[2]+'</textarea></div></div>'
+   +'<div class="field"><label>Правильный ответ</label><select data-real-field="correctIndex">'
+   +'<option value="0"'+(correct===0?" selected":"")+'>Вариант 1</option>'
+   +'<option value="1"'+(correct===1?" selected":"")+'>Вариант 2</option>'
+   +'<option value="2"'+(correct===2?" selected":"")+'>Вариант 3</option>'
+   +'</select></div></article>';
+ }).join("");
+}
+function updateRealQuestionFromInput(target){
+ const editor=target.closest("[data-real-index]");
+ if(!editor)return;
+ const index=Number(editor.dataset.realIndex);
+ if(!Number.isInteger(index)||!realQuestions[index])return;
+ const optionIndex=target.dataset.realOption;
+ const field=target.dataset.realField;
+ if(optionIndex!==undefined){
+  realQuestions[index].options[Number(optionIndex)]=target.value;
+ }else if(field==="correctIndex"){
+  realQuestions[index].correctIndex=Number(target.value);
+ }else if(field==="heading"||field==="question"){
+  realQuestions[index][field]=target.value;
+ }else return;
+ realQuestionIndex=index;
+ editor.classList.add("active");
+ persistRealQuestions();
+ drawRealQuizScene(realQuestions[index],0);
+}
+function loadRealQuizData(data){
+ if(!data||data.format!=="creeper-real-quiz"||!Array.isArray(data.questions)||!data.questions.length)throw new Error("Некорректный файл викторины");
+ realQuestions=data.questions.map((q,i)=>({
+  heading:String(q.heading||("Вопрос "+(i+1))).slice(0,54),
+  question:String(q.question||"").slice(0,220),
+  options:[0,1,2].map(n=>String((q.options||[])[n]||"").slice(0,150)),
+  correctIndex:Math.max(0,Math.min(2,Number(q.correctIndex)||0))
+ }));
+ if(data.settings){
+  if(data.settings.timer)document.getElementById("realTimerSeconds").value=String(data.settings.timer);
+  if(data.settings.intro)document.getElementById("realIntroSeconds").value=String(data.settings.intro);
+  if(data.settings.reveal)document.getElementById("realRevealSeconds").value=String(data.settings.reveal);
+ }
+ realQuestionIndex=0;
+ persistRealQuestions();
+ renderRealQuestionEditors();
+ drawRealQuizScene(realQuestions[0],0);
+}
+
 function animateQuizPreview(){
  if(currentMode==="quiz"&&!activeExportController){
   drawQuizScene(cards[cardIndex],false);
+ }else if(currentMode==="realQuiz"&&!activeExportController){
+  const cycle=realQuestionDuration();
+  const elapsed=((performance.now()-realPreviewEpoch)/1000)%cycle;
+  drawRealQuizScene(realQuestions[realQuestionIndex],elapsed,false);
  }
  if(typeof requestAnimationFrame==="function")requestAnimationFrame(animateQuizPreview);
 }
 requestAnimationFrame(animateQuizPreview);
 
 function switchMode(mode){
- if(mode==="text"&&previewAudioSource){try{previewAudioSource.stop();}catch(error){}previewAudioSource=null;}
+ if(mode!=="quiz"&&previewAudioSource){try{previewAudioSource.stop();}catch(error){}previewAudioSource=null;}
  currentMode=mode;
  if(mode==="quiz")morsePreviewOffset=(performance.now()-animationEpoch)/1000;
+ if(mode==="realQuiz")realPreviewEpoch=performance.now();
  const text=mode==="text";
+ const argQuiz=mode==="quiz";
  textPanel.style.display=text?"grid":"none";
- quizPanel.style.display=text?"none":"grid";
+ quizPanel.style.display=argQuiz?"grid":"none";
+ realQuizPanel.style.display=mode==="realQuiz"?"grid":"none";
  textTab.classList.toggle("active",text);
- quizTab.classList.toggle("active",!text);
+ quizTab.classList.toggle("active",argQuiz);
+ realQuizTab.classList.toggle("active",mode==="realQuiz");
  renderActive();
 }
 function renderActive(){
  if(currentMode==="text")drawTextScene();
- else drawQuizScene(cards[cardIndex]);
+ else if(currentMode==="quiz")drawQuizScene(cards[cardIndex]);
+ else drawRealQuizScene(realQuestions[realQuestionIndex],0);
 }
 function escapeHtml(value){
  return String(value??"").replace(/[&<>"']/g,function(char){
@@ -892,6 +1141,85 @@ textTab.addEventListener("click",()=>{
 quizTab.addEventListener("click",()=>{
  switchMode("quiz");
  playPreviewAudio();
+});
+realQuizTab.addEventListener("click",()=>{
+ switchMode("realQuiz");
+});
+
+
+const realQuestionsEditor=document.getElementById("realQuestionsEditor");
+realQuestionsEditor.addEventListener("input",event=>updateRealQuestionFromInput(event.target));
+realQuestionsEditor.addEventListener("change",event=>updateRealQuestionFromInput(event.target));
+realQuestionsEditor.addEventListener("click",event=>{
+ const button=event.target.closest("[data-real-action]");
+ if(!button)return;
+ const editor=button.closest("[data-real-index]");
+ if(!editor)return;
+ const index=Number(editor.dataset.realIndex);
+ if(!Number.isInteger(index)||!realQuestions[index])return;
+ if(button.dataset.realAction==="preview"){
+  realQuestionIndex=index;
+  realPreviewEpoch=performance.now();
+  renderRealQuestionEditors();
+  drawRealQuizScene(realQuestions[index],0);
+ }else if(button.dataset.realAction==="delete"){
+  if(realQuestions.length<=1)return;
+  realQuestions.splice(index,1);
+  realQuestionIndex=Math.min(realQuestionIndex,realQuestions.length-1);
+  persistRealQuestions();
+  renderRealQuestionEditors();
+  drawRealQuizScene(realQuestions[realQuestionIndex],0);
+ }
+});
+["realTimerSeconds","realIntroSeconds","realRevealSeconds","realQuizWatermark"].forEach(id=>{
+ const el=document.getElementById(id);
+ el.addEventListener("input",()=>drawRealQuizScene(realQuestions[realQuestionIndex],0));
+ el.addEventListener("change",()=>drawRealQuizScene(realQuestions[realQuestionIndex],0));
+});
+document.getElementById("realAddQuestion").addEventListener("click",()=>{
+ const n=realQuestions.length+1;
+ realQuestions.push({
+  heading:"Вопрос "+n,
+  question:"Введите текст вопроса",
+  options:["Вариант ответа 1","Вариант ответа 2","Вариант ответа 3"],
+  correctIndex:0
+ });
+ realQuestionIndex=realQuestions.length-1;
+ persistRealQuestions();
+ renderRealQuestionEditors();
+ realPreviewEpoch=performance.now();
+ drawRealQuizScene(realQuestions[realQuestionIndex],0);
+});
+document.getElementById("realExportJson").addEventListener("click",()=>{
+ const settings=realQuizSettings();
+ const data={
+  format:"creeper-real-quiz",
+  version:1,
+  settings,
+  questions:realQuestions
+ };
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="creeper-real-quiz.json";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1200);
+});
+document.getElementById("realImportJson").addEventListener("click",()=>document.getElementById("realJsonFile").click());
+document.getElementById("realJsonFile").addEventListener("change",event=>{
+ const file=event.target.files&&event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   loadRealQuizData(JSON.parse(String(reader.result||"")));
+   setStatus("realQuizStatus","ВИКТОРИНА ЗАГРУЖЕНА");
+  }catch(error){
+   setStatus("realQuizStatus","ОШИБКА ИМПОРТА");
+  }
+  event.target.value="";
+ };
+ reader.readAsText(file);
 });
 
 document.getElementById("customFont").addEventListener("change",async event=>{
@@ -1167,12 +1495,17 @@ function getVideoDuration(){
  if(currentMode==="text"){
   return Math.max(1,Math.min(180,Number(document.getElementById("textDuration").value)||5));
  }
+ if(currentMode==="realQuiz")return realQuestionDuration()*realQuestions.length;
  const perCard=Math.max(.25,Math.min(20,Number(document.getElementById("cardDuration").value)||1));
  return cards.length*perCard;
 }
 function renderForExport(frame){
  if(currentMode==="text"){
   drawTextScene(false);
+  return;
+ }
+ if(currentMode==="realQuiz"){
+  drawRealQuizTimeline(frame/FPS,false);
   return;
  }
  const perCard=Math.max(.25,Math.min(20,Number(document.getElementById("cardDuration").value)||1));
@@ -1192,8 +1525,10 @@ async function exportVideo(format){
  if(currentMode==="quiz"){
   saveQuizForm();
   try{await ensureSelectedAudioDecoded();}catch(error){setStatus("exportStatus","Не удалось декодировать аудио: "+error.message);return;}
+ }else if(currentMode==="realQuiz"){
+  persistRealQuestions();
  }else drawTextScene();
- const canvas=currentMode==="text"?textCanvas:quizCanvas;
+ const canvas=currentMode==="text"?textCanvas:(currentMode==="realQuiz"?realQuizCanvas:quizCanvas);
  const duration=getVideoDuration();
  const frameCount=Math.max(1,Math.ceil(duration*FPS));
  const controller=new AbortController();
@@ -1242,7 +1577,7 @@ async function exportVideo(format){
    }
   });
   const ext=format==="mp4"?"mp4":"webm";
-  const safeName=currentMode==="text"?"creeper-arg-text":"creeper-arg-quiz";
+  const safeName=currentMode==="text"?"creeper-arg-text":(currentMode==="realQuiz"?"creeper-real-quiz":"creeper-arg-quiz");
   engine.downloadRecording(blob,safeName+"."+ext);
   document.getElementById("progressBar").style.width="100%";
   const audioSummary=exportedAudioInfo
@@ -1301,7 +1636,22 @@ try{
 }catch(error){}
 document.getElementById("cardDuration").value="1.028";
 fillQuizForm();
-waitFonts().then(()=>{drawTextScene();drawQuizScene(cards[cardIndex]);}).catch(()=>{drawTextScene();drawQuizScene(cards[cardIndex]);});
+try{
+ const savedReal=localStorage.getItem("creeperRealQuizV1");
+ if(savedReal){
+  const parsedReal=JSON.parse(savedReal);
+  if(parsedReal&&Array.isArray(parsedReal)&&parsedReal.length){
+   realQuestions=parsedReal.map((q,i)=>({
+    heading:String(q.heading||("Вопрос "+(i+1))).slice(0,54),
+    question:String(q.question||"").slice(0,220),
+    options:[0,1,2].map(n=>String((q.options||[])[n]||"").slice(0,150)),
+    correctIndex:Math.max(0,Math.min(2,Number(q.correctIndex)||0))
+   }));
+  }
+ }
+}catch(error){}
+renderRealQuestionEditors();
+waitFonts().then(()=>{drawTextScene();drawQuizScene(cards[cardIndex]);drawRealQuizScene(realQuestions[realQuestionIndex],0);}).catch(()=>{drawTextScene();drawQuizScene(cards[cardIndex]);drawRealQuizScene(realQuestions[realQuestionIndex],0);});
 loadEmbeddedQuizAudio();
 updateEngineStatus();
 </script>
