@@ -242,6 +242,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <div class="field"><label for="realTimerSeconds">Таймер, секунд</label><input id="realTimerSeconds" type="number" min="1" max="300" step="1" value="30"></div>
 <div class="field"><label for="realIntroSeconds">Движение заголовка, секунд</label><input id="realIntroSeconds" type="number" min="0.5" max="8" step="0.5" value="2"></div>
 <div class="field"><label for="realRevealSeconds">Показ ответа, секунд</label><input id="realRevealSeconds" type="number" min="0.5" max="10" step="0.5" value="2"></div>
+<div class="field"><label for="realAudioSeconds">Длительность фонового звука, секунд</label><input id="realAudioSeconds" type="number" min="1" max="300" step="1" value="30"></div>
 </div>
 <div class="actions" style="margin:0 0 12px">
 <button class="action primary" id="realAddQuestion" type="button">+ ДОБАВИТЬ ВОПРОС</button>
@@ -249,6 +250,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 </div>
 <div id="realQuestionsEditor" class="real-questions-editor"></div>
 <div class="actions">
+<button class="action primary" id="realPlayAudio" type="button">ЗАПУСТИТЬ ЗВУК ПРЕДПРОСМОТРА</button>
+<button class="action" id="realStopAudio" type="button">ОСТАНОВИТЬ ЗВУК</button>
 <button class="action" id="realExportJson" type="button">ЭКСПОРТ ВИКТОРИНЫ</button>
 <button class="action" id="realImportJson" type="button">ИМПОРТ ВИКТОРИНЫ</button>
 <input id="realJsonFile" type="file" accept="application/json,.json" hidden>
@@ -827,6 +830,7 @@ function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animati
 function realQuizSettings(){
  return {
   timer:Math.max(1,Math.min(300,Number(document.getElementById("realTimerSeconds").value)||30)),
+  audio:Math.max(1,Math.min(300,Number(document.getElementById("realAudioSeconds").value)||30)),
   intro:Math.max(.5,Math.min(8,Number(document.getElementById("realIntroSeconds").value)||2)),
   reveal:Math.max(.5,Math.min(10,Number(document.getElementById("realRevealSeconds").value)||2))
  };
@@ -1146,7 +1150,10 @@ quizTab.addEventListener("click",()=>{
 });
 realQuizTab.addEventListener("click",()=>{
  switchMode("realQuiz");
+ playRealQuizAudio();
 });
+document.getElementById("realPlayAudio").addEventListener("click",playRealQuizAudio);
+document.getElementById("realStopAudio").addEventListener("click",()=>stopQuizAudio("Звук предпросмотра остановлен."));
 
 
 const realQuestionsEditor=document.getElementById("realQuestionsEditor");
@@ -1173,7 +1180,7 @@ realQuestionsEditor.addEventListener("click",event=>{
   drawRealQuizScene(realQuestions[realQuestionIndex],0);
  }
 });
-["realTimerSeconds","realIntroSeconds","realRevealSeconds","realQuizWatermark"].forEach(id=>{
+["realTimerSeconds","realIntroSeconds","realRevealSeconds","realAudioSeconds","realQuizWatermark"].forEach(id=>{
  const el=document.getElementById(id);
  el.addEventListener("input",()=>drawRealQuizScene(realQuestions[realQuestionIndex],0));
  el.addEventListener("change",()=>drawRealQuizScene(realQuestions[realQuestionIndex],0));
@@ -1453,6 +1460,29 @@ document.getElementById("extractAudio").addEventListener("click",async()=>{
   button.disabled=false;
  }
 });
+async function stopQuizAudio(message){
+ if(previewAudioSource){try{previewAudioSource.stop();}catch(error){}previewAudioSource=null;}
+ document.getElementById("stopAudio").disabled=true;
+ if(message)setStatus("audioStatus",message);
+}
+async function playRealQuizAudio(){
+ try{await ensureSelectedAudioDecoded();}catch(error){setStatus("audioStatus","Ошибка декодирования аудио: "+error.message);return;}
+ if(!sourceAudioBuffer)return;
+ try{
+  const context=ensureAudioContext();
+  await context.resume();
+  stopQuizAudio();
+  const source=context.createBufferSource();
+  source.buffer=sourceAudioBuffer;
+  source.loop=true;
+  source.connect(context.destination);
+  previewAudioSource=source;
+  source.onended=()=>{if(previewAudioSource===source)previewAudioSource=null;};
+  source.start();
+  source.stop(context.currentTime+realQuizSettings().audio);
+  setStatus("audioStatus","Фоновый звук викторины запущен на "+realQuizSettings().audio+" сек.");
+ }catch(error){setStatus("audioStatus","Не удалось запустить звук: "+error.message);}
+}
 async function playPreviewAudio(){
  try{await ensureSelectedAudioDecoded();}catch(error){setStatus("audioStatus","Ошибка декодирования аудио: "+error.message);return;}
  if(!sourceAudioBuffer)return;
@@ -1471,11 +1501,26 @@ async function playPreviewAudio(){
 }
 document.getElementById("previewAudio").addEventListener("click",playPreviewAudio);
 document.getElementById("stopAudio").addEventListener("click",()=>{
- if(previewAudioSource){try{previewAudioSource.stop();}catch(error){}previewAudioSource=null;}
- document.getElementById("stopAudio").disabled=true;
- setStatus("audioStatus",sourceAudioBuffer?"Аудиофрагмент загружен.":"Аудио не загружено.");
+ stopQuizAudio(sourceAudioBuffer?"Аудиофрагмент загружен.":"Аудио не загружено.");
 });
 
+function fitAudioBufferLoop(buffer,totalDuration,playDuration){
+ if(!buffer)return null;
+ const context=ensureAudioContext();
+ const frames=Math.max(1,Math.ceil(totalDuration*buffer.sampleRate));
+ const activeFrames=Math.min(frames,Math.ceil(playDuration*buffer.sampleRate));
+ const channels=Math.min(2,buffer.numberOfChannels);
+ const fitted=context.createBuffer(channels,frames,buffer.sampleRate);
+ for(let channel=0;channel<channels;channel++){
+  const source=buffer.getChannelData(channel);
+  const target=fitted.getChannelData(channel);
+  for(let offset=0;offset<activeFrames;offset+=buffer.length){
+   const count=Math.min(buffer.length,activeFrames-offset);
+   target.set(source.subarray(0,count),offset);
+  }
+ }
+ return fitted;
+}
 function fitAudioBuffer(buffer,duration){
  if(!buffer)return null;
  const context=ensureAudioContext();
@@ -1529,6 +1574,7 @@ async function exportVideo(format){
   try{await ensureSelectedAudioDecoded();}catch(error){setStatus("exportStatus","Не удалось декодировать аудио: "+error.message);return;}
  }else if(currentMode==="realQuiz"){
   persistRealQuestions();
+  try{await ensureSelectedAudioDecoded();}catch(error){setStatus("exportStatus","Не удалось декодировать аудио: "+error.message);return;}
  }else drawTextScene();
  const canvas=currentMode==="text"?textCanvas:(currentMode==="realQuiz"?realQuizCanvas:quizCanvas);
  const duration=getVideoDuration();
@@ -1544,6 +1590,7 @@ async function exportVideo(format){
  let exportedAudioInfo=null;
  try{
   if(currentMode==="quiz"&&sourceAudioBuffer)fittedAudio=fitAudioBuffer(sourceAudioBuffer,duration);
+  if(currentMode==="realQuiz"&&sourceAudioBuffer)fittedAudio=fitAudioBufferLoop(sourceAudioBuffer,duration,realQuizSettings().audio);
   const blob=await engine.recordCanvas(canvas,{
    format:format,
    fps:FPS,
