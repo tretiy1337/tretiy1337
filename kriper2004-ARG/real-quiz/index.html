@@ -126,6 +126,7 @@ function wrap(text,maxWidth,font){
 }
 function pixelFont(size){return size+'px "BonePixel",ui-monospace,monospace'}
 function drawTitle(t){
+ drawQuestionMarks(t);
  const a=ease(t/.7),out=ease((t-1.25)/1.05),alpha=a*(1-out),scale=.72+a*.28+out*.55;
  ctx.save();ctx.globalAlpha=alpha;ctx.translate(W/2,H/2-out*820);ctx.scale(scale,scale);
  ctx.fillStyle="#08000f";roundedPanelPath(404,134,490,108,5);ctx.fill();
@@ -157,16 +158,16 @@ function drawQuestion(q,elapsed,index,total){
  ctx.save();ctx.font=pixelFont(16);ctx.fillStyle="#f3e8f2";ctx.textAlign="left";ctx.fillText((index+1)+" / "+total,18,28);ctx.restore();
 }
 function render(t){
- drawBackground(t);
- if(t<2.4){drawTitle(t);return}
+ if(t<2.4){drawBackground(t);drawTitle(t);return}
  let local=t-2.4;const s=settings(),segment=s.intro+s.timer+s.reveal;
  const idx=Math.min(questions.length-1,Math.floor(local/segment));local=local-idx*segment;
  drawQuestion(questions[idx]||questions[0],local,idx,questions.length);
 }
 function drawAt(t){render(t);$("previewLabel").textContent="ГОТОВО"}
-function preview(){
- cancelAnimationFrame(raf);const start=performance.now();const total=duration();
- function frame(now){const t=(now-start)/1000;render(t);$("previewLabel").textContent="ПРЕДПРОСМОТР";if(t<total)raf=requestAnimationFrame(frame);else{$("previewLabel").textContent="ГОТОВО";drawAt(0)}}
+async function preview(){
+ cancelAnimationFrame(raf);await stopMusicPreview();await playMusicPreview();
+ const start=performance.now(),total=duration();
+ function frame(now){const t=(now-start)/1000;render(t);$("previewLabel").textContent="ПРЕДПРОСМОТР";if(t<total)raf=requestAnimationFrame(frame);else{$("previewLabel").textContent="ГОТОВО";stopMusicPreview();drawAt(0)}}
  raf=requestAnimationFrame(frame);
 }
 function selectedDimensions(){
@@ -234,6 +235,7 @@ async function playMusicPreview(){
 }
 async function exportVideo(type){
  if(activeRecorder&&activeRecorder.state==="recording")return;
+ await stopMusicPreview();
  const mimeCandidates=type==="mp4"?["video/mp4;codecs=avc1.42E01E","video/mp4"]:["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
  const mime=mimeCandidates.find(x=>MediaRecorder.isTypeSupported(x));if(!mime){$("status").textContent=type.toUpperCase()+" не поддерживается этим браузером.";return}
  $("exportWebm").disabled=$("exportMp4").disabled=true;$("stopExport").disabled=false;$("progress").style.width="0%";$("status").textContent="Подготовка видео…";
