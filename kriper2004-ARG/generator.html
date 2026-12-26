@@ -295,7 +295,7 @@ let recordingEnginePromise=null;
 let embeddedAudioBytes=null;
 
 const initialCards=[
- {number:"1",time:"1:41",heading:"ВИКТОРИНА",options:["Средний символ заменить первым","Начинать нужно с конца","Ответ уже был показан"],rule:false},
+ {number:"1",time:"1:41",heading:"Викторина",options:["Средний символ заменить первым","Начинать нужно с конца","Ответ уже был показан"],rule:false},
  {number:"2",time:"1:42",heading:"ВИКТОРИНА",options:["Ноль заменить единицей","Одна ложь — правда","Инвертировать первый регистр"],rule:true},
  {number:"3",time:"1:43",heading:"ВИКТОРИНА",options:["Единицу заменить нулём","В ответе есть дефис","Последние два символа одинаковы"],rule:false},
  {number:"4",time:"1:44",heading:"ВИКТОРИНА",options:["Пробелы имеют значение","Все ответы на русском","Нужных символов 12"],rule:false},
@@ -465,7 +465,7 @@ function drawTextScene(updateUI=true){
 }
 
 function drawRainbowText(ctx,text,x,y,maxWidth,fontSize){
- const value=String(text??"").replace(/\s+/g," ").trim().toUpperCase();
+ const value=String(text??"").replace(/\s+/g," ").trim();
  let size=fontSize;
  ctx.textAlign="left";
  ctx.textBaseline="middle";
@@ -607,9 +607,9 @@ function drawQuestionMarks(ctx,timeSeconds){
  ];
  marks.forEach((m,index)=>{
   const phase=timeSeconds*(.66+index*.019)+index*1.21;
-  const dx=Math.sin(phase)*40;
-  const dy=Math.cos(phase*.82)*34;
-  const rot=m[3]+Math.sin(phase*.55)*5;
+  const dx=Math.sin(phase)*74;
+  const dy=Math.cos(phase*.82)*58;
+  const rot=m[3]+Math.sin(phase*.55)*8;
   drawPixelQuestionMark(ctx,m[0]+dx,m[1]+dy,m[2],m[4],rot);
  });
 }
@@ -637,7 +637,7 @@ function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animati
  ctx.strokeRect(404,103,474,129);
 
  // Each letter floats on its own vertical wave, just like the source.
- const heading=String(c.heading||"ВИКТОРИНА").toUpperCase().slice(0,40);
+ const heading=String(c.heading||"Викторина").toUpperCase().slice(0,40);
  let titleSize=80;
  ctx.font=readyFont("quiz",titleSize);
  let measured=ctx.measureText(heading).width;
@@ -1143,6 +1143,7 @@ async function exportVideo(format){
     if(state==="error")setStatus("exportStatus","Ошибка видеозаписи.");
    },
    render:async({signal,waitForFrame})=>{
+    const startedAt=performance.now();
     for(let frame=0;frame<frameCount;frame++){
      if(signal.aborted)throw signal.reason||new DOMException("Aborted","AbortError");
      renderForExport(frame);
@@ -1150,7 +1151,8 @@ async function exportVideo(format){
       document.getElementById("progressBar").style.width=Math.min(100,(frame/frameCount)*100).toFixed(1)+"%";
       setStatus("exportStatus","Кадр "+(frame+1)+" / "+frameCount+" · "+Math.round((frame+1)/frameCount*100)+"%");
      }
-     await waitForFrame(signal,1000/FPS);
+     const nextFrameAt=startedAt+(frame+1)*1000/FPS;
+     await waitForFrame(signal,Math.max(0,nextFrameAt-performance.now()));
     }
    }
   });
