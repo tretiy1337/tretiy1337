@@ -268,7 +268,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 </main>
 
 <script type="module">
-import {recordCanvas,downloadRecording,chooseRecordingMimeType} from "./video-recording-engine.js";
+
 
 const W=1920;
 const H=1080;
@@ -294,6 +294,8 @@ let previewAudioContext=null;
 let previewAudioSource=null;
 let activeExportController=null;
 let mediabunnyPromise=null;
+let recordingEnginePromise=null;
+let embeddedAudioBytes=null;
 
 const initialCards=[
  {number:"1",time:"1:41",heading:"Викторина",options:["Средний символ заменить первым","Начинать нужно с конца","Ответ уже был показан"],rule:false},
@@ -318,8 +320,22 @@ function readyFont(mode,size){
  return "700 "+size+"px "+fontFamily(mode)+", monospace";
 }
 async function waitFonts(){
- await document.fonts.load('700 64px "Suhgung16"');
- await document.fonts.ready;
+ const fontLoad=Promise.all([
+  document.fonts.load('700 64px "Suhgung16"'),
+  document.fonts.ready
+ ]);
+ await Promise.race([fontLoad,new Promise(resolve=>setTimeout(resolve,2500))]);
+}
+async function getRecordingEngine(){
+ if(!recordingEnginePromise)recordingEnginePromise=import("./video-recording-engine.js");
+ return await recordingEnginePromise;
+}
+function supportedRecordingMimeType(format){
+ if(!window.MediaRecorder||typeof MediaRecorder.isTypeSupported!=="function")return null;
+ const candidates=format==="mp4"
+  ?["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4;codecs=avc1.4D002A,mp4a.40.2","video/mp4"]
+  :["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+ return candidates.find(type=>MediaRecorder.isTypeSupported(type))||null;
 }
 function wrapLines(ctx,text,maxWidth){
  const lines=[];
@@ -661,11 +677,12 @@ function animateQuizPreview(){
  if(currentMode==="quiz"&&!activeExportController){
   drawQuizScene(cards[cardIndex],false);
  }
- requestAnimationFrame(animateQuizPreview);
+ if(typeof requestAnimationFrame==="function")requestAnimationFrame(animateQuizPreview);
 }
 requestAnimationFrame(animateQuizPreview);
 
 function switchMode(mode){
+ if(mode==="text"&&previewAudioSource){try{previewAudioSource.stop();}catch(error){}previewAudioSource=null;}
  currentMode=mode;
  const text=mode==="text";
  textPanel.style.display=text?"grid":"none";
@@ -707,7 +724,7 @@ function setStatus(id,message){document.getElementById(id).textContent=message;}
  el.addEventListener("change",drawTextScene);
 });
 [
- "quizHeading","quizNumber","quizTime","option0","option1","option2","ruleHint","quizFont","quizWatermark"
+ "quizHeading","quizNumber","quizTime","option0","option1","option2","quizFont","quizWatermark"
 ].forEach(id=>{
  const el=document.getElementById(id);
  el.addEventListener("input",saveQuizForm);
@@ -901,22 +918,30 @@ async function extractAudioFromFile(file,startSeconds,endSeconds){
 async function loadEmbeddedQuizAudio(){
  try{
   const response=await fetch("./media/audio/quiz-reference.ogg",{cache:"no-cache"});
-  if(!response.ok)throw new Error("Не удалось загрузить встроенную дорожку ("+response.status+").");
-  const encoded=await response.arrayBuffer();
-  const context=ensureAudioContext();
-  sourceAudioBuffer=await context.decodeAudioData(encoded.slice(0));
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  embeddedAudioBytes=await response.arrayBuffer();
   sourceAudioName="Встроенная музыка викторины";
-  document.getElementById("mediaFileName").textContent="Встроенная музыка викторины · "+sourceAudioBuffer.duration.toFixed(2)+" сек.";
+  document.getElementById("mediaFileName").textContent="Встроенная музыка викторины · "+(embeddedAudioBytes.byteLength/1024).toFixed(1)+" KB";
   document.getElementById("previewAudio").disabled=false;
-  setStatus("audioStatus","Встроенная дорожка загружена автоматически: "+sourceAudioBuffer.duration.toFixed(2)+" сек. Она добавляется в экспорт викторины.");
+  setStatus("audioStatus","Встроенная дорожка готова. Она декодируется при первом прослушивании или экспорте.");
  }catch(error){
-  setStatus("audioStatus","Не удалось загрузить встроенный звук: "+(error&&error.message?error.message:String(error)));
+  embeddedAudioBytes=null;
+  setStatus("audioStatus","Встроенный звук не загрузился. Интерфейс продолжает работать: "+(error&&error.message?error.message:String(error)));
  }
+}
+async function ensureSelectedAudioDecoded(){
+ if(sourceAudioBuffer)return sourceAudioBuffer;
+ if(!embeddedAudioBytes)return null;
+ const context=ensureAudioContext();
+ await context.resume();
+ sourceAudioBuffer=await context.decodeAudioData(embeddedAudioBytes.slice(0));
+ return sourceAudioBuffer;
 }
 
 document.getElementById("mediaInput").addEventListener("change",event=>{
  const file=event.target.files&&event.target.files[0];
  sourceAudioBuffer=null;
+ embeddedAudioBytes=null;
  sourceAudioName="";
  document.getElementById("previewAudio").disabled=true;
  document.getElementById("stopAudio").disabled=true;
@@ -961,6 +986,7 @@ document.getElementById("extractAudio").addEventListener("click",async()=>{
  }
 });
 async function playPreviewAudio(){
+ try{await ensureSelectedAudioDecoded();}catch(error){setStatus("audioStatus","Ошибка декодирования аудио: "+error.message);return;}
  if(!sourceAudioBuffer)return;
  try{
   const context=ensureAudioContext();
@@ -1011,13 +1037,18 @@ function renderForExport(frame){
 }
 async function exportVideo(format){
  if(activeExportController)return;
- const mime=chooseRecordingMimeType(format);
+ const mime=supportedRecordingMimeType(format);
  if(!mime){
   setStatus("exportStatus",format.toUpperCase()+" недоступен в этом браузере через MediaRecorder. Выбери другой формат.");
   return;
  }
  await waitFonts();
- if(currentMode==="quiz")saveQuizForm();else drawTextScene();
+ let engine;
+ try{engine=await getRecordingEngine();}catch(error){setStatus("exportStatus","Видеодвижок не загрузился: "+error.message);return;}
+ if(currentMode==="quiz"){
+  saveQuizForm();
+  try{await ensureSelectedAudioDecoded();}catch(error){setStatus("exportStatus","Не удалось декодировать аудио: "+error.message);return;}
+ }else drawTextScene();
  const canvas=currentMode==="text"?textCanvas:quizCanvas;
  const duration=getVideoDuration();
  const frameCount=Math.max(1,Math.ceil(duration*FPS));
@@ -1031,7 +1062,7 @@ async function exportVideo(format){
  let fittedAudio=null;
  try{
   if(currentMode==="quiz"&&sourceAudioBuffer)fittedAudio=fitAudioBuffer(sourceAudioBuffer,duration);
-  const blob=await recordCanvas(canvas,{
+  const blob=await engine.recordCanvas(canvas,{
    format:format,
    fps:FPS,
    videoBitsPerSecond:12_000_000,
@@ -1058,7 +1089,7 @@ async function exportVideo(format){
   });
   const ext=format==="mp4"?"mp4":"webm";
   const safeName=currentMode==="text"?"creeper-arg-text":"creeper-arg-quiz";
-  downloadRecording(blob,safeName+"."+ext);
+  engine.downloadRecording(blob,safeName+"."+ext);
   document.getElementById("progressBar").style.width="100%";
   setStatus("exportStatus","Сохранено: "+safeName+"."+ext+" · "+Math.round(blob.size/1024/1024*10)/10+" MB");
  }catch(error){
@@ -1081,8 +1112,8 @@ document.getElementById("cancelExport").addEventListener("click",()=>{
 });
 
 function updateEngineStatus(){
- const mp4=chooseRecordingMimeType("mp4");
- const webm=chooseRecordingMimeType("webm");
+ const mp4=supportedRecordingMimeType("mp4");
+ const webm=supportedRecordingMimeType("webm");
  const dot=document.getElementById("engineDot");
  if(mp4){
   dot.className="dot ok";
