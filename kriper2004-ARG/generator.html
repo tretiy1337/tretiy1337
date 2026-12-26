@@ -693,24 +693,65 @@ function renderActive(){
  if(currentMode==="text")drawTextScene();
  else drawQuizScene(cards[cardIndex]);
 }
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,function(char){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
+ });
+}
+function persistCards(){
+ try{localStorage.setItem("creeperArgQuizCardsV3",JSON.stringify(cards));}catch(error){}
+}
+function renderCardEditors(){
+ const host=document.getElementById("quizCardsEditor");
+ if(!host)return;
+ document.getElementById("cardCounter").textContent=cards.length+" КАРТОЧЕК · ВСЕ ДОСТУПНЫ ДЛЯ РЕДАКТИРОВАНИЯ";
+ host.innerHTML=cards.map(function(card,index){
+  const active=index===cardIndex?" active":"";
+  const number=escapeHtml(card.number||String(index+1));
+  const time=escapeHtml(card.time||"0:00");
+  const heading=escapeHtml(card.heading||"Викторина");
+  const opt0=escapeHtml(card.options&&card.options[0]||"");
+  const opt1=escapeHtml(card.options&&card.options[1]||"");
+  const opt2=escapeHtml(card.options&&card.options[2]||"");
+  return '<article class="quiz-edit-card'+active+'" data-card-index="'+index+'">'
+   +'<div class="quiz-edit-head"><strong>КАРТОЧКА '+(index+1)+'</strong>'
+   +'<button class="action small-btn" type="button" data-action="preview">ПРЕДПРОСМОТР</button>'
+   +'<button class="action warn small-btn" type="button" data-action="delete">УДАЛИТЬ</button></div>'
+   +'<div class="two">'
+   +'<div class="field"><label>Номер</label><input type="text" maxlength="4" data-field="number" value="'+number+'"></div>'
+   +'<div class="field"><label>Таймкод</label><input type="text" maxlength="8" data-field="time" value="'+time+'"></div>'
+   +'</div>'
+   +'<div class="field"><label>Заголовок</label><input type="text" maxlength="40" data-field="heading" value="'+heading+'"></div>'
+   +'<div class="field"><label>Утверждения</label>'
+   +'<div class="option-edit"><span class="option-no">1</span><textarea maxlength="140" data-option-index="0">'+opt0+'</textarea></div>'
+   +'<div class="option-edit"><span class="option-no">2</span><textarea maxlength="140" data-option-index="1">'+opt1+'</textarea></div>'
+   +'<div class="option-edit"><span class="option-no">3</span><textarea maxlength="140" data-option-index="2">'+opt2+'</textarea></div>'
+   +'</div></article>';
+ }).join("");
+}
+function updateCardFromInput(target){
+ const editor=target.closest("[data-card-index]");
+ if(!editor)return;
+ const index=Number(editor.dataset.cardIndex);
+ if(!Number.isInteger(index)||!cards[index])return;
+ const optionIndex=target.dataset.optionIndex;
+ const field=target.dataset.field;
+ if(optionIndex!==undefined){
+  const n=Number(optionIndex);
+  if(n>=0&&n<3)cards[index].options[n]=target.value;
+ }else if(field&&["number","time","heading"].includes(field)){
+  cards[index][field]=target.value;
+ }else{return;}
+ cardIndex=index;
+ editor.classList.add("active");
+ persistCards();
+ drawQuizScene(cards[cardIndex]);
+}
 function fillQuizForm(){
- const c=cards[cardIndex];
- document.getElementById("quizNumber").value=c.number||String(cardIndex+1);
- document.getElementById("quizTime").value=c.time||"0:00";
- document.getElementById("quizHeading").value=c.heading||"Викторина";
- for(let i=0;i<3;i++)document.getElementById("option"+i).value=(c.options||[])[i]||"";
-  document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
- drawQuizScene(c);
+ renderCardEditors();
+ drawQuizScene(cards[cardIndex]||cards[0]);
 }
-function saveQuizForm(){
- const c=cards[cardIndex];
- c.number=document.getElementById("quizNumber").value;
- c.time=document.getElementById("quizTime").value;
- c.heading=document.getElementById("quizHeading").value;
- c.options=[0,1,2].map(i=>document.getElementById("option"+i).value);
-  drawQuizScene(c);
- try{localStorage.setItem("creeperArgQuizCardsV2",JSON.stringify(cards));}catch(error){}
-}
+function saveQuizForm(){persistCards();}
 function setStatus(id,message){document.getElementById(id).textContent=message;}
 
 [
@@ -721,12 +762,28 @@ function setStatus(id,message){document.getElementById(id).textContent=message;}
  el.addEventListener("input",drawTextScene);
  el.addEventListener("change",drawTextScene);
 });
-[
- "quizHeading","quizNumber","quizTime","option0","option1","option2","quizFont","quizWatermark"
-].forEach(id=>{
- const el=document.getElementById(id);
- el.addEventListener("input",saveQuizForm);
- el.addEventListener("change",saveQuizForm);
+const cardsEditor=document.getElementById("quizCardsEditor");
+cardsEditor.addEventListener("input",event=>updateCardFromInput(event.target));
+cardsEditor.addEventListener("change",event=>updateCardFromInput(event.target));
+cardsEditor.addEventListener("click",event=>{
+ const button=event.target.closest("[data-action]");
+ if(!button)return;
+ const editor=button.closest("[data-card-index]");
+ if(!editor)return;
+ const index=Number(editor.dataset.cardIndex);
+ if(!Number.isInteger(index)||!cards[index])return;
+ if(button.dataset.action==="preview"){
+  cardIndex=index;
+  renderCardEditors();
+  drawQuizScene(cards[cardIndex]);
+ }else if(button.dataset.action==="delete"){
+  if(cards.length<=1)return;
+  cards.splice(index,1);
+  cardIndex=Math.min(cardIndex,cards.length-1);
+  persistCards();
+  renderCardEditors();
+  drawQuizScene(cards[cardIndex]);
+ }
 });
 
 textTab.addEventListener("click",()=>{
@@ -776,28 +833,13 @@ document.getElementById("resetText").addEventListener("click",()=>{
  drawTextScene();
 });
 
-document.getElementById("prevCard").addEventListener("click",()=>{
- saveQuizForm();
- cardIndex=(cardIndex-1+cards.length)%cards.length;
- fillQuizForm();
-});
-document.getElementById("nextCard").addEventListener("click",()=>{
- saveQuizForm();
- cardIndex=(cardIndex+1)%cards.length;
- fillQuizForm();
-});
 document.getElementById("addCard").addEventListener("click",()=>{
- saveQuizForm();
  const n=cards.length+1;
  cards.push({number:String(n),time:"0:00",heading:"Викторина",options:["Первое утверждение","Второе утверждение","Третье утверждение"],rule:false});
  cardIndex=cards.length-1;
- fillQuizForm();saveQuizForm();
-});
-document.getElementById("deleteCard").addEventListener("click",()=>{
- if(cards.length<=1)return;
- cards.splice(cardIndex,1);
- cardIndex=Math.max(0,cardIndex-1);
- fillQuizForm();saveQuizForm();
+ persistCards();
+ renderCardEditors();
+ drawQuizScene(cards[cardIndex]);
 });
 
 function downloadCanvas(canvas,filename,statusId){
@@ -1126,7 +1168,7 @@ function updateEngineStatus(){
 }
 
 try{
- const saved=localStorage.getItem("creeperArgQuizCardsV2");
+ const saved=localStorage.getItem("creeperArgQuizCardsV3");
  if(saved){
   const parsed=JSON.parse(saved);
   if(Array.isArray(parsed)&&parsed.length){
