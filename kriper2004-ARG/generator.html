@@ -53,6 +53,19 @@ button{font:inherit}
 canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .hint{font-size:10px;color:#7f909f;margin:12px 0 0}
 #quizPanel{display:none}
+.quiz-cards-editor{display:grid;gap:10px;max-height:690px;overflow:auto;padding-right:4px}
+.quiz-edit-card{border:1px solid #33495b;background:#09121d;padding:12px}
+.quiz-edit-card.active{border-color:#67dff5;box-shadow:inset 3px 0 #67dff5}
+.quiz-edit-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.quiz-edit-head strong{font-size:11px;letter-spacing:.12em;color:#e4edf5;margin-right:auto}
+.quiz-edit-head .action{padding:7px 9px;font-size:10px}
+.quiz-edit-card .field{margin-bottom:9px}
+.quiz-edit-card textarea{min-height:54px}
+.quiz-edit-card .two{grid-template-columns:1fr 1fr}
+.quiz-edit-card .option-edit{margin-bottom:6px}
+.quiz-edit-card .option-edit textarea{min-height:54px}
+.quiz-edit-card .option-no{margin-top:4px}
+.card-editor-help{font-size:10px;color:#7f93a5;margin:-5px 0 11px}
 .card-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}
 .counter{color:var(--muted);font-size:10px;margin-right:auto;white-space:nowrap}
 .small-btn{padding:8px 10px}
@@ -165,27 +178,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <section class="layout" id="quizPanel">
 <div class="panel">
 <h2>Викторина · редактор карточек</h2>
-<div class="card-nav">
-<button class="action small-btn" id="prevCard" type="button">←</button>
-<span class="counter" id="cardCounter">КАРТОЧКА 1 / 8</span>
-<button class="action small-btn" id="nextCard" type="button">→</button>
-<button class="action small-btn" id="addCard" type="button">+ ДОБАВИТЬ</button>
-<button class="action warn small-btn" id="deleteCard" type="button">УДАЛИТЬ</button>
+<div class="actions" style="margin:0 0 12px">
+<button class="action primary" id="addCard" type="button">+ ДОБАВИТЬ КАРТОЧКУ</button>
+<span class="counter" id="cardCounter">8 КАРТОЧЕК · ВСЕ ДОСТУПНЫ ДЛЯ РЕДАКТИРОВАНИЯ</span>
 </div>
-<div class="two">
-<div class="field">
-<label for="quizNumber">Номер</label>
-<input id="quizNumber" type="text" maxlength="4" value="1">
-</div>
-<div class="field">
-<label for="quizTime">Таймкод</label>
-<input id="quizTime" type="text" maxlength="8" value="1:41">
-</div>
-</div>
-<div class="field">
-<label for="quizHeading">Заголовок</label>
-<input id="quizHeading" type="text" maxlength="40" value="Викторина">
-</div>
+<p class="card-editor-help">Каждая карточка имеет собственные поля. Изменения сохраняются отдельно и сразу попадают в предпросмотр и экспорт.</p>
+<div id="quizCardsEditor" class="quiz-cards-editor"></div>
 <div class="field">
 <label for="quizFont">Шрифт утверждений</label>
 <select id="quizFont">
