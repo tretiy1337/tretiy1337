@@ -856,12 +856,12 @@ function drawRealQuizScene(question,elapsed,updateUI=true){
  const ease=v=>{v=clamp(v);return v*v*(3-2*v);};
  const titleIn=ease(elapsed/0.85);
  const titleOut=ease((elapsed-1.65)/1.15);
- const questionIn=ease((elapsed-2.45)/1.0);
+ const questionIn=ease((elapsed-1.6)/0.9);
  const answerIn=[2.95,3.35,3.75].map(t=>ease((elapsed-t)/0.72));
  const titleScale=.62+titleIn*.48+titleOut*.78;
  const titleY=365-titleOut*650;
  const titleAlpha=titleIn*(1-titleOut);
- const questionY=-135+questionIn*375;
+ const questionY=-150+questionIn*410;
  ctx.clearRect(0,0,W,H);
  ctx.save();
  ctx.scale(1.5,1.5);
@@ -907,13 +907,14 @@ function drawRealQuizScene(question,elapsed,updateUI=true){
   ctx.textBaseline="middle";
   ctx.font=readyFont("quiz",30);
   ctx.fillStyle="#f1f5fa";
-  const questionLines=wrapLines(ctx,String(q.question||"").trim(),1120).slice(0,2);
+  const questionText=String(q.question||"Введите текст вопроса").trim();
+  const questionLines=wrapLines(ctx,questionText,1120).slice(0,2);
   questionLines.forEach((line,i)=>ctx.fillText(line,640,questionY+56+(i-(questionLines.length-1)/2)*38,1120));
   ctx.restore();
  }
 
  // Answers arrive one after another, sliding upward into their final positions.
- const rows=[365,472,579];
+ const rows=[395,495,595];
  rows.forEach((y,index)=>{
   const progress=answerIn[index];
   if(progress<=.001)return;
