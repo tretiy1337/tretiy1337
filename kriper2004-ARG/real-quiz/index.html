@@ -40,7 +40,7 @@ header{max-width:1500px;margin:auto;padding:28px 24px 12px;display:flex;justify-
 <div class="preview-head"><span>ПРЕДПРОСМОТР · 1280 × 720</span><span id="previewLabel">ГОТОВО</span></div>
 <div class="screen"><canvas id="canvas" width="1280" height="720"></canvas></div>
 <div class="player">
- <div class="player-top"><button class="primary" id="previewPlay">ВОСПРОИЗВЕСТИ</button><button id="previewStop" class="danger">СНАЧАЛА</button><span class="player-clock" id="playerTime">00:00 / 00:00</span></div>
+ <div class="player-top"><button class="primary" id="playerToggle">ВОСПРОИЗВЕСТИ</button><button id="previewStop" class="danger">СНАЧАЛА</button><span class="player-clock" id="playerTime">00:00 / 00:00</span></div>
  <input id="playerSeek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Позиция предпросмотра">
  <div class="timeline" id="timeline"></div><p class="player-hint">Нажми на метку вопроса, чтобы перейти к его началу. Таймкоды пересчитываются при изменении длительности.</p>
 </div>
@@ -204,7 +204,7 @@ function updatePreviewControls(position){
  const total=duration(),t=clamp(position,0,total);$("playerTime").textContent=formatTime(t)+" / "+formatTime(total);$("playerSeek").max=String(total);$("playerSeek").value=String(t);
  const current=t<2.4?-1:Math.min(questions.length-1,Math.floor((t-2.4)/(settings().intro+settings().timer+settings().reveal)));
  Array.from($("timeline").children).forEach(ch=>ch.classList.toggle("active",Number(ch.dataset.index)===current));
- $("previewPlay").textContent=quizPreviewPlaying?"ПАУЗА":(t>0?"ПРОДОЛЖИТЬ":"ВОСПРОИЗВЕСТИ");
+ const label=quizPreviewPlaying?"ПАУЗА":(t>0?"ПРОДОЛЖИТЬ":"ВОСПРОИЗВЕСТИ");$("previewPlay").textContent=label;$("playerToggle").textContent=label;
 }
 function stopQuizPreviewAudio(){if(quizPreviewAudioSource){try{quizPreviewAudioSource.stop()}catch(e){}quizPreviewAudioSource=null}}
 async function startQuizPreviewAudio(position){
@@ -310,7 +310,7 @@ async function exportVideo(type){
  finally{if(sourceNode){try{sourceNode.stop()}catch(e){}}if(stream)stream.getTracks().forEach(t=>t.stop());if(audioCtx)await audioCtx.close();activeRecorder=null;$("exportWebm").disabled=$("exportMp4").disabled=false;$("stopExport").disabled=true}
 }
 $("addQuestion").onclick=()=>{questions.push({text:"Новый вопрос",options:["Вариант 1","Вариант 2","Вариант 3"],correct:0});renderEditor();drawAt(0)};
-$("previewPlay").onclick=togglePreview;$("previewStop").onclick=stopPreview;$("playerSeek").oninput=e=>seekPreview(e.target.value);$("exportWebm").onclick=()=>exportVideo("webm");$("exportMp4").onclick=()=>exportVideo("mp4");$("stopExport").onclick=()=>{stopRequested=true;$("status").textContent="Остановка после текущего кадра…"};
+$("previewPlay").onclick=togglePreview;$("playerToggle").onclick=togglePreview;$("previewStop").onclick=stopPreview;$("playerSeek").oninput=e=>seekPreview(e.target.value);$("exportWebm").onclick=()=>exportVideo("webm");$("exportMp4").onclick=()=>exportVideo("mp4");$("stopExport").onclick=()=>{stopRequested=true;$("status").textContent="Остановка после текущего кадра…"};
 $("saveJson").onclick=()=>{const data={version:1,title:$("quizTitle").value,settings:{timer:$("timer").value,intro:$("intro").value,reveal:$("reveal").value,aspect:$("aspect").value},questions};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="quiz-project.json";a.click();URL.revokeObjectURL(url)};
 $("loadJson").onclick=()=>$("jsonFile").click();$("jsonFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.questions)||!d.questions.length)throw new Error("В файле нет вопросов");questions=d.questions.map(q=>({text:String(q.text||""),options:[0,1,2].map(i=>String((q.options||[])[i]||"")),correct:clamp(Number(q.correct)||0,0,2)}));$("quizTitle").value=d.title||"Викторина";if(d.settings){$("timer").value=d.settings.timer||30;$("intro").value=d.settings.intro||3;$("reveal").value=d.settings.reveal||2;$("aspect").value=d.settings.aspect||"16:9"}renderEditor();drawAt(0);$("status").textContent="Проект загружен."}catch(err){$("status").textContent="Ошибка JSON: "+err.message}e.target.value=""};
 $("music").onchange=()=>{quizPreviewAudioBuffer=null;$("musicStatus").textContent=$("music").files[0]?"Выбрана собственная музыка: "+$("music").files[0].name+". Она заменит встроенные ARG-дорожки.":"Используются встроенные ARG-дорожки."};
