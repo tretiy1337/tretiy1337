@@ -183,7 +183,7 @@ function drawOutput(source,target){
 }
 function getAudioContext(){
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error("Web Audio не поддерживается");
- if(!audioContext)audioContext=new AC({latencyHint:"playback"});
+ if(!audioContext)audioContext=new AC({sampleRate:48000,latencyHint:"playback"});
  return audioContext;
 }
 async function loadAudio(){
