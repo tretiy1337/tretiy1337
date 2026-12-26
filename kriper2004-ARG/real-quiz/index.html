@@ -238,7 +238,7 @@ async function exportVideo(type){
  const mime=mimeCandidates.find(x=>MediaRecorder.isTypeSupported(x));if(!mime){$("status").textContent=type.toUpperCase()+" не поддерживается этим браузером.";return}
  $("exportWebm").disabled=$("exportMp4").disabled=true;$("stopExport").disabled=false;$("progress").style.width="0%";$("status").textContent="Подготовка видео…";
  stopRequested=false;
- let audioCtx=null,sourceNode=null,audioGain=null,mediaDest=null,stream=null;
+ let audioCtx=null,sourceNode=null,audioGain=null,mediaDest=null,stream=null,audioTrack=null;
  try{
   const [ow,oh]=selectedDimensions();const out=document.createElement("canvas");out.width=ow;out.height=oh;const outCtx=out.getContext("2d");
   const total=duration(),requestedMusic=Math.max(0,Number($("musicDuration").value)||0),musicLength=requestedMusic>0?Math.min(requestedMusic,total):total;
