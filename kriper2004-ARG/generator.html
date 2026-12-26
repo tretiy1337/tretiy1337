@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>CREEPER ARG // GENERATOR</title>
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#111925;--panel2:#0b111a;--line:#253342;--text:#e7edf4;--muted:#91a0ad;--cyan:#62eaff;--blue:#1025b5;--yellow:#ffe943}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#172b41 0,transparent 58%),var(--bg);color:var(--text);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+main{width:min(1240px,calc(100% - 32px));margin:auto;padding:28px 0 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--muted);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.07em;line-height:1;margin:38px 0 9px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:760px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0 18px}
+.tab{border:1px solid var(--line);background:#0d141e;color:#b8c5d0;padding:10px 15px;font:inherit;cursor:pointer}
+.tab.active{background:#172a38;border-color:#5cdff0;color:#e5fbff}
+.layout{display:grid;grid-template-columns:minmax(290px,390px) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:linear-gradient(155deg,#141e2b,#0d131c);border:1px solid var(--line);padding:17px;min-width:0}
+.panel h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 15px;color:#dce8f1}
+.field{display:grid;gap:6px;margin:0 0 13px}
+.field label,.field-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+input[type=text],textarea,select{width:100%;border:1px solid #2b3c4c;background:#070c12;color:#e8f4fa;padding:10px 11px;font:13px/1.5 ui-monospace,monospace;border-radius:0;outline:none}
+textarea{resize:vertical;min-height:110px}
+input[type=text]:focus,textarea:focus,select:focus{border-color:#59dff2;box-shadow:0 0 0 2px #59dff21e}
+input[type=color]{width:100%;height:34px;background:#070c12;border:1px solid #2b3c4c;padding:3px}
+input[type=range]{width:100%;accent-color:#58def0}
+input[type=checkbox]{accent-color:#58def0}
+.range-line{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:9px;align-items:center;color:#c5d0d9;font-size:12px;margin:10px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit}
+.action{border:1px solid #304658;background:#172534;color:#e5f2fa;padding:10px 12px;cursor:pointer}
+.action.primary{background:#c9f8ff;color:#061118;border-color:#c9f8ff;font-weight:800}
+.action.danger{border-color:#684047;color:#f2bdc3;background:#24141a}
+.action:disabled{opacity:.4;cursor:not-allowed}
+.preview-panel{padding:14px}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.canvas-wrap{width:100%;background:#03060a;border:1px solid #2a3948;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.hint{color:#7f909e;font-size:10px;margin:12px 0 0}
+#quizPanel{display:none}
+.card-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.counter{color:var(--muted);font-size:11px;margin-right:auto}
+.opt{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;margin-bottom:10px}
+.opt-number{width:22px;height:22px;display:grid;place-items:center;border:1px solid #344757;color:#9eb0bf;font-size:10px}
+.opt textarea{min-height:62px}
+.small-note{font-size:10px;color:#81919e;margin:8px 0}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:#667785;font-size:10px;letter-spacing:.1em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview-panel{order:-1}}
+@media(max-width:520px){main{width:calc(100% - 20px);padding-top:18px}.panel{padding:13px}.two{grid-template-columns:1fr}.tabs .tab{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span>CREEPER ARG / CREATION TOOLS</span><a href="./index.html">← В АРХИВ</a></div>
+<h1>ARG GENERATOR</h1>
+<p class="sub">Два инструмента для создания собственных экранов в духе Creeper ARG: голубой текст на синем фоне и карточки викторины. Результат рисуется на Canvas и сохраняется в PNG.</p>
+
+<div class="tabs">
+<button class="tab active" id="textTab" type="button">ТЕКСТОВЫЙ ЭКРАН</button>
+<button class="tab" id="quizTab" type="button">ВИКТОРИНА</button>
+</div>
+
+<section class="layout" id="textPanel">
+<div class="panel">
+<h2>Параметры текста</h2>
+<div class="field">
+<label for="screenText">Текст на экране</label>
+<textarea id="screenText" spellcheck="false">СООБЩЕНИЕ НЕ НАЙДЕНО
+ПОПРОБУЙТЕ ЕЩЁ РАЗ</textarea>
+</div>
+<div class="field">
+<label for="fontSize">Размер шрифта</label>
+<div class="range-line"><span>Мелкий</span><output id="fontSizeValue">66 px</output></div>
+<input id="fontSize" type="range" min="34" max="104" value="66">
+</div>
+<div class="two">
+<div class="field">
+<label for="textColor">Цвет текста</label>
+<input id="textColor" type="color" value="#59e8ff">
+</div>
+<div class="field">
+<label for="backgroundColor">Цвет фона</label>
+<input id="backgroundColor" type="color" value="#0617a8">
+</div>
+</div>
+<div class="two">
+<div class="field">
+<label for="textAlign">Выравнивание</label>
+<select id="textAlign"><option value="center">По центру</option><option value="left">Слева</option><option value="right">Справа</option></select>
+</div>
+<div class="field">
+<label for="pixelMode">Стиль букв</label>
+<select id="pixelMode"><option value="pixel">Пиксельный</option><option value="smooth">Чёткий</option></select>
+</div>
+</div>
+<label class="check"><input id="scanlines" type="checkbox" checked> Тонкие горизонтальные линии</label>
+<label class="check"><input id="watermarkText" type="checkbox" checked> Водяной знак tretiy1337.github.io</label>
+<div class="actions">
+<button class="action primary" id="saveText" type="button">СОХРАНИТЬ PNG</button>
+<button class="action" id="resetText" type="button">СБРОСИТЬ</button>
+</div>
+</div>
+<div class="panel preview-panel">
+<div class="preview-head"><span>CANVAS PREVIEW · 1280 × 720</span><span id="textStatus">READY</span></div>
+<div class="canvas-wrap"><canvas id="preview" width="1280" height="720"></canvas></div>
+<p class="hint">Текст можно переносить на новые строки вручную. Длинные строки автоматически переносятся по ширине изображения. Водяной знак впечатывается в PNG при экспорте.</p>
+</div>
+</section>
+
+<section class="layout" id="quizPanel">
+<div class="panel">
+<h2>Редактор карточек викторины</h2>
+<div class="card-nav">
+<button class="action" id="prevCard" type="button">←</button>
+<span class="counter" id="cardCounter">КАРТОЧКА 1 / 1</span>
+<button class="action" id="nextCard" type="button">→</button>
+<button class="action" id="addCard" type="button">+ ДОБАВИТЬ</button>
+<button class="action danger" id="deleteCard" type="button">УДАЛИТЬ</button>
+</div>
+<div class="field">
+<label for="quizHeading">Заголовок</label>
+<input id="quizHeading" type="text" value="Викторина" maxlength="40">
+</div>
+<div class="two">
+<div class="field">
+<label for="quizNumber">Номер карточки</label>
+<input id="quizNumber" type="text" value="1" maxlength="4">
+</div>
+<div class="field">
+<label for="quizTime">Время</label>
+<input id="quizTime" type="text" value="1:41" maxlength="8">
+</div>
+</div>
+<div class="field">
+<label>Три утверждения / варианта</label>
+</div>
+<div class="opt"><span class="opt-number">1</span><textarea id="option0" maxlength="140">Это настоящие зашифрованные сообщения</textarea></div>
+<div class="opt"><span class="opt-number">2</span><textarea id="option1" maxlength="140">Это просто ARG без шифров</textarea></div>
+<div class="opt"><span class="opt-number">3</span><textarea id="option2" maxlength="140">Это ARG со спрятанными подсказками</textarea></div>
+<div class="field">
+<label for="correctOption">Правильный вариант (для файла викторины)</label>
+<select id="correctOption"><option value="0">Вариант 1</option><option value="1">Вариант 2</option><option value="2" selected>Вариант 3</option></select>
+</div>
+<label class="check"><input id="ruleHint" type="checkbox"> Показать метку «ОДНА ЛОЖЬ — ПРАВДА»</label>
+<label class="check"><input id="watermarkQuiz" type="checkbox" checked> Водяной знак tretiy1337.github.io</label>
+<div class="actions">
+<button class="action primary" id="saveQuiz" type="button">СОХРАНИТЬ КАРТОЧКУ PNG</button>
+<button class="action" id="exportJson" type="button">ЭКСПОРТ JSON</button>
+<button class="action" id="importJson" type="button">ИМПОРТ JSON</button>
+<input id="jsonFile" type="file" accept="application/json,.json" hidden>
+</div>
+<p class="small-note">Правильный вариант сохраняется только в JSON. На картинке ответ не раскрывается.</p>
+</div>
+<div class="panel preview-panel">
+<div class="preview-head"><span>QUIZ CARD · 1280 × 720</span><span id="quizStatus">READY</span></div>
+<div class="canvas-wrap"><canvas id="quizPreview" width="1280" height="720"></canvas></div>
+<p class="hint">Карточка стилизована под яркую викторину из ARG: диагональный фон, знаки вопроса, заголовок и три чёрные плашки с жёлтой рамкой.</p>
+</div>
+</section>
+
+<footer><span>KRIPER ARG GENERATOR</span><span>LOCAL CANVAS RENDER · NO SERVER UPLOAD</span></footer>
+</main>
+
+<script>
+(() => {
+"use strict";
+const W = 1280;
+const H = 720;
+const domain = "tretiy1337.github.io";
+const preview = document.getElementById("preview");
+const pctx = preview.getContext("2d");
+const quizPreview = document.getElementById("quizPreview");
+const qctx = quizPreview.getContext("2d");
+const textPanel = document.getElementById("textPanel");
+const quizPanel = document.getElementById("quizPanel");
+const textTab = document.getElementById("textTab");
+const quizTab = document.getElementById("quizTab");
+let cards = [{
+  heading:"Викторина", number:"1", time:"1:41",
+  options:[
+    "Это настоящие зашифрованные сообщения",
+    "Это просто ARG без шифров",
+    "Это ARG со спрятанными подсказками"
+  ],
+  correct:2, rule:false
+}];
+let cardIndex = 0;
+
+function drawWatermark(ctx, enabled) {
+  if (!enabled) return;
+  const text = domain;
+  const size = 21;
+  const pad = 13;
+  ctx.save();
+  ctx.font = "600 " + size + "px monospace";
+  const tw = ctx.measureText(text).width;
+  const bw = tw + pad * 2;
+  const bh = size + pad * 1.5;
+  const x = W - bw - 20;
+  const y = H - bh - 18;
+  ctx.fillStyle = "rgba(3,7,12,.76)";
+  ctx.fillRect(x,y,bw,bh);
+  ctx.strokeStyle = "rgba(180,225,239,.68)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x+1,y+1,bw-2,bh-2);
+  ctx.fillStyle = "#f3fbff";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text,x+pad,y+bh/2);
+  ctx.restore();
+}
+
+function splitLines(ctx, text, maxWidth) {
+  const result = [];
+  const paragraphs = String(text || "").split(/\r?\n/);
+  paragraphs.forEach((paragraph) => {
+    const words = paragraph.split(/\s+/).filter(Boolean);
+    if (!words.length) { result.push(""); return; }
+    let line = "";
+    words.forEach((word) => {
+      const candidate = line ? line + " " + word : word;
+      if (line && ctx.measureText(candidate).width > maxWidth) {
+        result.push(line);
+        line = word;
+      } else {
+        line = candidate;
+      }
+    });
+    result.push(line);
+  });
+  return result;
+}
+
+function renderText() {
+  const text = document.getElementById("screenText").value;
+  const fontSize = Number(document.getElementById("fontSize").value);
+  const color = document.getElementById("textColor").value;
+  const bg = document.getElementById("backgroundColor").value;
+  const align = document.getElementById("textAlign").value;
+  const pixel = document.getElementById("pixelMode").value === "pixel";
+  const scanlines = document.getElementById("scanlines").checked;
+  const watermark = document.getElementById("watermarkText").checked;
+
+  pctx.fillStyle = bg;
+  pctx.fillRect(0,0,W,H);
+
+  const scale = pixel ? 0.5 : 1;
+  const layer = document.createElement("canvas");
+  layer.width = Math.round(W * scale);
+  layer.height = Math.round(H * scale);
+  const lctx = layer.getContext("2d");
+  lctx.scale(scale,scale);
+
+  const family = "Courier New, monospace";
+  const baseFont = "900 " + fontSize + "px " + family;
+  lctx.font = baseFont;
+  lctx.textBaseline = "middle";
+  const maxWidth = 1060;
+  const lines = splitLines(lctx,text,maxWidth);
+  const lineHeight = fontSize * 1.48;
+  const totalHeight = lines.length * lineHeight;
+  const startY = (H - totalHeight) / 2 + lineHeight / 2;
+
+  lines.forEach((line,i) => {
+    let x = 110;
+    if (align === "center") x = W/2;
+    if (align === "right") x = W - 110;
+    lctx.textAlign = align;
+    lctx.lineJoin = "miter";
+    lctx.lineWidth = Math.max(2,fontSize * 0.045);
+    lctx.strokeStyle = "#08277e";
+    lctx.shadowColor = color;
+    lctx.shadowBlur = pixel ? 7 : 12;
+    lctx.strokeText(line,x,startY+i*lineHeight,maxWidth);
+    lctx.fillStyle = color;
+    lctx.fillText(line,x,startY+i*lineHeight,maxWidth);
+  });
+
+  pctx.imageSmoothingEnabled = !pixel;
+  pctx.drawImage(layer,0,0,W,H);
+
+  if (scanlines) {
+    pctx.save();
+    pctx.fillStyle = "rgba(0,5,45,.11)";
+    for (let y=0;y<H;y+=5) pctx.fillRect(0,y,W,2);
+    pctx.restore();
+  }
+  drawWatermark(pctx,watermark);
+  document.getElementById("fontSizeValue").textContent = fontSize + " px";
+  document.getElementById("textStatus").textContent = pixel ? "PIXEL MODE" : "SMOOTH MODE";
+}
+
+function wrapOneLine(ctx,text,maxWidth) {
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  if (!words.length) return [""];
+  const lines=[];
+  let line="";
+  words.forEach(word=>{
+    const next=line?line+" "+word:word;
+    if(line && ctx.measureText(next).width>maxWidth){lines.push(line);line=word;}
+    else line=next;
+  });
+  lines.push(line);
+  return lines;
+}
+
+function drawRainbowText(ctx,text,x,y,maxWidth,fontSize) {
+  let size=fontSize;
+  let lines=wrapOneLine(ctx,text,maxWidth);
+  ctx.font="bold "+size+"px monospace";
+  while(lines.length>2 && size>22){
+    size-=2;
+    ctx.font="bold "+size+"px monospace";
+    lines=wrapOneLine(ctx,text,maxWidth);
+  }
+  const lineHeight=size*1.25;
+  const total=lines.length*lineHeight;
+  const start=y-total/2+lineHeight/2;
+  lines.forEach((line,index)=>{
+    const yy=start+index*lineHeight;
+    ctx.font="bold "+size+"px monospace";
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.lineJoin="round";
+    ctx.lineWidth=5;
+    ctx.strokeStyle="#f5f0ff";
+    ctx.strokeText(line,x,yy,maxWidth);
+    const measured=ctx.measureText(line).width;
+    let cx=x-measured/2;
+    for(const ch of line){
+      const cw=ctx.measureText(ch).width;
+      const palette=["#ffdf31","#5df2ff","#ff5d43","#aaff35","#fb78ff","#ffffff"];
+      ctx.lineWidth=2;
+      ctx.strokeStyle="#23052c";
+      ctx.strokeText(ch,cx+cw/2,yy);
+      ctx.fillStyle=palette[(Math.floor(cx/8)+index)%palette.length];
+      ctx.fillText(ch,cx+cw/2,yy);
+      cx+=cw;
+    }
+  });
+}
+
+function renderQuiz() {
+  const card=cards[cardIndex];
+  if(!card)return;
+  qctx.clearRect(0,0,W,H);
+  qctx.fillStyle="#f000d8";
+  qctx.fillRect(0,0,W,H);
+
+  // Bright diagonal stripes with a late-90s video palette.
+  for(let x=-H;x<W+H;x+=92){
+    qctx.beginPath();
+    qctx.moveTo(x,0);
+    qctx.lineTo(x+H,H);
+    qctx.lineTo(x+H+38,H);
+    qctx.lineTo(x+38,0);
+    qctx.closePath();
+    qctx.fillStyle=(Math.floor((x+H)/92)%2===0)?"#00d9ec":"#f000d8";
+    qctx.fill();
+  }
+  for(let x=-H;x<W+H;x+=276){
+    qctx.beginPath();
+    qctx.moveTo(x,0);qctx.lineTo(x+H,H);
+    qctx.lineTo(x+H+11,H);qctx.lineTo(x+11,0);
+    qctx.closePath();qctx.fillStyle="#f8ee38";qctx.fill();
+  }
+
+  const marks=[
+    [75,190,92,-8],[265,140,68,9],[1135,165,92,8],[1210,360,95,-5],
+    [95,625,94,5],[350,680,72,-8],[900,685,84,6],[1180,625,78,-7],
+    [670,100,78,6],[520,650,70,-3],[40,395,76,8],[1260,480,88,-8]
+  ];
+  marks.forEach((m,i)=>{
+    qctx.save();
+    qctx.translate(m[0],m[1]);qctx.rotate(m[3]*Math.PI/180);
+    qctx.font="900 "+m[2]+"px monospace";
+    qctx.textAlign="center";qctx.textBaseline="middle";
+    qctx.lineWidth=7;qctx.strokeStyle="#18042b";qctx.strokeText("?",0,0);
+    qctx.lineWidth=3;qctx.strokeStyle="#f7edff";qctx.strokeText("?",0,0);
+    qctx.fillStyle=i%2?"#ffe947":"#52eaff";qctx.fillText("?",0,0);
+    qctx.restore();
+  });
+
+  // Header plaque.
+  qctx.save();
+  qctx.shadowColor="#14001d";qctx.shadowBlur=0;qctx.shadowOffsetX=8;qctx.shadowOffsetY=8;
+  qctx.fillStyle="#16051e";qctx.fillRect(355,66,570,124);
+  qctx.restore();
+  qctx.lineWidth=8;qctx.strokeStyle="#ffe93e";qctx.strokeRect(355,66,570,124);
+  qctx.lineWidth=3;qctx.strokeStyle="#28e9fa";qctx.strokeRect(365,76,550,104);
+
+  qctx.font="900 66px monospace";
+  qctx.textAlign="center";qctx.textBaseline="middle";
+  const heading=String(card.heading||"Викторина").slice(0,40);
+  const chars=Array.from(heading);
+  const palette=["#ffdf31","#4befff","#ff5c51","#b5ff3e","#ff72e9","#ffffff"];
+  let fontSize=66;
+  while(qctx.measureText(heading).width>500 && fontSize>30){
+    fontSize-=2;qctx.font="900 "+fontSize+"px monospace";
+  }
+  let x=640-qctx.measureText(heading).width/2;
+  chars.forEach((ch,i)=>{
+    qctx.font="900 "+fontSize+"px monospace";
+    qctx.lineWidth=5;qctx.strokeStyle="#170420";qctx.strokeText(ch,x+qctx.measureText(ch).width/2,128);
+    qctx.fillStyle=palette[i%palette.length];
+    qctx.fillText(ch,x+qctx.measureText(ch).width/2,128);
+    x+=qctx.measureText(ch).width;
+  });
+
+  // Card number and time.
+  qctx.fillStyle="rgba(5,8,18,.92)";
+  qctx.fillRect(24,18,190,48);
+  qctx.fillStyle="#fff";qctx.font="bold 25px monospace";
+  qctx.textAlign="left";qctx.fillText(String(card.number||cardIndex+1)+" · "+String(card.time||"0:00"),38,49);
+
+  if(card.rule){
+    qctx.fillStyle="rgba(115,45,0,.96)";
+    qctx.fillRect(1010,18,246,48);
+    qctx.fillStyle="#fff2a3";qctx.font="bold 17px monospace";
+    qctx.textAlign="center";qctx.fillText("ОДНА ЛОЖЬ — ПРАВДА",1133,49,232);
+  }
+
+  const rows=[250,390,530];
+  (card.options||["","",""]).slice(0,3).forEach((value,i)=>{
+    const y=rows[i];
+    qctx.fillStyle="#17051f";
+    qctx.fillRect(34,y,1212,102);
+    qctx.lineWidth=8;qctx.strokeStyle="#ffe93c";qctx.strokeRect(34,y,1212,102);
+    qctx.lineWidth=3;qctx.strokeStyle="#05e4f2";qctx.strokeRect(43,y+8,1194,86);
+    qctx.fillStyle="rgba(0,0,0,.28)";
+    qctx.fillRect(53,y+16,1174,70);
+    qctx.save();
+    drawRainbowText(qctx,value,640,y+51,1120,32);
+    qctx.restore();
+  });
+  drawWatermark(qctx,document.getElementById("watermarkQuiz").checked);
+  document.getElementById("quizStatus").textContent="CARD "+(cardIndex+1)+" / "+cards.length;
+  document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
+}
+
+function updateTextFromControls(){
+  renderText();
+}
+["screenText","fontSize","textColor","backgroundColor","textAlign","pixelMode","scanlines","watermarkText"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",updateTextFromControls);
+  document.getElementById(id).addEventListener("change",updateTextFromControls);
+});
+
+function fillQuizForm(){
+  const c=cards[cardIndex];
+  document.getElementById("quizHeading").value=c.heading||"Викторина";
+  document.getElementById("quizNumber").value=c.number||String(cardIndex+1);
+  document.getElementById("quizTime").value=c.time||"0:00";
+  for(let i=0;i<3;i++)document.getElementById("option"+i).value=(c.options||[])[i]||"";
+  document.getElementById("correctOption").value=String(c.correct||0);
+  document.getElementById("ruleHint").checked=!!c.rule;
+  document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
+  renderQuiz();
+}
+function saveQuizForm(){
+  const c=cards[cardIndex];
+  c.heading=document.getElementById("quizHeading").value;
+  c.number=document.getElementById("quizNumber").value;
+  c.time=document.getElementById("quizTime").value;
+  c.options=[0,1,2].map(i=>document.getElementById("option"+i).value);
+  c.correct=Number(document.getElementById("correctOption").value);
+  c.rule=document.getElementById("ruleHint").checked;
+  renderQuiz();
+  try{localStorage.setItem("creeperArgQuizCards",JSON.stringify(cards));}catch(e){}
+}
+["quizHeading","quizNumber","quizTime","option0","option1","option2","correctOption","ruleHint","watermarkQuiz"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",()=>{saveQuizForm();});
+  document.getElementById(id).addEventListener("change",()=>{saveQuizForm();});
+});
+
+function switchMode(mode){
+  const isText=mode==="text";
+  textPanel.style.display=isText?"grid":"none";
+  quizPanel.style.display=isText?"none":"grid";
+  textTab.classList.toggle("active",isText);
+  quizTab.classList.toggle("active",!isText);
+  if(!isText)renderQuiz();else renderText();
+}
+textTab.addEventListener("click",()=>switchMode("text"));
+quizTab.addEventListener("click",()=>switchMode("quiz"));
+
+function downloadCanvas(canvas,filename,statusId){
+  canvas.toBlob(blob=>{
+    if(!blob){document.getElementById(statusId).textContent="EXPORT ERROR";return;}
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;a.download=filename;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1200);
+    document.getElementById(statusId).textContent="PNG SAVED";
+  },"image/png");
+}
+document.getElementById("saveText").addEventListener("click",()=>{
+  renderText();downloadCanvas(preview,"creeper-arg-text.png","textStatus");
+});
+document.getElementById("resetText").addEventListener("click",()=>{
+  document.getElementById("screenText").value="СООБЩЕНИЕ НЕ НАЙДЕНО\nПОПРОБУЙТЕ ЕЩЁ РАЗ";
+  document.getElementById("fontSize").value="66";
+  document.getElementById("textColor").value="#59e8ff";
+  document.getElementById("backgroundColor").value="#0617a8";
+  document.getElementById("textAlign").value="center";
+  document.getElementById("pixelMode").value="pixel";
+  document.getElementById("scanlines").checked=true;
+  document.getElementById("watermarkText").checked=true;
+  renderText();
+});
+document.getElementById("saveQuiz").addEventListener("click",()=>{
+  saveQuizForm();
+  const c=cards[cardIndex];
+  const safe=String(c.number||cardIndex+1).replace(/[^a-z0-9_-]/gi,"");
+  downloadCanvas(quizPreview,"creeper-arg-quiz-"+safe+".png","quizStatus");
+});
+document.getElementById("prevCard").addEventListener("click",()=>{
+  saveQuizForm();cardIndex=(cardIndex-1+cards.length)%cards.length;fillQuizForm();
+});
+document.getElementById("nextCard").addEventListener("click",()=>{
+  saveQuizForm();cardIndex=(cardIndex+1)%cards.length;fillQuizForm();
+});
+document.getElementById("addCard").addEventListener("click",()=>{
+  saveQuizForm();
+  cards.push({heading:"Викторина",number:String(cards.length+1),time:"0:00",options:["Первое утверждение","Второе утверждение","Третье утверждение"],correct:0,rule:false});
+  cardIndex=cards.length-1;fillQuizForm();saveQuizForm();
+});
+document.getElementById("deleteCard").addEventListener("click",()=>{
+  if(cards.length<=1)return;
+  cards.splice(cardIndex,1);cardIndex=Math.max(0,cardIndex-1);fillQuizForm();saveQuizForm();
+});
+document.getElementById("exportJson").addEventListener("click",()=>{
+  saveQuizForm();
+  const blob=new Blob([JSON.stringify({format:"creeper-arg-quiz",version:1,cards:cards},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="creeper-arg-quiz.json";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+});
+document.getElementById("importJson").addEventListener("click",()=>document.getElementById("jsonFile").click());
+document.getElementById("jsonFile").addEventListener("change",event=>{
+  const file=event.target.files&&event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(String(reader.result||""));
+      if(!data||data.format!=="creeper-arg-quiz"||!Array.isArray(data.cards)||!data.cards.length)throw new Error("bad format");
+      cards=data.cards.map((c,i)=>({
+        heading:String(c.heading||"Викторина").slice(0,40),
+        number:String(c.number||i+1).slice(0,4),
+        time:String(c.time||"0:00").slice(0,8),
+        options:[0,1,2].map(n=>String((c.options||[])[n]||"").slice(0,140)),
+        correct:Math.max(0,Math.min(2,Number(c.correct)||0)),
+        rule:!!c.rule
+      }));
+      cardIndex=0;fillQuizForm();saveQuizForm();
+      document.getElementById("quizStatus").textContent="JSON LOADED";
+    }catch(error){document.getElementById("quizStatus").textContent="INVALID JSON";}
+    event.target.value="";
+  };
+  reader.readAsText(file);
+});
+
+try{
+  const saved=localStorage.getItem("creeperArgQuizCards");
+  if(saved){
+    const parsed=JSON.parse(saved);
+    if(Array.isArray(parsed)&&parsed.length)cards=parsed;
+  }
+}catch(e){}
+renderText();
+fillQuizForm();
+})();
+</script>
+</body>
+</html>
