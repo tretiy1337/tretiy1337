@@ -296,13 +296,13 @@ let embeddedAudioBytes=null;
 
 const initialCards=[
  {number:"1",time:"1:41",heading:"Викторина",options:["Средний символ заменить первым","Начинать нужно с конца","Ответ уже был показан"],rule:false},
- {number:"2",time:"1:42",heading:"ВИКТОРИНА",options:["Ноль заменить единицей","Одна ложь — правда","Инвертировать первый регистр"],rule:true},
- {number:"3",time:"1:43",heading:"ВИКТОРИНА",options:["Единицу заменить нулём","В ответе есть дефис","Последние два символа одинаковы"],rule:false},
- {number:"4",time:"1:44",heading:"ВИКТОРИНА",options:["Пробелы имеют значение","Все ответы на русском","Нужных символов 12"],rule:false},
- {number:"5",time:"1:45",heading:"ВИКТОРИНА",options:["Телескопы имеют значение","Порядок не имеет значения","Описание даёт подсказку"],rule:false},
- {number:"6",time:"1:46",heading:"ВИКТОРИНА",options:["Регистр зависит от языка","Последний символ всегда цифра","Гласные не учитываются"],rule:false},
- {number:"7",time:"1:47",heading:"ВИКТОРИНА",options:["Одна ложь — правда","Порядок неправильный","В ответе есть знак &"],rule:true},
- {number:"8",time:"1:48",heading:"ВИКТОРИНА",options:["Разгадка зависит от даты","Цифр больше, чем букв","Ни одна запись не повторяется"],rule:false}
+ {number:"2",time:"1:42",heading:"Викторина",options:["Ноль заменить единицей","Одна ложь — правда","Инвертировать первый регистр"],rule:true},
+ {number:"3",time:"1:43",heading:"Викторина",options:["Единицу заменить нулём","В ответе есть дефис","Последние два символа одинаковы"],rule:false},
+ {number:"4",time:"1:44",heading:"Викторина",options:["Пробелы имеют значение","Все ответы на русском","Нужных символов 12"],rule:false},
+ {number:"5",time:"1:45",heading:"Викторина",options:["Телескопы имеют значение","Порядок не имеет значения","Описание даёт подсказку"],rule:false},
+ {number:"6",time:"1:46",heading:"Викторина",options:["Регистр зависит от языка","Последний символ всегда цифра","Гласные не учитываются"],rule:false},
+ {number:"7",time:"1:47",heading:"Викторина",options:["Одна ложь — правда","Порядок неправильный","В ответе есть знак &"],rule:true},
+ {number:"8",time:"1:48",heading:"Викторина",options:["Разгадка зависит от даты","Цифр больше, чем букв","Ни одна запись не повторяется"],rule:false}
 ];
 let cards=initialCards.map(card=>({...card,options:[...card.options]}));
 let cardIndex=0;
@@ -862,7 +862,7 @@ document.getElementById("resetText").addEventListener("click",()=>{
 
 document.getElementById("addCard").addEventListener("click",()=>{
  const n=cards.length+1;
- cards.push({number:String(n),time:"0:00",heading:"ВИКТОРИНА",options:["Первое утверждение","Второе утверждение","Третье утверждение"],rule:false});
+ cards.push({number:String(n),time:"0:00",heading:"Викторина",options:["Первое утверждение","Второе утверждение","Третье утверждение"],rule:false});
  cardIndex=cards.length-1;
  persistCards();
  renderCardEditors();
@@ -1204,7 +1204,7 @@ try{
    cards=parsed.map((c,i)=>({
     number:String(c.number||i+1).slice(0,4),
     time:String(c.time||"0:00").slice(0,8),
-    heading:String(c.heading||"Викторина").slice(0,40),
+    heading:String(c.heading||"Викторина").slice(0,40).replace(/^ВИКТОРИНА$/,"Викторина"),
     options:[0,1,2].map(n=>String((c.options||[])[n]||"").slice(0,140)),
     rule:!!c.rule
    }));
