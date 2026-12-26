@@ -13,6 +13,13 @@
  font-style:normal;
  font-display:swap;
 }
+@font-face{
+ font-family:"BonePixel";
+ src:url("./media/fonts/BonePixel-Regular.ttf") format("truetype");
+ font-weight:400;
+ font-style:normal;
+ font-display:swap;
+}
 </style>
 <style>
 :root{color-scheme:dark;--bg:#080c14;--panel:#111b28;--panel2:#0b121d;--line:#28394a;--text:#e5edf5;--muted:#91a1b0;--cyan:#66e8ff;--yellow:#ffec42;--blue:#091a91}
@@ -124,7 +131,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <div class="field">
 <label for="textFont">Шрифт</label>
 <select id="textFont">
-<option value="Suhgung16">Suhgung 16 Bold · пиксельный serif</option>
+<option value="BonePixel">Bone Pixel · пиксельный</option>
+<option value="Suhgung16">Suhgung 16 Bold · запасной</option>
 <option value="custom" disabled>Свой шрифт не загружен</option>
 </select>
 </div>
@@ -134,17 +142,17 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 </div>
 <div class="field">
 <label for="textSize">Размер текста</label>
-<div class="range-line"><span>Меньше</span><output id="textSizeValue">64 px</output><span>Больше</span></div>
-<input id="textSize" type="range" min="32" max="96" step="4" value="64">
+<div class="range-line"><span>Меньше</span><output id="textSizeValue">48 px</output><span>Больше</span></div>
+<input id="textSize" type="range" min="32" max="72" step="8" value="48">
 </div>
 <div class="two">
 <div class="field">
 <label for="textColor">Цвет текста</label>
-<input id="textColor" type="color" value="#6ed1e9">
+<input id="textColor" type="color" value="#64d8eb">
 </div>
 <div class="field">
 <label for="backgroundColor">Синий фон</label>
-<input id="backgroundColor" type="color" value="#050e91">
+<input id="backgroundColor" type="color" value="#01094a">
 </div>
 </div>
 <div class="two">
@@ -154,7 +162,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 </div>
 <div class="field">
 <label for="lineSpacing">Интервал строк</label>
-<input id="lineSpacing" type="range" min="80" max="112" value="84">
+<input id="lineSpacing" type="range" min="90" max="150" value="112">
 </div>
 </div>
 <label class="check"><input id="scanlines" type="checkbox" checked> Горизонтальные линии / CRT</label>
@@ -187,19 +195,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <div class="field">
 <label for="quizFont">Шрифт утверждений</label>
 <select id="quizFont">
-<option value="Suhgung16">Suhgung 16 Bold · пиксельный serif</option>
+<option value="BonePixel">Bone Pixel · пиксельный</option>
+<option value="Suhgung16">Suhgung 16 Bold · запасной</option>
 <option value="custom" disabled>Свой шрифт не загружен</option>
 </select>
-</div>
-<div class="field">
-<label>Три утверждения</label>
-<div class="option-edit"><span class="option-no">1</span><textarea id="option0" maxlength="140">Средний символ заменить первым</textarea></div>
-<div class="option-edit"><span class="option-no">2</span><textarea id="option1" maxlength="140">Начинать нужно с конца</textarea></div>
-<div class="option-edit"><span class="option-no">3</span><textarea id="option2" maxlength="140">Ответ уже был показан</textarea></div>
-</div>
-<div class="rulebox">
-<p class="hint">Фраза «Одна ложь — правда» остаётся внутри вариантов ответов на карточках 2 и 7, как в оригинале.</p>
-<label class="check"><input id="quizWatermark" type="checkbox"> Водяной знак tretiy1337.github.io</label>
 </div>
 <div class="field">
 <label for="cardDuration">Длительность каждой карточки, секунд</label>
@@ -296,14 +295,14 @@ let recordingEnginePromise=null;
 let embeddedAudioBytes=null;
 
 const initialCards=[
- {number:"1",time:"1:41",heading:"Викторина",options:["Средний символ заменить первым","Начинать нужно с конца","Ответ уже был показан"],rule:false},
- {number:"2",time:"1:42",heading:"Викторина",options:["Ноль заменить единицей","Одна ложь — правда","Инвертировать первый регистр"],rule:true},
- {number:"3",time:"1:43",heading:"Викторина",options:["Единицу заменить нулём","В ответе есть дефис","Последние два символа одинаковы"],rule:false},
- {number:"4",time:"1:44",heading:"Викторина",options:["Пробелы имеют значение","Все ответы на русском","Нужных символов 12"],rule:false},
- {number:"5",time:"1:45",heading:"Викторина",options:["Телескопы имеют значение","Порядок не имеет значения","Описание даёт подсказку"],rule:false},
- {number:"6",time:"1:46",heading:"Викторина",options:["Регистр зависит от языка","Последний символ всегда цифра","Гласные не учитываются"],rule:false},
- {number:"7",time:"1:47",heading:"Викторина",options:["Одна ложь — правда","Порядок неправильный","В ответе есть знак &"],rule:true},
- {number:"8",time:"1:48",heading:"Викторина",options:["Разгадка зависит от даты","Цифр больше, чем букв","Ни одна запись не повторяется"],rule:false}
+ {number:"1",time:"1:41",heading:"ВИКТОРИНА",options:["Средний символ заменить первым","Начинать нужно с конца","Ответ уже был показан"],rule:false},
+ {number:"2",time:"1:42",heading:"ВИКТОРИНА",options:["Ноль заменить единицей","Одна ложь — правда","Инвертировать первый регистр"],rule:true},
+ {number:"3",time:"1:43",heading:"ВИКТОРИНА",options:["Единицу заменить нулём","В ответе есть дефис","Последние два символа одинаковы"],rule:false},
+ {number:"4",time:"1:44",heading:"ВИКТОРИНА",options:["Пробелы имеют значение","Все ответы на русском","Нужных символов 12"],rule:false},
+ {number:"5",time:"1:45",heading:"ВИКТОРИНА",options:["Телескопы имеют значение","Порядок не имеет значения","Описание даёт подсказку"],rule:false},
+ {number:"6",time:"1:46",heading:"ВИКТОРИНА",options:["Регистр зависит от языка","Последний символ всегда цифра","Гласные не учитываются"],rule:false},
+ {number:"7",time:"1:47",heading:"ВИКТОРИНА",options:["Одна ложь — правда","Порядок неправильный","В ответе есть знак &"],rule:true},
+ {number:"8",time:"1:48",heading:"ВИКТОРИНА",options:["Разгадка зависит от даты","Цифр больше, чем букв","Ни одна запись не повторяется"],rule:false}
 ];
 let cards=initialCards.map(card=>({...card,options:[...card.options]}));
 let cardIndex=0;
@@ -312,14 +311,17 @@ function fontFamily(mode){
  const id=mode==="quiz"?"quizFont":"textFont";
  const selected=document.getElementById(id).value;
  if(selected==="custom"&&customFontFamily)return '"'+customFontFamily+'"';
- return '"'+(selected||"Suhgung16")+'"';
+ return '"'+(selected||"BonePixel")+'", "Suhgung16", monospace';
 }
 function readyFont(mode,size){
- return "700 "+size+"px "+fontFamily(mode)+", monospace";
+ const id=mode==="quiz"?"quizFont":"textFont";
+ const selected=document.getElementById(id).value;
+ const weight=selected==="custom"?700:400;
+ return weight+" "+size+"px "+fontFamily(mode);
 }
 async function waitFonts(){
  const fontLoad=Promise.all([
-  document.fonts.load('700 64px "Suhgung16"'),
+  document.fonts.load('400 48px "BonePixel"'),
   document.fonts.ready
  ]);
  await Promise.race([fontLoad,new Promise(resolve=>setTimeout(resolve,2500))]);
@@ -422,9 +424,9 @@ function drawTextScene(updateUI=true){
   textCtx.textBaseline="middle";
   const labelWidth=Math.min(560,textCtx.measureText(label).width+36);
   textCtx.fillStyle="#020205";
-  textCtx.fillRect(2,56,labelWidth,58);
+  textCtx.fillRect(0,0,labelWidth,60);
   textCtx.fillStyle="#696267";
-  textCtx.fillText(label,12,85,labelWidth-24);
+  textCtx.fillText(label,12,30,labelWidth-24);
   textCtx.restore();
  }
 
@@ -610,7 +612,7 @@ function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animati
  ctx.strokeRect(407,135,468,104);
 
  // Each letter floats on its own vertical wave, just like the source.
- const heading=String(c.heading||"Викторина").slice(0,40);
+ const heading=String(c.heading||"ВИКТОРИНА").slice(0,40);
  let titleSize=48;
  ctx.font=readyFont("quiz",titleSize);
  let measured=ctx.measureText(heading).width;
@@ -823,11 +825,11 @@ document.getElementById("customFont").addEventListener("change",async event=>{
 document.getElementById("resetText").addEventListener("click",()=>{
  document.getElementById("screenLabel").value="шестая большая правда";
  document.getElementById("screenText").value="Когда всё станет равным, я достигну предела\nЗавтра оставляет мне больше имён, чем сегодня\nПослезавтра исчезнет даже различие\nМежду началом и концом";
- document.getElementById("textSize").value="64";
+ document.getElementById("textSize").value="48";
  document.getElementById("textColor").value="#62e8ff";
  document.getElementById("backgroundColor").value="#07178f";
  document.getElementById("textAlign").value="left";
- document.getElementById("lineSpacing").value="116";
+ document.getElementById("lineSpacing").value="112";
  document.getElementById("scanlines").checked=true;
  document.getElementById("textWatermark").checked=true;
  drawTextScene();
@@ -835,7 +837,7 @@ document.getElementById("resetText").addEventListener("click",()=>{
 
 document.getElementById("addCard").addEventListener("click",()=>{
  const n=cards.length+1;
- cards.push({number:String(n),time:"0:00",heading:"Викторина",options:["Первое утверждение","Второе утверждение","Третье утверждение"],rule:false});
+ cards.push({number:String(n),time:"0:00",heading:"ВИКТОРИНА",options:["Первое утверждение","Второе утверждение","Третье утверждение"],rule:false});
  cardIndex=cards.length-1;
  persistCards();
  renderCardEditors();
@@ -881,7 +883,7 @@ document.getElementById("jsonFile").addEventListener("change",event=>{
    cards=data.cards.map((c,i)=>({
     number:String(c.number||i+1).slice(0,4),
     time:String(c.time||"0:00").slice(0,8),
-    heading:String(c.heading||"Викторина").slice(0,40),
+    heading:String(c.heading||"ВИКТОРИНА").slice(0,40),
     options:[0,1,2].map(n=>String((c.options||[])[n]||"").slice(0,140)),
     rule:!!c.rule
    }));
