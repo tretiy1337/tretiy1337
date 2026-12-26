@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Конструктор викторин</title>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:rgba(20,29,44,.82);--line:rgba(174,207,235,.16);--muted:#93a4b9;--text:#eef5ff;--accent:#8be8dc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18304a 0,transparent 42%),linear-gradient(145deg,#070b12,#101a29 65%,#080d16);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;min-height:100vh}
+header{max-width:1500px;margin:auto;padding:28px 24px 12px;display:flex;justify-content:space-between;align-items:end;gap:20px}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.04em;margin:0}header p{margin:6px 0 0;color:var(--muted)}.layout{max-width:1500px;margin:auto;padding:16px 24px 48px;display:grid;grid-template-columns:minmax(320px,.9fr) minmax(420px,1.1fr);gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 60px #0005;backdrop-filter:blur(18px)}h2{font-size:16px;letter-spacing:.02em;margin:0 0 16px}.field{display:grid;gap:7px;margin:12px 0}.field label,.small-label{font-size:12px;color:#b8c7d9}.field input,.field select,.field textarea,.question input,.question textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#0a1220;color:var(--text);padding:11px 12px;font:inherit;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.question input:focus,.question textarea:focus{border-color:#79d9d0}.field textarea,.question textarea{resize:vertical;min-height:66px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}button,.file-button{border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:#1a293b;color:var(--text);font:600 12px/1.2 inherit;letter-spacing:.04em;cursor:pointer}button.primary{background:linear-gradient(135deg,#a4f3e7,#72c7cf);color:#07141a;border:0}button.danger{background:#40212b;color:#ffdce3}button:disabled{opacity:.45;cursor:not-allowed}.questions{display:grid;gap:10px;margin-top:12px}.question{border:1px solid var(--line);border-radius:14px;padding:13px;background:#0c1522}.question-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#b7c8db;font-size:12px}.question-grid{display:grid;gap:7px}.option-row{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center}.option-row label{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:11px}.option-row input[type=radio]{accent-color:#73e4a4}.hint{font-size:12px;color:var(--muted);margin:10px 0 0}.preview{position:sticky;top:14px;align-self:start}.preview-head{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;margin-bottom:12px}.screen{width:100%;aspect-ratio:16/9;border-radius:13px;overflow:hidden;background:#050910;border:1px solid #ffffff20}.screen canvas{display:block;width:100%;height:100%}.status{margin-top:12px;color:var(--muted);font-size:12px;min-height:18px}.progress{height:5px;background:#ffffff16;border-radius:9px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;width:0;background:#8be8dc;transition:width .15s}.file{display:none}.pill{display:inline-flex;padding:5px 8px;border:1px solid var(--line);border-radius:99px;color:#b6c8d8;font-size:11px}.footer-note{font-size:11px;color:#8192a8;margin-top:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.preview{position:static;grid-row:1}header{align-items:start;flex-direction:column}}@media(max-width:520px){header,.layout{padding-left:13px;padding-right:13px}.panel{padding:14px}.grid2{grid-template-columns:1fr}.option-row{grid-template-columns:1fr}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<header><div><h1>Конструктор викторин</h1><p>Самостоятельный редактор вопросов и видеовикторин</p></div><span class="pill">НЕ ЗАВИСИТ ОТ ARG-ГЕНЕРАТОРА</span></header>
+<main class="layout">
+<section class="panel">
+<h2>СОДЕРЖАНИЕ ВИКТОРИНЫ</h2>
+<div class="field"><label for="quizTitle">Название</label><input id="quizTitle" value="Викторина"></div>
+<div class="grid2">
+<div class="field"><label for="timer">Время на вопрос, секунд</label><input id="timer" type="number" min="5" max="300" value="30"></div>
+<div class="field"><label for="intro">Вступление, секунд</label><input id="intro" type="number" min="1" max="15" step=".5" value="3"></div>
+</div>
+<div class="grid2">
+<div class="field"><label for="reveal">Показ ответа, секунд</label><input id="reveal" type="number" min=".5" max="10" step=".5" value="2"></div>
+<div class="field"><label for="aspect">Формат видео</label><select id="aspect"><option value="5:4">5:4</option><option value="4:3">4:3</option><option value="16:9" selected>16:9</option><option value="3:2">3:2</option><option value="2:3">2:3 · телефон</option><option value="21:9">21:9</option><option value="2:1">2:1</option></select></div>
+</div>
+<div class="field"><label for="music">Фоновая музыка (необязательно)</label><input id="music" type="file" accept="audio/*"></div>
+<div class="grid2">
+<div class="field"><label for="musicStart">Начать музыку с, сек.</label><input id="musicStart" type="number" min="0" step=".1" value="0"></div>
+<div class="field"><label for="musicDuration">Длительность музыки, сек.</label><input id="musicDuration" type="number" min="0" step=".1" value="0" placeholder="0 = всё видео"></div>
+</div>
+<div class="actions"><button class="primary" id="addQuestion">+ ДОБАВИТЬ ВОПРОС</button><button id="previewPlay">ПРЕДПРОСМОТР</button></div>
+<div id="questions" class="questions"></div>
+<div class="actions"><button id="saveJson">СОХРАНИТЬ ПРОЕКТ JSON</button><button id="loadJson">ЗАГРУЗИТЬ JSON</button><input id="jsonFile" class="file" type="file" accept="application/json"></div>
+<p class="hint">У каждого вопроса три варианта ответа. Отметь правильный вариант. После окончания таймера он подсветится зелёным.</p>
+</section>
+<section class="panel preview">
+<div class="preview-head"><span>ПРЕДПРОСМОТР · 1280 × 720</span><span id="previewLabel">ГОТОВО</span></div>
+<div class="screen"><canvas id="canvas" width="1280" height="720"></canvas></div>
+<div class="actions"><button class="primary" id="exportWebm">ЭКСПОРТ WEBM</button><button id="exportMp4">ЭКСПОРТ MP4</button><button class="danger" id="stopExport" disabled>ОСТАНОВИТЬ</button></div>
+<div class="progress"><span id="progress"></span></div><div class="status" id="status">Добавь вопросы и запусти предпросмотр.</div>
+<p class="footer-note">Экспорт выполняется локально в браузере. Доступность MP4 зависит от поддержки MediaRecorder в браузере.</p>
+</section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const canvas=$("canvas"),ctx=canvas.getContext("2d");
+const W=1280,H=720,FPS=30;
+let questions=[{text:"Первый вопрос",options:["Вариант ответа 1","Вариант ответа 2","Вариант ответа 3"],correct:0}];
+let audioBuffer=null,audioFileUrl=null,raf=0,stopRequested=false,activeRecorder=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
+const settings=()=>({timer:clamp(Number($("timer").value)||30,5,300),intro:clamp(Number($("intro").value)||3,1,15),reveal:clamp(Number($("reveal").value)||2,.5,10)});
+function renderEditor(){
+ $("questions").innerHTML="";
+ questions.forEach((q,i)=>{
+  const card=document.createElement("div");card.className="question";
+  const head=document.createElement("div");head.className="question-head";
+  const title=document.createElement("strong");title.textContent="ВОПРОС "+(i+1);
+  const del=document.createElement("button");del.className="danger";del.textContent="УДАЛИТЬ";del.onclick=()=>{questions.splice(i,1);if(!questions.length)questions.push({text:"Новый вопрос",options:["Ответ 1","Ответ 2","Ответ 3"],correct:0});renderEditor();drawAt(0)};
+  head.append(title,del);card.append(head);
+  const text=document.createElement("textarea");text.value=q.text;text.placeholder="Текст вопроса";text.oninput=()=>{q.text=text.value;drawAt(0)};card.append(text);
+  const opts=document.createElement("div");opts.className="question-grid";
+  q.options.forEach((value,j)=>{
+   const row=document.createElement("div");row.className="option-row";
+   const input=document.createElement("input");input.value=value;input.placeholder="Вариант ответа";input.oninput=()=>{q.options[j]=input.value};
+   const label=document.createElement("label");const radio=document.createElement("input");radio.type="radio";radio.name="correct-"+i;radio.checked=q.correct===j;radio.onchange=()=>{q.correct=j;drawAt(0)};label.append(radio,document.createTextNode("Правильный"));
+   row.append(input,label);opts.append(row);
+  });
+  card.append(opts);$("questions").append(card);
+ });
+}
+function duration(){const s=settings();return 2.4+questions.length*(s.intro+s.timer+s.reveal)}
+function drawBackground(t){
+ const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"#081729");g.addColorStop(.55,"#101a2b");g.addColorStop(1,"#070b13");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let i=0;i<34;i++){const x=(i*173+Math.sin(t*.25+i)*36)%W,y=(i*97+Math.cos(t*.3+i)*24)%H;ctx.fillStyle="rgba(123,218,220,.08)";ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill()}
+}
+function rounded(x,y,w,h,r,fill,stroke){
+ ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=3;ctx.strokeStyle=stroke;ctx.stroke()}
+}
+function wrap(text,maxWidth,font){
+ ctx.font=font;const words=String(text||"").split(/\s+/),lines=[];let line="";
+ words.forEach(word=>{const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test});if(line)lines.push(line);return lines.slice(0,2);
+}
+function drawTitle(t){
+ const a=ease(t/.7),out=ease((t-1.25)/1.05),alpha=a*(1-out),scale=.7+a*.25+out*.8;
+ ctx.save();ctx.globalAlpha=alpha;ctx.translate(W/2,H/2-out*820);ctx.scale(scale,scale);ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="700 78px system-ui";ctx.shadowColor="#8be8dc";ctx.shadowBlur=30;ctx.fillStyle="#fff";ctx.fillText($("quizTitle").value||"Викторина",0,0,1050);ctx.restore();
+}
+function drawQuestion(q,elapsed,index,total){
+ const s=settings(),intro=s.intro,timerElapsed=Math.max(0,elapsed-intro),remaining=Math.max(0,s.timer-timerElapsed),reveal=timerElapsed>=s.timer;
+ const qi=ease((elapsed-.15)/.85),qy=-155+qi*275;
+ ctx.save();ctx.globalAlpha=qi;
+ rounded(70,qy+8,1140,126,18,"#050a12","#69dce8");
+ rounded(70,qy,1140,126,18,"#142338","#69dce8");
+ const lines=wrap(q.text||"Введите вопрос",1060,"700 34px system-ui");ctx.font="700 34px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#f2f7ff";lines.forEach((line,i)=>ctx.fillText(line,W/2,qy+63+(i-(lines.length-1)/2)*42,1060));ctx.restore();
+ const rows=[350,455,560];
+ rows.forEach((y,j)=>{const p=ease((elapsed-(.85+j*.25))/.55);if(p<=0)return;const correct=reveal&&j===Number(q.correct);const yy=y+(1-p)*55;ctx.save();ctx.globalAlpha=p;rounded(90,yy+7,1100,82,15,correct?"#073b25":"#060b13",correct?"#6cff9f":"#d6d94d");rounded(90,yy,1100,82,15,correct?"#0e6841":"#172437",correct?"#6cff9f":"#d6d94d");ctx.font="600 27px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=correct?"#d4ffe1":"#f2f5fc";ctx.fillText(q.options[j]||"",W/2,yy+41,1040);ctx.restore()});
+ if(elapsed>=intro){ctx.save();rounded(1030,145,170,75,12,"#050a12",reveal?"#69f29c":"#e7df50");ctx.font="700 38px ui-monospace,monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=reveal?"#79ffad":"#fff7aa";ctx.fillText(reveal?"00:00":String(Math.ceil(remaining)).padStart(2,"0"),1115,182);ctx.fillStyle="#344052";ctx.fillRect(1038,206,154,6);ctx.fillStyle=reveal?"#69f29c":"#e7df50";ctx.fillRect(1038,206,154*Math.max(0,remaining/s.timer),6);ctx.restore()}
+ ctx.save();ctx.font="600 16px system-ui";ctx.fillStyle="#a9bfd2";ctx.textAlign="left";ctx.fillText((index+1)+" / "+total,75,42);ctx.restore();
+}
+function render(t){
+ drawBackground(t);
+ if(t<2.4){drawTitle(t);return}
+ let local=t-2.4;const s=settings(),segment=s.intro+s.timer+s.reveal;
+ const idx=Math.min(questions.length-1,Math.floor(local/segment));local=local-idx*segment;
+ drawQuestion(questions[idx]||questions[0],local,idx,questions.length);
+}
+function drawAt(t){render(t);$("previewLabel").textContent="ГОТОВО"}
+function preview(){
+ cancelAnimationFrame(raf);const start=performance.now();const total=duration();
+ function frame(now){const t=(now-start)/1000;render(t);$("previewLabel").textContent="ПРЕДПРОСМОТР";if(t<total)raf=requestAnimationFrame(frame);else{$("previewLabel").textContent="ГОТОВО";drawAt(0)}}
+ raf=requestAnimationFrame(frame);
+}
+function selectedDimensions(){
+ const map={"5:4":[1350,1080],"4:3":[1440,1080],"16:9":[1920,1080],"3:2":[1620,1080],"2:3":[720,1080],"21:9":[2520,1080],"2:1":[2160,1080]};
+ return map[$("aspect").value]||map["16:9"];
+}
+function drawOutput(source,target){
+ const w=target.width,h=target.height,c=target.getContext("2d");c.clearRect(0,0,w,h);
+ const cover=Math.max(w/source.width,h/source.height),cw=source.width*cover,ch=source.height*cover;
+ c.save();c.filter="blur(35px) brightness(.38)";c.drawImage(source,(w-cw)/2,(h-ch)/2,cw,ch);c.restore();
+ c.fillStyle="rgba(3,8,16,.22)";c.fillRect(0,0,w,h);
+ const fit=Math.min(w/source.width,h/source.height),fw=source.width*fit,fh=source.height*fit;c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(source,(w-fw)/2,(h-fh)/2,fw,fh);
+}
+async function loadAudio(){
+ const file=$("music").files[0];if(!file)return null;
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error("Web Audio не поддерживается");
+ const ac=new AC();const buf=await ac.decodeAudioData(await file.arrayBuffer());await ac.close();return buf;
+}
+async function exportVideo(type){
+ if(activeRecorder&&activeRecorder.state==="recording")return;
+ const mimeCandidates=type==="mp4"?["video/mp4;codecs=avc1.42E01E","video/mp4"]:["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+ const mime=mimeCandidates.find(x=>MediaRecorder.isTypeSupported(x));if(!mime){$("status").textContent=type.toUpperCase()+" не поддерживается этим браузером.";return}
+ $("exportWebm").disabled=$("exportMp4").disabled=true;$("stopExport").disabled=false;$("progress").style.width="0%";$("status").textContent="Подготовка видео…";
+ stopRequested=false;
+ let audioCtx=null,sourceNode=null,mediaDest=null,stream=null;
+ try{
+  const [ow,oh]=selectedDimensions();const out=document.createElement("canvas");out.width=ow;out.height=oh;const outCtx=out.getContext("2d");
+  const audio=await loadAudio();let audioTrack=null;
+  if(audio){const AC=window.AudioContext||window.webkitAudioContext;audioCtx=new AC({sampleRate:audio.sampleRate});await audioCtx.resume();mediaDest=audioCtx.createMediaStreamDestination();sourceNode=audioCtx.createBufferSource();sourceNode.buffer=audio;sourceNode.loop=true;sourceNode.connect(mediaDest);audioTrack=mediaDest.stream.getAudioTracks()[0]}
+  stream=out.captureStream(FPS);if(audioTrack)stream.addTrack(audioTrack);
+  const chunks=[];activeRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:12000000,audioBitsPerSecond:320000});
+  activeRecorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const finished=new Promise((resolve,reject)=>{activeRecorder.onstop=()=>resolve(new Blob(chunks,{type:mime}));activeRecorder.onerror=e=>reject(e.error||new Error("Ошибка MediaRecorder"))});
+  activeRecorder.start(500);if(sourceNode)sourceNode.start();
+  const total=duration(),frames=Math.ceil(total*FPS),start=performance.now();let frame=0;
+  while(frame<frames&&!stopRequested){
+   const t=frame/FPS;render(t);drawOutput(canvas,out);frame++;
+   if(frame%6===0){$("progress").style.width=(frame/frames*100).toFixed(1)+"%";$("status").textContent="Рендер: "+Math.round(frame/frames*100)+"%"}
+   const target=start+frame/FPS*1000;const wait=target-performance.now();if(wait>0)await new Promise(r=>setTimeout(r,Math.min(wait,35)));
+  }
+  activeRecorder.stop();const blob=await finished;const ext=mime.includes("mp4")?"mp4":"webm";const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="quiz-"+ow+"x"+oh+"."+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  $("progress").style.width="100%";$("status").textContent=(stopRequested?"Экспорт остановлен. Файл сохранён: ":"Готово: ")+a.download+" · "+(blob.size/1048576).toFixed(1)+" MB";
+ }catch(err){$("status").textContent="Ошибка экспорта: "+err.message;if(activeRecorder&&activeRecorder.state==="recording")activeRecorder.stop()}
+ finally{if(sourceNode){try{sourceNode.stop()}catch(e){}}if(stream)stream.getTracks().forEach(t=>t.stop());if(audioCtx)await audioCtx.close();activeRecorder=null;$("exportWebm").disabled=$("exportMp4").disabled=false;$("stopExport").disabled=true}
+}
+$("addQuestion").onclick=()=>{questions.push({text:"Новый вопрос",options:["Вариант 1","Вариант 2","Вариант 3"],correct:0});renderEditor();drawAt(0)};
+$("previewPlay").onclick=preview;$("exportWebm").onclick=()=>exportVideo("webm");$("exportMp4").onclick=()=>exportVideo("mp4");$("stopExport").onclick=()=>{stopRequested=true;if(activeRecorder&&activeRecorder.state==="recording")activeRecorder.stop()};
+$("saveJson").onclick=()=>{const data={version:1,title:$("quizTitle").value,settings:{timer:$("timer").value,intro:$("intro").value,reveal:$("reveal").value,aspect:$("aspect").value},questions};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="quiz-project.json";a.click();URL.revokeObjectURL(url)};
+$("loadJson").onclick=()=>$("jsonFile").click();$("jsonFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.questions)||!d.questions.length)throw new Error("В файле нет вопросов");questions=d.questions.map(q=>({text:String(q.text||""),options:[0,1,2].map(i=>String((q.options||[])[i]||"")),correct:clamp(Number(q.correct)||0,0,2)}));$("quizTitle").value=d.title||"Викторина";if(d.settings){$("timer").value=d.settings.timer||30;$("intro").value=d.settings.intro||3;$("reveal").value=d.settings.reveal||2;$("aspect").value=d.settings.aspect||"16:9"}renderEditor();drawAt(0);$("status").textContent="Проект загружен."}catch(err){$("status").textContent="Ошибка JSON: "+err.message}e.target.value=""};
+$("music").onchange=()=>{$("status").textContent=$("music").files[0]?"Музыка выбрана: "+$("music").files[0].name:"Музыка не выбрана"};
+renderEditor();drawAt(0);
+})();
+</script>
+</body>
+</html>
