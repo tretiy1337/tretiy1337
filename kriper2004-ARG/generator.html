@@ -468,23 +468,36 @@ function drawTextScene(updateUI=true){
 }
 
 function drawRainbowText(ctx,text,x,y,maxWidth,fontSize){
- const value=String(text??"").replace(/\s+/g," ").trim();
+ let value=String(text??"").replace(/\s+/g," ").trim();
+ if(!value)return;
  let size=fontSize;
- ctx.textAlign="left";
+ ctx.save();
+ ctx.textAlign="center";
  ctx.textBaseline="middle";
+ ctx.lineJoin="miter";
+ const measure=()=>ctx.measureText(value).width;
  ctx.font=readyFont("quiz",size);
- while(ctx.measureText(value).width>maxWidth&&size>24){
-  size-=8;
+ while(measure()>maxWidth&&size>18){
+  size=Math.max(18,size-2);
   ctx.font=readyFont("quiz",size);
  }
- const textWidth=ctx.measureText(value).width;
- let cx=x-textWidth/2;
+ // Very long custom answers are shortened rather than drawn outside the panel.
+ if(measure()>maxWidth){
+  const chars=Array.from(value);
+  while(chars.length>1&&measure()>maxWidth){
+   chars.pop();
+   value=chars.join("").trimEnd()+"…";
+  }
+ }
+ const totalWidth=measure();
+ const startX=x-totalWidth/2;
  const palette=["#f1a24d","#50e7ef","#73d94f","#d45de4","#ed4357","#579af0","#eee34c","#f078bd","#eeeef3"];
+ let previousAdvance=0;
  for(let i=0;i<value.length;i++){
   const ch=value[i];
-  const width=ctx.measureText(ch).width;
-  const charX=cx+width/2;
-  ctx.lineJoin="miter";
+  const nextAdvance=ctx.measureText(value.slice(0,i+1)).width;
+  const advance=nextAdvance-previousAdvance;
+  const charX=startX+previousAdvance+advance/2;
   ctx.lineWidth=7;
   ctx.strokeStyle="#100019";
   ctx.strokeText(ch,charX+1.5,y+1.5);
@@ -493,8 +506,9 @@ function drawRainbowText(ctx,text,x,y,maxWidth,fontSize){
   ctx.strokeText(ch,charX,y);
   ctx.fillStyle=palette[i%palette.length];
   ctx.fillText(ch,charX,y);
-  cx+=width;
+  previousAdvance=nextAdvance;
  }
+ ctx.restore();
 }
 function drawQuizBackground(ctx,timeSeconds){
  ctx.fillStyle="#006373";
@@ -518,21 +532,7 @@ function drawQuizBackground(ctx,timeSeconds){
  }
  ctx.restore();
 
- // Subtle 8-bit texture with small, stable colour chips.
- for(let y=4;y<720;y+=8){
-  for(let x=3+(Math.floor(y/8)%2)*4;x<1280;x+=9){
-   const seed=(x*73856093 ^ y*19349663)>>>0;
-   if(seed%17===0){
-    ctx.fillStyle=seed%34===0?"rgba(0,0,42,.35)":"rgba(220,225,230,.16)";
-    ctx.fillRect(x,y,2+(seed%2),2);
-   }
-   if(seed%43===0){
-    ctx.fillStyle="rgba(178,199,0,.62)";
-    ctx.fillRect(x+2,y,3,2);
-   }
-  }
- }
-
+ // Preserve the short horizontal stripe fragments from the reference.
  // Small fragments move slowly in the gaps between answer panels.
  const colours=["#19e9ef","#ec00af","#d8e500","#f2e7f2","#090b86"];
  for(let row=0;row<2;row++){
@@ -639,24 +639,33 @@ function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animati
  ctx.strokeStyle="#d6d5bd";
  ctx.strokeRect(404,103,474,129);
 
- // Each letter floats on its own vertical wave, just like the source.
+ // Larger, wider floating title, with a safe maximum width.
  const heading=String(c.heading||"Викторина").toUpperCase().slice(0,40);
- let titleSize=80;
+ const titleScaleX=1.62;
+ let titleSize=112;
  ctx.font=readyFont("quiz",titleSize);
  let measured=ctx.measureText(heading).width;
- while(measured>620&&titleSize>40){
-  titleSize-=8;
+ while(measured*titleScaleX>800&&titleSize>72){
+  titleSize-=4;
   ctx.font=readyFont("quiz",titleSize);
   measured=ctx.measureText(heading).width;
  }
- let titleX=640-measured/2;
+ const titleX=640-measured/2;
  const titlePalette=["#e9a04e","#5debf1","#6dd64e","#c25ae0","#e64859","#5c9dec","#ede64b","#ed70b5","#f2f0e7"];
+ ctx.save();
+ ctx.translate(640,0);
+ ctx.scale(titleScaleX,1);
+ ctx.translate(-640,0);
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ ctx.lineJoin="miter";
+ let previousAdvance=0;
  Array.from(heading).forEach((ch,index)=>{
   ctx.font=readyFont("quiz",titleSize);
-  const charWidth=ctx.measureText(ch).width;
-  const x=titleX+charWidth/2;
-  const y=174+Math.sin(timeSeconds*2.35+index*.72)*8;
-  ctx.lineJoin="miter";
+  const nextAdvance=ctx.measureText(heading.slice(0,index+1)).width;
+  const advance=nextAdvance-previousAdvance;
+  const x=titleX+previousAdvance+advance/2;
+  const y=174+Math.sin(timeSeconds*2.35+index*.72)*16;
   ctx.lineWidth=8;
   ctx.strokeStyle="#100019";
   ctx.strokeText(ch,x+2,y+2);
@@ -665,10 +674,10 @@ function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animati
   ctx.strokeText(ch,x,y);
   ctx.fillStyle=titlePalette[index%titlePalette.length];
   ctx.fillText(ch,x,y);
-  titleX+=charWidth;
+  previousAdvance=nextAdvance;
  });
-
- // Three dark-purple answer panels with heavy yellow pixel borders.
+ ctx.restore();
+// Three dark-purple answer panels with heavy yellow pixel borders.
  const rowYs=[282,394,502];
  (c.options||["","",""]).slice(0,3).forEach((value,row)=>{
   const x=44;
@@ -686,7 +695,10 @@ function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animati
   ctx.strokeStyle="#dedecb";
   ctx.strokeRect(x+6,y+6,width-12,height-12);
   ctx.save();
-  drawRainbowText(ctx,String(value||""),640,y+height/2,900,40);
+  ctx.beginPath();
+  ctx.rect(x+16,y+8,width-32,height-16);
+  ctx.clip();
+  drawRainbowText(ctx,String(value||""),640,y+height/2,1080,48);
   ctx.restore();
  });
  ctx.restore();
