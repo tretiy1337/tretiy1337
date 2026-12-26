@@ -6,7 +6,7 @@
 
 - `index.html` — главная страница, видеоплеер и разбор основной цепочки из семи роликов.
 - Водяной знак `tretiy1337.github.io` наносится на изображения непосредственно через Canvas 2D API в браузере.
-- `generator.html` — редактор экранов и викторины из 8 карточек. Использует встроенный Suhgung 16 Bold, Canvas-анимацию, звук, экспорт PNG/JSON и запись MP4/WebM.
+- `generator.html` — редактор экранов и викторины из 8 карточек. Использует Suhgung 16 Bold, Canvas-анимацию и автоматически встроенную музыку викторины; экспорт PNG/JSON и MP4/WebM.
 - `video-recording-engine.js` — Canvas/AudioBuffer MediaRecorder-модуль, повторно использованный из Watermark Studio.
 - `VIDEO-ENGINE-NOTICE.md` — источник и лицензия видеодвижка.
 - `media/fonts/Suhgung16-Bold.woff2` — пиксельный шрифт с полной кириллицей; лицензия OFL находится рядом.

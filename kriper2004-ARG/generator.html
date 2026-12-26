@@ -205,7 +205,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 </div>
 <div class="field">
 <label for="cardDuration">Длительность каждой карточки, секунд</label>
-<input id="cardDuration" type="number" min="0.25" max="20" step="0.01" value="1.035">
+<input id="cardDuration" type="number" min="0.25" max="20" step="0.001" value="1.027">
 </div>
 <div class="actions">
 <button class="action primary" id="saveQuizPng" type="button">СОХРАНИТЬ PNG</button>
@@ -223,29 +223,29 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 </section>
 
 <section class="panel audio-panel">
-<h2>Звук викторины · извлечение из исходного видео</h2>
-<p class="hint">В исходном ролике <a href="https://youtu.be/LXYMa45krME" target="_blank" rel="noopener">«0 0»</a> викторина находится примерно на 1:41–1:49. Загрузи файл видео или отдельный аудиофайл: дорожка будет прочитана локально в браузере, а выбранный фрагмент добавится в MP4. Файл не отправляется на сервер.</p>
+<h2>Звук викторины · встроенная дорожка</h2>
+<p class="hint">Музыка извлечена из твоего загруженного видео и уже лежит в репозитории. При открытии страницы она загружается автоматически; при экспорте MP4/WebM попадает внутрь видео. Для прослушивания нажми кнопку ниже или просто перейди во вкладку «Викторина».</p>
 <div class="audio-grid">
 <div class="file-drop">
-<label for="mediaInput" class="field-label">Исходное видео / аудио</label>
+<label for="mediaInput" class="field-label">Заменить аудиодорожку (необязательно)</label>
 <input id="mediaInput" type="file" accept="video/mp4,video/webm,video/quicktime,audio/*,.mp4,.webm,.mov,.m4a,.mp3,.wav,.ogg,.aac,.flac">
-<span class="file-name" id="mediaFileName">Файл не выбран</span>
+<span class="file-name" id="mediaFileName">Встроенная дорожка загружается…</span>
 </div>
 <div class="field">
-<label for="audioStart">Начало фрагмента, сек</label>
+<label for="audioStart">Начало из своего файла, сек</label>
 <input id="audioStart" type="number" min="0" step="0.1" value="101">
 </div>
 <div class="field">
-<label for="audioEnd">Конец фрагмента, сек</label>
+<label for="audioEnd">Конец из своего файла, сек</label>
 <input id="audioEnd" type="number" min="0.1" step="0.1" value="109">
 </div>
 </div>
 <div class="actions">
-<button class="action primary" id="extractAudio" type="button">ИЗВЛЕЧЬ ЗВУК</button>
+<button class="action primary" id="extractAudio" type="button">ЗАМЕНИТЬ ЗВУК ИЗ ФАЙЛА</button>
 <button class="action" id="previewAudio" type="button" disabled>ПРОСЛУШАТЬ</button>
 <button class="action warn" id="stopAudio" type="button" disabled>СТОП</button>
 </div>
-<div class="audio-status" id="audioStatus">Аудиодорожка ещё не загружена. Выбери исходное видео или аудиофайл и извлеки нужный фрагмент.</div>
+<div class="audio-status" id="audioStatus">Встроенная дорожка загружается…</div>
 </section>
 
 <section class="panel audio-panel">
@@ -714,8 +714,15 @@ function setStatus(id,message){document.getElementById(id).textContent=message;}
  el.addEventListener("change",saveQuizForm);
 });
 
-textTab.addEventListener("click",()=>switchMode("text"));
-quizTab.addEventListener("click",()=>switchMode("quiz"));
+textTab.addEventListener("click",()=>{
+ switchMode("text");
+ if(previewAudioSource){try{previewAudioSource.stop();}catch(error){}previewAudioSource=null;}
+ document.getElementById("stopAudio").disabled=true;
+});
+quizTab.addEventListener("click",()=>{
+ switchMode("quiz");
+ playPreviewAudio();
+});
 
 document.getElementById("customFont").addEventListener("change",async event=>{
  const file=event.target.files&&event.target.files[0];
@@ -891,6 +898,22 @@ async function extractAudioFromFile(file,startSeconds,endSeconds){
  }
 }
 
+async function loadEmbeddedQuizAudio(){
+ try{
+  const response=await fetch("./media/audio/quiz-reference.ogg",{cache:"no-cache"});
+  if(!response.ok)throw new Error("Не удалось загрузить встроенную дорожку ("+response.status+").");
+  const encoded=await response.arrayBuffer();
+  const context=ensureAudioContext();
+  sourceAudioBuffer=await context.decodeAudioData(encoded.slice(0));
+  sourceAudioName="Встроенная музыка викторины";
+  document.getElementById("mediaFileName").textContent="Встроенная музыка викторины · "+sourceAudioBuffer.duration.toFixed(2)+" сек.";
+  document.getElementById("previewAudio").disabled=false;
+  setStatus("audioStatus","Встроенная дорожка загружена автоматически: "+sourceAudioBuffer.duration.toFixed(2)+" сек. Она добавляется в экспорт викторины.");
+ }catch(error){
+  setStatus("audioStatus","Не удалось загрузить встроенный звук: "+(error&&error.message?error.message:String(error)));
+ }
+}
+
 document.getElementById("mediaInput").addEventListener("change",event=>{
  const file=event.target.files&&event.target.files[0];
  sourceAudioBuffer=null;
@@ -937,7 +960,7 @@ document.getElementById("extractAudio").addEventListener("click",async()=>{
   button.disabled=false;
  }
 });
-document.getElementById("previewAudio").addEventListener("click",async()=>{
+async function playPreviewAudio(){
  if(!sourceAudioBuffer)return;
  try{
   const context=ensureAudioContext();
@@ -946,12 +969,13 @@ document.getElementById("previewAudio").addEventListener("click",async()=>{
   previewAudioSource=context.createBufferSource();
   previewAudioSource.buffer=sourceAudioBuffer;
   previewAudioSource.connect(context.destination);
-  previewAudioSource.onended=()=>{document.getElementById("stopAudio").disabled=true;};
+  previewAudioSource.onended=()=>{document.getElementById("stopAudio").disabled=true;previewAudioSource=null;};
   previewAudioSource.start();
   document.getElementById("stopAudio").disabled=false;
-  setStatus("audioStatus","Воспроизведение фрагмента…");
+  setStatus("audioStatus","Воспроизведение дорожки…");
  }catch(error){setStatus("audioStatus","Не удалось прослушать: "+error.message);}
-});
+}
+document.getElementById("previewAudio").addEventListener("click",playPreviewAudio);
 document.getElementById("stopAudio").addEventListener("click",()=>{
  if(previewAudioSource){try{previewAudioSource.stop();}catch(error){}previewAudioSource=null;}
  document.getElementById("stopAudio").disabled=true;
@@ -1087,9 +1111,10 @@ try{
   }
  }
 }catch(error){}
-document.getElementById("cardDuration").value="1.035";
+document.getElementById("cardDuration").value="1.027";
 fillQuizForm();
 waitFonts().then(()=>{drawTextScene();drawQuizScene(cards[cardIndex]);}).catch(()=>{drawTextScene();drawQuizScene(cards[cardIndex]);});
+loadEmbeddedQuizAudio();
 updateEngineStatus();
 </script>
 </body>
