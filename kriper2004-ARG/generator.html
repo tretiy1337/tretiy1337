@@ -274,6 +274,10 @@ const W=1920;
 const H=1080;
 const FPS=30;
 const animationEpoch=performance.now();
+const hiddenMorseGroups=["---","-","--","--.","--..","-","--..","-..-","..---","..---",".--"];
+const hiddenMorseLanes=[0,1,0,0,0,1,0,0,2,2,1];
+const hiddenMorseY=[694,706,700];
+let morsePreviewOffset=0;
 const domain="tretiy1337.github.io";
 const textCanvas=document.getElementById("textCanvas");
 const quizCanvas=document.getElementById("quizCanvas");
@@ -694,6 +698,26 @@ function roundedPanelPath(ctx,x,y,w,h,radius){
  ctx.quadraticCurveTo(x,y,x+r,y);
  ctx.closePath();
 }
+function drawHiddenMorse(ctx,timeSeconds){
+ const frame=Math.floor(Math.max(0,timeSeconds)*FPS+1e-6);
+ let cursor=0;
+ for(let i=0;i<hiddenMorseGroups.length;i++){
+  const pattern=hiddenMorseGroups[i];
+  for(let j=0;j<pattern.length;j++){
+   const symbol=pattern[j];
+   const pulseFrames=symbol==="."?2:6;
+   if(frame>=cursor&&frame<cursor+pulseFrames){
+    ctx.save();
+    ctx.fillStyle="#f3e8f2";
+    ctx.fillRect(1268,hiddenMorseY[hiddenMorseLanes[i]],5,4);
+    ctx.restore();
+   }
+   cursor+=pulseFrames;
+   if(j<pattern.length-1)cursor+=2;
+  }
+  if(i<hiddenMorseGroups.length-1)cursor+=3;
+ }
+}
 function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animationEpoch)/1000){
  const c=card||cards[cardIndex],ctx=quizCtx;
  ctx.clearRect(0,0,W,H);
@@ -702,6 +726,7 @@ function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animati
  ctx.imageSmoothingEnabled=false;
  drawQuizBackground(ctx,timeSeconds);
  drawQuestionMarks(ctx,timeSeconds);
+ drawHiddenMorse(ctx,activeExportController?timeSeconds:timeSeconds-morsePreviewOffset);
  ctx.fillStyle="#08000f";
  roundedPanelPath(ctx,404,134,490,108,5);ctx.fill();
  ctx.fillStyle="#10001b";
@@ -754,6 +779,7 @@ requestAnimationFrame(animateQuizPreview);
 function switchMode(mode){
  if(mode==="text"&&previewAudioSource){try{previewAudioSource.stop();}catch(error){}previewAudioSource=null;}
  currentMode=mode;
+ if(mode==="quiz")morsePreviewOffset=(performance.now()-animationEpoch)/1000;
  const text=mode==="text";
  textPanel.style.display=text?"grid":"none";
  quizPanel.style.display=text?"none":"grid";
