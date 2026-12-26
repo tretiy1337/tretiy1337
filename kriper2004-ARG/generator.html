@@ -242,7 +242,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <div class="field"><label for="realTimerSeconds">Таймер, секунд</label><input id="realTimerSeconds" type="number" min="1" max="300" step="1" value="30"></div>
 <div class="field"><label for="realIntroSeconds">Движение заголовка, секунд</label><input id="realIntroSeconds" type="number" min="0.5" max="8" step="0.5" value="2"></div>
 <div class="field"><label for="realRevealSeconds">Показ ответа, секунд</label><input id="realRevealSeconds" type="number" min="0.5" max="10" step="0.5" value="2"></div>
-<div class="field"><label for="realAudioSeconds">Длительность фонового звука, секунд</label><input id="realAudioSeconds" type="number" min="1" max="300" step="1" value="30"></div>
+<div class="field"><label for="realAudioSeconds">Общая длительность музыки, секунд</label><input id="realAudioSeconds" type="number" min="1" max="300" step="1" value="30"></div>
 </div>
 <div class="actions" style="margin:0 0 12px">
 <button class="action primary" id="realAddQuestion" type="button">+ ДОБАВИТЬ ВОПРОС</button>
@@ -1473,6 +1473,7 @@ async function ensureRealQuizAudioDecoded(){
  if(realQuizIntroBuffer&&realQuizLoopBuffer)return {intro:realQuizIntroBuffer,loop:realQuizLoopBuffer};
  if(realQuizAudioLoading)return realQuizAudioLoading;
  const context=ensureAudioContext();
+ await context.resume();
  realQuizAudioLoading=(async()=>{
   const loadTrack=async path=>{
    const response=await fetch(path,{cache:"force-cache"});
