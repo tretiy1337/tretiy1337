@@ -126,15 +126,35 @@ function wrap(text,maxWidth,font){
 }
 function pixelFont(size){return size+'px "BonePixel",ui-monospace,monospace'}
 function drawTitle(t){
+ drawBackground(t);
  drawQuestionMarks(t);
- const a=ease(t/.7),out=ease((t-1.25)/1.05),alpha=a*(1-out),scale=.72+a*.28+out*.55;
- ctx.save();ctx.globalAlpha=alpha;ctx.translate(W/2,H/2-out*820);ctx.scale(scale,scale);
- ctx.fillStyle="#08000f";roundedPanelPath(404,134,490,108,5);ctx.fill();
- ctx.fillStyle="#10001b";roundedPanelPath(396,125,490,108,5);ctx.fill();
- ctx.lineWidth=7;ctx.strokeStyle="#b7c900";roundedPanelPath(396,125,490,108,5);ctx.stroke();
- ctx.lineWidth=2;ctx.strokeStyle="#dedecb";roundedPanelPath(404,133,474,92,3);ctx.stroke();
- drawRainbowTitle($("quizTitle").value||"Викторина",t);
- ctx.restore();
+ const titleIn=ease(t/.85);
+ const titleOut=ease((t-1.65)/1.15);
+ const alpha=titleIn*(1-titleOut);
+ const scale=.62+titleIn*.48+titleOut*.78;
+ const y=365-titleOut*650;
+ if(alpha>.002){
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.translate(W/2,y);
+  ctx.scale(scale,scale);
+  const title=String($("quizTitle").value||"Викторина").trim();
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.font=pixelFont(76);
+  ctx.shadowColor="#8bffdf";
+  ctx.shadowBlur=34+Math.sin(t*8)*8;
+  ctx.fillStyle="rgba(5,12,22,.92)";
+  ctx.fillText(title,4,7,1000);
+  ctx.shadowBlur=18;
+  ctx.lineWidth=3;
+  ctx.strokeStyle="#b7f4e9";
+  ctx.strokeText(title,0,0,1000);
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#ffffff";
+  ctx.fillText(title,0,0,1000);
+  ctx.restore();
+ }
 }
 function drawQuestion(q,elapsed,index,total){
  const s=settings(),intro=s.intro,timerElapsed=Math.max(0,elapsed-intro),remaining=Math.max(0,s.timer-timerElapsed),reveal=timerElapsed>=s.timer;
