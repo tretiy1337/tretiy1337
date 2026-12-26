@@ -26,7 +26,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080c10;border:1px so
 .note{border-left:2px solid var(--red);padding:4px 0 4px 14px;color:#aab5be;font-size:12px}
 .media{display:block;border:1px dashed #35414b;padding:22px;text-align:center;color:var(--muted);text-decoration:none;font-size:12px}
 footer{border-top:1px solid var(--line);padding-top:18px;color:#687681;font-size:10px;letter-spacing:.12em}
-@media(max-width:650px){main{padding-top:30px}.grid,.gallery{grid-template-columns:1fr}h1{margin-top:52px}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:650px){main{padding-top:30px}.grid,.gallery,.video-list{grid-template-columns:1fr}h1{margin-top:52px}.top{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -36,7 +36,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:#687681;font-size
 <p class="sub">Собранные материалы, цифровые следы и заметки расследования. Архив фиксирует известные элементы ARG, не выдавая предположения за подтверждённые факты.</p>
 <div class="rule"></div>
 <nav>
-<a href="#timeline">ХРОНОЛОГИЯ</a><a href="#discussion">ДВАЧ</a><a href="#media">КАДРЫ</a><a href="#codes">ШИФРЫ</a><a href="#audio">АУДИО</a><a href="#open">НЕРАЗГАДАННОЕ</a>
+<a href="#timeline">ХРОНОЛОГИЯ</a><a href="#video-analysis">ВИДЕО</a><a href="#discussion">ДВАЧ</a><a href="#media">КАДРЫ</a><a href="#codes">ШИФРЫ</a><a href="#audio">АУДИО</a><a href="#open">НЕРАЗГАДАННОЕ</a>
 </nav>
 <section id="timeline">
 <div class="eyebrow">01 / timeline</div><h2>Хронология и контекст</h2>
@@ -47,42 +47,64 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:#687681;font-size
 <article><span class="tag">ТРАНСЛЯЦИЯ</span><h3>Стрим #6</h3><p>Упоминание стрима сохранено как ориентир для дальнейшей сверки. Неизвестные детали пока не реконструируются.</p></article>
 </div>
 </section>
+
+<section id="video-analysis">
+<div class="eyebrow">02 / source video review</div><h2>Основная цепочка: семь видео</h2>
+<p class="sub">Сначала смотри оригинал, затем сверяй таймкоды и наблюдения ниже. Разбор собран по публичным видеоссылкам и независимой покадровой документации; он не является официальным объяснением автора.</p>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/LXYMa45krME?rel=0" title="Оригинальное видео kriper2004: 0 0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<div class="video-list">
+<article class="video-card"><span class="tag">01 · 2:22</span><h3>«0 0»</h3><p>Вводный ролик соединяет визуальные загадки, Морзе в начале, реплики голоса и номера, появляющиеся в спектрограмме. Среди заметных мотивов: часы, двоичный дом, квадрат Полибия, два красных серпа и финальное «СЧИТАЙ». Внешний разбор связывает слои в одну последовательность подсказок.</p><a class="source" href="https://youtu.be/LXYMa45krME" target="_blank" rel="noopener">ОТКРЫТЬ ОРИГИНАЛ →</a></article>
+<article class="video-card"><span class="tag">02 · 10:00</span><h3>«майнкрафт летс плей серия 3»</h3><p>На отметке около 9:41.8 появляется трёхкадровая вставка в негативе. После инверсии цветов видны флаги, два нуля и символ бесконечности. Звуковая дорожка в опубликованном разборе не дала отдельной подсказки.</p><a class="source" href="https://youtu.be/nZTLI2PK0fE" target="_blank" rel="noopener">ОТКРЫТЬ ОРИГИНАЛ →</a></article>
+<article class="video-card"><span class="tag">03 · 5:00</span><h3>«майнкрафт летс плей серия 666»</h3><p>Главная улика находится в звуке: две устойчивые частоты около 127 и 197 Гц, сигналы разной длины и паузы образуют двухтоновую азбуку Морзе. Фигура и серпы ближе к концу выглядят повторяющимся визуальным мотивом, но отдельного кода в них не подтверждено.</p><a class="source" href="https://youtu.be/fE8t0TVPiq0" target="_blank" rel="noopener">ОТКРЫТЬ ОРИГИНАЛ →</a></article>
+<article class="video-card"><span class="tag">04 · 1:00:00</span><h3>«0»</h3><p>Час почти чёрного изображения и цифровой тишины. В каждом кадре мало точек, и сообщение нельзя прочитать по одному кадру. В независимом разборе накопили максимум яркости по 108 000 кадрам: так проявились скрытая форма и следующий адрес.</p><a class="source" href="https://youtu.be/aZF9-KtOEZM" target="_blank" rel="noopener">ОТКРЫТЬ ОРИГИНАЛ →</a></article>
+<article class="video-card"><span class="tag">05 · 0:10</span><h3>«ointofnoretur»</h3><p>Короткий синий экран говорит, что зритель зашёл слишком далеко, и показывает строку из 14 символов. Подсказка строится на названии ролика и слове «перебор»: внешний разбор сопоставляет строку с правилом удаления трёх позиций.</p><a class="source" href="https://youtu.be/EB-1yVMK5l8" target="_blank" rel="noopener">ОТКРЫТЬ ОРИГИНАЛ →</a></article>
+<article class="video-card"><span class="tag">06 · 0:30</span><h3>«поздравляем»</h3><p>В ролике 900 кадров. После почти всего поздравления появляется синий экран с «204», а на последнем кадре №899, около 29.997 секунды, показана сцена с домом и предметами. Четыре смайлика указывают, какие буквы писать заглавными.</p><a class="source" href="https://youtu.be/EpVLMRupVRE" target="_blank" rel="noopener">ОТКРЫТЬ ОРИГИНАЛ →</a></article>
+<article class="video-card"><span class="tag">07 · 1:00</span><h3>«конец»</h3><p>Финальный ролик основной цепочки: вступительная часть, экран с криптографическим заданием и заключительная надпись. Задача в доступном независимом отчёте остаётся нерешённой. Секретные ключи и их фрагменты на этой странице намеренно не публикуются.</p><a class="source" href="https://youtu.be/mPEs-TdmdQk" target="_blank" rel="noopener">ОТКРЫТЬ ОРИГИНАЛ →</a></article>
+</div>
+<article style="margin-top:13px"><span class="tag">ОФИЦИАЛЬНОЕ ПРЕДУПРЕЖДЕНИЕ · 23.12.2026</span><h3>Видео «Информация»</h3><p>На официальном канале Крипера вышло отдельное обращение с предупреждением не переводить деньги за «финальный ключ» и не открывать присланные файлы. Считай официальными только сообщения из подтверждённых каналов автора; фанатские эфиры и сторонние сайты могут быть самостоятельными проектами.</p><a class="source" href="https://youtu.be/vdO39kSQrsQ" target="_blank" rel="noopener">ОТКРЫТЬ ОБРАЩЕНИЕ →</a></article>
+<article style="margin-top:13px"><span class="tag">БОКОВЫЕ ВЕТКИ · НЕ ОСНОВНАЯ ЦЕПОЧКА</span><h3>Эфиры «station 20-04» и «Штаб-квартира 20-04»</h3><p>В сторонней документации отдельно разбираются два эфира канала «Доронин Сергей»: <a class="source" href="https://youtu.be/RXC3l0hbegs" target="_blank" rel="noopener">station 20-04</a> и <a class="source" href="https://youtu.be/3yUki0gNevU" target="_blank" rel="noopener">Штаб-квартира 20-04</a>. В первом заметны интерфейс «СЕКТОР» и меняющиеся строки; во втором — стилизованные CCTV-экраны, камеры и тёмная 3D-анимация. Их связь с основной семивидеоцепочкой не следует считать доказанной.</p></article>
+</section>
+
 <section id="media">
-<div class="eyebrow">02 / visual archive</div><h2>Кадры и изображения</h2>
-<p class="sub">Изображения загружаются с исходных публичных страниц. Они не копируются в репозиторий; подписи указывают, где именно опубликован каждый материал.</p>
+<div class="eyebrow">03 / visual evidence</div><h2>Кадры из семи видео</h2>
+<p class="sub">Все иллюстрации ниже взяты из открытой документации независимого разбора. Изображения подгружаются с исходного репозитория и перерисовываются на Canvas: домен сайта впечатывается в пиксели каждого кадра.</p>
 <div class="gallery">
 <article class="shot">
-<a class="picture" href="https://2ch.life/sn/src/894993/17974495604420147968.png" target="_blank" rel="noopener"><img src="https://2ch.life/sn/src/894993/17974495604420147968.png" alt="Цветные полосы и таймер из первого сообщения треда" loading="lazy"></a>
-<div class="shot-meta"><span class="tag">ДВАЧ / ПЕРВЫЙ ПОСТ</span><h3>Цветная заставка и таймер</h3><p>Изображение, прикреплённое к открывающему сообщению треда «АРГ крипера 2004».</p><a class="source" href="https://2ch.life/sn/res/894993.html" target="_blank" rel="noopener">ИСТОЧНИК: ТРЕД № 894993 →</a></div>
+<div class="picture"><img data-canvas-watermark src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/01-title-cover.jpg" alt="Обложка первого видео 0 0" loading="lazy" decoding="async"></div>
+<div class="shot-meta"><span class="tag">ВИДЕО 01 · 0 0</span><h3>Вступительная заставка</h3><p>Отправная точка всей цепочки. В ролике сочетаются загадки в изображениях, звук и цифры.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/01-lxy/01-title-cover.jpg" target="_blank" rel="noopener">ИСТОЧНИК КАДРА →</a></div>
 </article>
 <article class="shot">
-<a class="picture" href="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/03-scene-two-sickles.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/03-scene-two-sickles.jpg" alt="Два красных серпов над тёмным полем" loading="lazy"></a>
-<div class="shot-meta"><span class="tag">НЕЗАВИСИМЫЙ РАЗБОР</span><h3>Два красных серпа</h3><p>Кадр-схема из стороннего архива расследования. Это иллюстрация к наблюдению, а не подтверждение его трактовки.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/01-lxy/03-scene-two-sickles.jpg" target="_blank" rel="noopener">ИСТОЧНИК: ВНЕШНИЙ АРХИВ →</a></div>
+<div class="picture"><img data-canvas-watermark src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/02-flags/04-insert-frame-inverted.png" alt="Инвертированный кадр с флагами и символами из второго видео" loading="lazy" decoding="async"></div>
+<div class="shot-meta"><span class="tag">ВИДЕО 02 · СКРЫТАЯ ВСТАВКА</span><h3>Флаги после инверсии</h3><p>Трёхкадровая вставка около 9:41.8. Положение флагов и знаки образуют читаемую последовательность.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/02-flags/04-insert-frame-inverted.png" target="_blank" rel="noopener">ИСТОЧНИК КАДРА →</a></div>
 </article>
 <article class="shot">
-<a class="picture" href="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/10-morse-waveform.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/10-morse-waveform.png" alt="График сигнала и спектрограмма азбуки Морзе" loading="lazy"></a>
-<div class="shot-meta"><span class="tag">НЕЗАВИСИМЫЙ РАЗБОР</span><h3>Морзе и спектрограмма</h3><p>График, опубликованный в сторонней исследовательской документации. Тред Двача также содержит раннее обсуждение Морзе-префикса.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/01-lxy/10-morse-waveform.png" target="_blank" rel="noopener">ИСТОЧНИК: ВНЕШНИЙ АРХИВ →</a></div>
+<div class="picture"><img data-canvas-watermark src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/03-morse/06-waveform-morse.png" alt="Осциллограмма и спектр двухтоновой азбуки Морзе из третьего видео" loading="lazy" decoding="async"></div>
+<div class="shot-meta"><span class="tag">ВИДЕО 03 · ЗВУК</span><h3>Два тона Морзе</h3><p>В отчёте отмечены частоты около 127 и 197 Гц, которые помогают различать строчные и заглавные символы.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/03-morse/06-waveform-morse.png" target="_blank" rel="noopener">ИСТОЧНИК ГРАФИКА →</a></div>
 </article>
 <article class="shot">
-<a class="picture" href="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/09-final-forest-sickles.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/01-lxy/09-final-forest-sickles.jpg" alt="Монохромный лес с выделенными красными элементами" loading="lazy"></a>
-<div class="shot-meta"><span class="tag">НЕЗАВИСИМЫЙ РАЗБОР</span><h3>Финальная сцена леса</h3><p>Аналитическая иллюстрация к финальным секундам первого ролика, с отмеченными визуальными элементами.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/01-lxy/09-final-forest-sickles.jpg" target="_blank" rel="noopener">ИСТОЧНИК: ВНЕШНИЙ АРХИВ →</a></div>
+<div class="picture"><img data-canvas-watermark src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/04-brightness/04-max-brightness-heatmap.png" alt="Тепловая карта накопленной яркости часового видео" loading="lazy" decoding="async"></div>
+<div class="shot-meta"><span class="tag">ВИДЕО 04 · 108 000 КАДРОВ</span><h3>Накопление яркости</h3><p>Каждый кадр почти пустой. При объединении максимальной яркости за всю запись проявляется скрытый силуэт и строка.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/04-brightness/04-max-brightness-heatmap.png" target="_blank" rel="noopener">ИСТОЧНИК КАРТЫ →</a></div>
 </article>
 <article class="shot">
-<a class="picture" href="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/07-konec/12-final-frame-55s.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/07-konec/12-final-frame-55s.png" alt="Синий финальный экран с надписью о встрече через сто тысяч лет" loading="lazy"></a>
-<div class="shot-meta"><span class="tag">ВИДЕО «КОНЕЦ»</span><h3>Финальный экран</h3><p>Кадр, который сторонний архив связывает с последним роликом основной цепочки.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/07-konec/12-final-frame-55s.png" target="_blank" rel="noopener">ИСТОЧНИК: ВНЕШНИЙ АРХИВ →</a></div>
+<div class="picture"><img data-canvas-watermark src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/05-pointofnoreturn/01-frame-start.png" alt="Синий экран пятого видео с текстом и строкой символов" loading="lazy" decoding="async"></div>
+<div class="shot-meta"><span class="tag">ВИДЕО 05 · ПЕРЕБОР</span><h3>Синяя заставка</h3><p>Короткое сообщение и строка символов связаны с необычным написанием названия ролика.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/05-pointofnoreturn/01-frame-start.png" target="_blank" rel="noopener">ИСТОЧНИК КАДРА →</a></div>
 </article>
 <article class="shot">
-<a class="picture" href="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/09-stream/end_splash_42530.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/09-stream/end_splash_42530.png" alt="Красная заставка с надписью конец" loading="lazy"></a>
-<div class="shot-meta"><span class="tag">ЭФИР / ВНЕШНИЙ АРХИВ</span><h3>Заставка «конец»</h3><p>Отдельный кадр из подборки материалов эфира. Отнесён к стороннему архиву, а не к оригинальным файлам владельца этого сайта.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/09-stream/end_splash_42530.png" target="_blank" rel="noopener">ИСТОЧНИК: ВНЕШНИЙ АРХИВ →</a></div>
+<div class="picture"><img data-canvas-watermark src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/06-lastframe/10-annotated-lastframe.png" alt="Аннотированный последний кадр шестого видео с одиннадцатью предметами" loading="lazy" decoding="async"></div>
+<div class="shot-meta"><span class="tag">ВИДЕО 06 · КАДР №899</span><h3>Последний кадр</h3><p>Единственная финальная смена сцены в конце тридцатисекундного ролика. Предметы читаются слева направо, а смайлики задают регистр.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/06-lastframe/10-annotated-lastframe.png" target="_blank" rel="noopener">ИСТОЧНИК КАДРА →</a></div>
+</article>
+<article class="shot">
+<div class="picture"><img data-canvas-watermark src="https://raw.githubusercontent.com/Kolya080808/kriper2004-arg/main/docs/images/07-konec/12-final-frame-55s.png" alt="Синий финальный экран с надписью до встречи через сто тысяч лет" loading="lazy" decoding="async"></div>
+<div class="shot-meta"><span class="tag">ВИДЕО 07 · «КОНЕЦ»</span><h3>Финальная надпись</h3><p>Последняя сцена основной цепочки. Зашифрованная задача остаётся отдельной нерешённой частью сюжета.</p><a class="source" href="https://github.com/Kolya080808/kriper2004-arg/blob/main/docs/images/07-konec/12-final-frame-55s.png" target="_blank" rel="noopener">ИСТОЧНИК КАДРА →</a></div>
 </article>
 </div>
-<a class="media" href="./media/README.md">ОТКРЫТЬ СПИСОК ИСТОЧНИКОВ ИЗОБРАЖЕНИЙ →</a>
-<p class="note">Внешние изображения могут измениться или исчезнуть вместе с исходными сайтами. Материалы независимого разбора не являются официальными публикациями автора ARG. В архив не включены скриншоты с приватными ключами, паролями и другими данными доступа.</p>
+<p class="note">Материалы принадлежат источникам, указанным под каждой картинкой. Canvas наносит водяной знак только на отображаемую версию на этом сайте; оригиналы по ссылкам источника остаются без изменений.</p>
 </section>
+
 <section id="discussion">
-<div class="eyebrow">03 / community thread</div><h2>Обсуждение на Дваче</h2>
-<article><span class="tag">/SN/ · 16.12.2026</span><h3>«АРГ крипера 2004» · тред № 894993</h3><p>Первое сообщение объясняет, что ветка создана для совместного сбора наблюдений. В ранних ответах участники выделяют Морзе-строку, задающую начало YouTube-ссылки, и числовую последовательность, замеченную в спектрограмме. Это зафиксированные сообщения участников, а не автоматически доказанная разгадка.</p><p style="margin-top:12px"><a class="source" href="https://2ch.life/sn/res/894993.html" target="_blank" rel="noopener">ОТКРЫТЬ ПОЛНУЮ ВЕТКУ →</a></p></article>
-<article style="margin-top:12px"><span class="tag">ПРИМЕЧАНИЕ</span><h3>Как читать обсуждение</h3><p>Ветка содержит пользовательские версии, спорные гипотезы и посторонние вбросы. Не считай каждый опубликованный сайт, файл или комментарий официальной частью ARG. Не скачивай и не запускай неизвестные вложения.</p></article>
+<div class="eyebrow">04 / community thread</div><h2>Обсуждение на Дваче</h2>
+<article><span class="tag">/SN/ · 16.12.2026</span><h3>«АРГ крипера 2004» · тред № 894993</h3><p>Ветка посвящена совместному сбору наблюдений по ролику «0 0». В обсуждении участники выделяют Морзе-строку в начале видео и числа, которые видны при изучении спектрограммы. Это пользовательские версии и наблюдения, а не автоматически доказанная авторская трактовка.</p><p style="margin-top:12px"><a class="source" href="https://2ch.life/sn/res/894993.html" target="_blank" rel="noopener">ОТКРЫТЬ ПОЛНУЮ ВЕТКУ →</a></p></article>
+<article style="margin-top:12px"><span class="tag">ПРИМЕЧАНИЕ</span><h3>Как читать обсуждение</h3><p>Ветка содержит гипотезы, спорные версии и посторонние сообщения. Не считай каждый опубликованный сайт, файл или комментарий официальной частью ARG. Не открывай неизвестные файлы и не запускай скрипты, которые предлагают «найти ключ».</p></article>
 </section>
 <section id="codes">
 <div class="eyebrow">03 / encoded data</div><h2>Текстовые пасхалки</h2>
@@ -104,5 +126,86 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:#687681;font-size
 </section>
 <footer>KRIPER2004 // INVESTIGATION ARCHIVE · STATIC RECORD · 2026</footer>
 </main>
+
+<script>
+(() => {
+  "use strict";
+  const watermarkText = "tretiy1337.github.io";
+
+  function burnCanvasWatermark(image) {
+    if (image.dataset.watermarkState) return;
+
+    const draw = () => {
+      if (!image.isConnected || !image.naturalWidth || !image.naturalHeight) {
+        image.dataset.watermarkState = "failed";
+        return;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      canvas.className = "shot-canvas";
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", image.alt || "Изображение с водяным знаком");
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        image.dataset.watermarkState = "failed";
+        return;
+      }
+
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+      const minSide = Math.min(canvas.width, canvas.height);
+      const fontSize = Math.max(12, Math.round(minSide * 0.024));
+      const padding = Math.max(9, Math.round(fontSize * 0.55));
+
+      ctx.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
+      ctx.textBaseline = "middle";
+
+      const textWidth = ctx.measureText(watermarkText).width;
+      const boxWidth = Math.ceil(textWidth + padding * 2);
+      const boxHeight = Math.ceil(fontSize + padding * 1.6);
+      const x = Math.max(0, canvas.width - boxWidth - padding);
+      const y = Math.max(0, canvas.height - boxHeight - padding);
+
+      ctx.fillStyle = "rgba(4, 8, 12, 0.72)";
+      ctx.fillRect(x, y, boxWidth, boxHeight);
+
+      ctx.strokeStyle = "rgba(189, 215, 230, 0.72)";
+      ctx.lineWidth = Math.max(1, canvas.width / 1600);
+      ctx.strokeRect(x + 0.5, y + 0.5, boxWidth - 1, boxHeight - 1);
+
+      ctx.fillStyle = "rgba(244, 249, 252, 0.96)";
+      ctx.fillText(watermarkText, x + padding, y + boxHeight / 2);
+
+      canvas.dataset.watermarked = "true";
+      image.replaceWith(canvas);
+    };
+
+    image.dataset.watermarkState = "waiting";
+    if (image.complete) {
+      if (image.naturalWidth > 0) draw();
+      else image.dataset.watermarkState = "failed";
+    } else {
+      image.addEventListener("load", draw, { once: true });
+      image.addEventListener("error", () => {
+        image.dataset.watermarkState = "failed";
+      }, { once: true });
+    }
+  }
+
+  function runCanvasWatermarks() {
+    document.querySelectorAll("#media img[data-canvas-watermark]").forEach(burnCanvasWatermark);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", runCanvasWatermarks, { once: true });
+  } else {
+    runCanvasWatermarks();
+  }
+})();
+</script>
+
 </body>
 </html>
