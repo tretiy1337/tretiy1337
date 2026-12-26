@@ -198,8 +198,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <div class="field">
 <label for="quizFont">Шрифт утверждений</label>
 <select id="quizFont">
-<option value="BonePixel">Bone Pixel · пиксельный</option>
-<option value="Suhgung16">Suhgung 16 Bold · запасной</option>
+<option value="Suhgung16" selected>Suhgung 16 Bold · основной</option>
+<option value="BonePixel">Bone Pixel · запасной</option>
 <option value="custom" disabled>Свой шрифт не загружен</option>
 </select>
 </div>
@@ -218,7 +218,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <div class="panel preview-panel">
 <div class="preview-head"><span>QUIZ FRAME · 1920 × 1080</span><span id="quizStatus">CARD 1 / 8</span></div>
 <div class="canvas-wrap"><canvas id="quizCanvas" width="1920" height="1080"></canvas></div>
-<p class="hint">Яркие диагональные полосы, вопросительные знаки, чёрные поля с жёлтой рамкой и цветной пиксельный текст.</p>
+<p class="hint">Пиксельный диагональный фон, анимированные знаки вопроса, дугообразный заголовок и три округлённые панели с цветным текстом.</p>
 </div>
 </section>
 
@@ -319,12 +319,13 @@ function fontFamily(mode){
 function readyFont(mode,size){
  const id=mode==="quiz"?"quizFont":"textFont";
  const selected=document.getElementById(id).value;
- const weight=selected==="custom"?700:400;
+ const weight=(selected==="custom"||selected==="Suhgung16")?700:400;
  return weight+" "+size+"px "+fontFamily(mode);
 }
 async function waitFonts(){
  const fontLoad=Promise.all([
-  document.fonts.load('400 48px "BonePixel"'),
+  document.fonts.load('700 56px "Suhgung16"'),
+   document.fonts.load('400 48px "BonePixel"'),
   document.fonts.ready
  ]);
  await Promise.race([fontLoad,new Promise(resolve=>setTimeout(resolve,2500))]);
@@ -513,19 +514,50 @@ function drawRainbowText(ctx,text,x,y,maxWidth,fontSize){
 let quizBackgroundCanvas=null;
 function drawQuizBackground(ctx,timeSeconds){
  if(!quizBackgroundCanvas){
-  quizBackgroundCanvas=document.createElement("canvas");quizBackgroundCanvas.width=320;quizBackgroundCanvas.height=180;
-  const bg=quizBackgroundCanvas.getContext("2d");bg.fillStyle="#006373";bg.fillRect(0,0,320,180);
-  bg.save();bg.translate(160,90);bg.rotate(-Math.PI/5.9);
-  for(let x=-700;x<700;x+=140){
-   bg.fillStyle="#b9008c";bg.fillRect(x,-500,69,1000);bg.fillStyle="#170b90";bg.fillRect(x+69,-500,4,1000);
-   bg.fillStyle="#a9bd00";bg.fillRect(x+73,-500,2,1000);bg.fillStyle="#00a9c1";bg.fillRect(x+75,-500,62,1000);
-   bg.fillStyle="#160a89";bg.fillRect(x+137,-500,2,1000);bg.fillStyle="#a7bd00";bg.fillRect(x+139,-500,1,1000);
-  }bg.restore();
-  const fragments=[[7,86,18,"#e5e3e5"],[48,87,9,"#d8e500"],[91,86,14,"#ec00af"],[154,87,20,"#19e9ef"],[224,86,12,"#f2e7f2"],[286,87,17,"#090b86"],[18,121,12,"#19e9ef"],[76,121,18,"#ec00af"],[136,121,9,"#d8e500"],[198,121,17,"#f2e7f2"],[265,121,13,"#19e9ef"]];
-  fragments.forEach(([x,y,w,c])=>{bg.fillStyle=c;bg.fillRect(x,y,w,1);});
-  for(let i=0;i<190;i++){const x=(i*47+13)%320,y=(i*29+7)%180;bg.fillStyle=i%3===0?"rgba(0,0,0,.10)":"rgba(255,255,255,.035)";bg.fillRect(x,y,1,1);}
+  quizBackgroundCanvas=document.createElement("canvas");
+  quizBackgroundCanvas.width=320;
+  quizBackgroundCanvas.height=180;
+  const bg=quizBackgroundCanvas.getContext("2d");
+  bg.imageSmoothingEnabled=false;
+  bg.fillStyle="#06dffd";
+  bg.fillRect(0,0,320,180);
+  bg.save();
+  bg.translate(160,90);
+  bg.rotate(-Math.PI/5.9);
+  for(let x=-760;x<760;x+=90){
+   bg.fillStyle="#fe07bf";bg.fillRect(x,-520,40,1040);
+   bg.fillStyle="#1600a5";bg.fillRect(x+40,-520,3,1040);
+   bg.fillStyle="#b7c900";bg.fillRect(x+43,-520,4,1040);
+   bg.fillStyle="#06dffd";bg.fillRect(x+47,-520,38,1040);
+   bg.fillStyle="#1600a5";bg.fillRect(x+85,-520,3,1040);
+   bg.fillStyle="#b7c900";bg.fillRect(x+88,-520,2,1040);
+  }
+  bg.restore();
+  let seed=2004;
+  const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  const fleckColours=["rgba(0,0,0,.20)","rgba(255,255,255,.18)","rgba(183,201,0,.55)","rgba(22,0,165,.55)"];
+  for(let i=0;i<520;i++){
+   const x=Math.floor(rnd()*320),y=Math.floor(rnd()*180);
+   bg.fillStyle=fleckColours[i%fleckColours.length];
+   bg.fillRect(x,y,1+(i%7===0?1:0),1);
+  }
+  const dashColours=["#fe07bf","#06dffd","#b7c900","#f3e8f2","#1600a5"];
+  for(let i=0;i<62;i++){
+   const x=Math.floor(rnd()*306),y=Math.floor(rnd()*176);
+   const length=2+Math.floor(rnd()*12);
+   bg.fillStyle=dashColours[i%dashColours.length];
+   bg.fillRect(x,y,length,1+(i%9===0?1:0));
+  }
+  for(let i=0;i<180;i++){
+   const x=Math.floor(rnd()*320),y=Math.floor(rnd()*180);
+   bg.fillStyle=i%2?"rgba(0,0,0,.26)":"rgba(255,255,255,.20)";
+   bg.fillRect(x,y,1,1);
+  }
  }
- ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(quizBackgroundCanvas,0,0,1280,720);ctx.restore();
+ ctx.save();
+ ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(quizBackgroundCanvas,0,0,1280,720);
+ ctx.restore();
 }
 function drawPixelQuestionMark(ctx,x,y,height,colour,rotation=0){
  const bitmap=[
@@ -579,33 +611,137 @@ function drawPixelQuestionMark(ctx,x,y,height,colour,rotation=0){
  ctx.restore();
 }
 function drawQuestionMarks(ctx,timeSeconds){
- const marks=[[-12,128,88,2,"#d8dce2",0],[238,120,102,-5,"#b6cb12",1.1],[552,58,82,4,"#bd84c3",2],[914,108,102,-4,"#b6c70c",2.8],[1170,112,92,5,"#bd84c3",3.7],[1272,386,86,-3,"#d7dbe3",4.4],[32,548,94,4,"#bd84c3",5.2],[160,650,88,-4,"#d5d9e3",6],[665,650,96,5,"#b6ca10",6.8],[984,650,88,-3,"#bd84c3",7.5],[1182,555,96,4,"#d7dbe3",8.2],[646,326,70,-5,"#b6c70c",9],[105,330,74,3,"#d7dbe3",9.8],[1100,300,76,-4,"#b6cb12",10.6]];
+ const marks=[
+  [-18,132,72,2,"#d8dce2",0],
+  [145,128,88,-5,"#b6cb12",1.1],
+  [410,-20,66,4,"#bd84c3",2],
+  [640,18,70,-3,"#f0e7e8",2.8],
+  [895,105,82,5,"#b6c70c",3.7],
+  [1190,135,78,-3,"#bd84c3",4.4],
+  [1285,355,72,4,"#d7dbe3",5.2],
+  [25,550,76,-4,"#bd84c3",6],
+  [190,710,70,5,"#d5d9e3",6.8],
+  [650,700,78,-3,"#b6ca10",7.5],
+  [1015,710,72,4,"#bd84c3",8.2],
+  [1210,560,82,-4,"#d7dbe3",9],
+  [640,330,58,-5,"#b6c70c",9.8],
+  [90,330,64,3,"#d7dbe3",10.6]
+ ];
+ const targetX=640,targetY=355;
  marks.forEach((m,index)=>{
-  const phase=timeSeconds*.72+m[5],progress=(Math.sin(phase)+1)/2;
-  const tx=640+(index%3-1)*38,ty=350+((index%4)-1.5)*24;
-  const x=m[0]+(tx-m[0])*progress*.24+Math.sin(phase*1.15)*18;
-  const y=m[1]+(ty-m[1])*progress*.24+Math.cos(phase*.9)*15;
-  drawPixelQuestionMark(ctx,x,y,m[2],m[4],m[3]+Math.sin(phase*.65)*5);
+  const phase=timeSeconds*.78+m[5];
+  const wave=(Math.sin(phase)+1)/2;
+  const convergence=.12+wave*.58;
+  const x=m[0]+(targetX-m[0])*convergence+Math.sin(phase*1.15)*12;
+  const y=m[1]+(targetY-m[1])*convergence+Math.cos(phase*.9)*10;
+  drawPixelQuestionMark(ctx,x,y,m[2],m[4],m[3]+Math.sin(phase*.65)*4);
  });
 }
-function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animationEpoch)/1000){
- const c=card||cards[cardIndex],ctx=quizCtx;ctx.clearRect(0,0,W,H);ctx.save();ctx.scale(1.5,1.5);ctx.imageSmoothingEnabled=false;
- drawQuizBackground(ctx,timeSeconds);drawQuestionMarks(ctx,timeSeconds);
- ctx.fillStyle="#09000f";ctx.fillRect(404,91,490,137);ctx.fillStyle="#10001a";ctx.fillRect(396,78,490,137);
- ctx.lineWidth=7;ctx.strokeStyle="#b9c900";ctx.strokeRect(396,78,490,137);ctx.lineWidth=2;ctx.strokeStyle="#d6d5bd";ctx.strokeRect(404,86,474,121);
- const heading=String(c.heading||"Викторина").slice(0,40),scaleX=1.08;let size=82;ctx.font=readyFont("quiz",size);let measured=ctx.measureText(heading).width;
- while(measured*scaleX>610&&size>56){size-=2;ctx.font=readyFont("quiz",size);measured=ctx.measureText(heading).width;}
- const startX=640-measured/2,palette=["#e9a04e","#5debf1","#6dd64e","#c25ae0","#e64859","#5c9dec","#ede64b","#ed70b5","#f2f0e7"];
- ctx.save();ctx.translate(640,0);ctx.scale(scaleX,1);ctx.translate(-640,0);ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="miter";let prev=0;
- Array.from(heading).forEach((ch,i)=>{ctx.font=readyFont("quiz",size);const next=ctx.measureText(heading.slice(0,i+1)).width,advance=next-prev,x=startX+prev+advance/2,y=145+Math.sin(i*.82)*9;
-  ctx.lineWidth=7;ctx.strokeStyle="#100019";ctx.strokeText(ch,x+2,y+2);ctx.lineWidth=3;ctx.strokeStyle="#eeeeef";ctx.strokeText(ch,x,y);ctx.fillStyle=palette[i%palette.length];ctx.fillText(ch,x,y);prev=next;
- });ctx.restore();
- [246,364,478].forEach((y,row)=>{const x=40,w=1200,h=86;ctx.fillStyle="#08000d";ctx.fillRect(x+9,y+8,w,h);ctx.fillStyle="#10001c";ctx.fillRect(x,y,w,h);
-  ctx.lineWidth=6;ctx.strokeStyle="#f0ea12";ctx.strokeRect(x+1,y+1,w-2,h-2);ctx.lineWidth=2;ctx.strokeStyle="#dedecb";ctx.strokeRect(x+6,y+6,w-12,h-12);
-  ctx.save();ctx.beginPath();ctx.rect(x+16,y+8,w-32,h-16);ctx.clip();drawRainbowText(ctx,String((c.options||[])[row]||""),640,y+h/2,1080,36);ctx.restore();
+function drawRainbowTitle(ctx,text,timeSeconds){
+ const value=String(text||"Викторина").replace(/\s+/g," ").trim();
+ if(!value)return;
+ const palette=["#e9a04e","#5debf1","#6dd64e","#c25ae0","#e64859","#5c9dec","#ede64b","#ed70b5","#f2f0e7"];
+ const chars=Array.from(value);
+ let size=56;
+ ctx.save();
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ ctx.lineJoin="miter";
+ ctx.font=readyFont("quiz",size);
+ let measured=ctx.measureText(value).width;
+ while(measured>590&&size>44){
+  size-=2;
+  ctx.font=readyFont("quiz",size);
+  measured=ctx.measureText(value).width;
+ }
+ const startX=640-measured/2;
+ const tilt=Math.sin(timeSeconds*.9-1.4)*48;
+ let previous=0;
+ chars.forEach((ch,i)=>{
+  const next=ctx.measureText(chars.slice(0,i+1).join("")).width;
+  const advance=next-previous;
+  const x=startX+previous+advance/2;
+  const balance=chars.length>1?(i/(chars.length-1)-.5):0;
+  const y=178+balance*tilt+Math.sin(i*.82+timeSeconds*.42)*4;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(Math.sin(i*.72+timeSeconds*.35)*.025);
+  ctx.font=readyFont("quiz",size);
+  ctx.lineWidth=7;
+  ctx.strokeStyle="#100019";
+  ctx.strokeText(ch,1.6,1.8);
+  ctx.lineWidth=3;
+  ctx.strokeStyle="#f1eff0";
+  ctx.strokeText(ch,0,0);
+  ctx.fillStyle=palette[i%palette.length];
+  ctx.fillText(ch,0,0);
+  ctx.restore();
+  previous=next;
  });
- ctx.restore();const old=currentMode;currentMode="quiz";drawWatermark(ctx);currentMode=old;
- if(updateUI){document.getElementById("quizStatus").textContent="CARD "+(cardIndex+1)+" / "+cards.length;document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;}
+ ctx.restore();
+}
+function roundedPanelPath(ctx,x,y,w,h,radius){
+ const r=Math.min(radius,w/2,h/2);
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);
+ ctx.lineTo(x+w-r,y);
+ ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+ ctx.lineTo(x+w,y+h-r);
+ ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ ctx.lineTo(x+r,y+h);
+ ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+ ctx.lineTo(x,y+r);
+ ctx.quadraticCurveTo(x,y,x+r,y);
+ ctx.closePath();
+}
+function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animationEpoch)/1000){
+ const c=card||cards[cardIndex],ctx=quizCtx;
+ ctx.clearRect(0,0,W,H);
+ ctx.save();
+ ctx.scale(1.5,1.5);
+ ctx.imageSmoothingEnabled=false;
+ drawQuizBackground(ctx,timeSeconds);
+ drawQuestionMarks(ctx,timeSeconds);
+ ctx.fillStyle="#08000f";
+ roundedPanelPath(ctx,404,134,490,108,5);ctx.fill();
+ ctx.fillStyle="#10001b";
+ roundedPanelPath(ctx,396,125,490,108,5);ctx.fill();
+ ctx.lineWidth=7;
+ ctx.strokeStyle="#b7c900";
+ roundedPanelPath(ctx,396,125,490,108,5);ctx.stroke();
+ ctx.lineWidth=2;
+ ctx.strokeStyle="#dedecb";
+ roundedPanelPath(ctx,404,133,474,92,3);ctx.stroke();
+ drawRainbowTitle(ctx,String(c.heading||"Викторина").slice(0,40),timeSeconds);
+ const rows=[271,383,495];
+ rows.forEach((y,row)=>{
+  const x=40,w=1200,h=86;
+  ctx.fillStyle="#08000f";
+  roundedPanelPath(ctx,x+9,y+8,w,h,13);ctx.fill();
+  ctx.fillStyle="#10001b";
+  roundedPanelPath(ctx,x,y,w,h,13);ctx.fill();
+  ctx.lineWidth=7;
+  ctx.strokeStyle="#f0ea12";
+  roundedPanelPath(ctx,x+1,y+1,w-2,h-2,12);ctx.stroke();
+  ctx.lineWidth=2;
+  ctx.strokeStyle="#dedecb";
+  roundedPanelPath(ctx,x+7,y+7,w-14,h-14,8);ctx.stroke();
+  ctx.save();
+  ctx.beginPath();
+  roundedPanelPath(ctx,x+18,y+11,w-36,h-22,7);
+  ctx.clip();
+  drawRainbowText(ctx,String((c.options||[])[row]||""),640,y+h/2,1080,27);
+  ctx.restore();
+ });
+ ctx.restore();
+ const old=currentMode;
+ currentMode="quiz";
+ drawWatermark(ctx);
+ currentMode=old;
+ if(updateUI){
+  document.getElementById("quizStatus").textContent="CARD "+(cardIndex+1)+" / "+cards.length;
+  document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
+ }
 }
 function animateQuizPreview(){
  if(currentMode==="quiz"&&!activeExportController){
