@@ -35,7 +35,8 @@ export function waitForFrame(signal, delayMs) {
 export async function recordCanvas(canvas, options = {}) {
   const {
     format = "webm", fps = 30, videoBitsPerSecond = 8_000_000,
-    audioBitsPerSecond = 192_000, audioBuffer, signal, onState, render
+    audioBitsPerSecond = 320_000, audioBuffer, audioContext: suppliedAudioContext,
+    audioSampleRate = 48_000, onAudioInfo, signal, onState, render
   } = options;
 
   if (!(canvas instanceof HTMLCanvasElement)) throw new TypeError("recordCanvas expects an HTMLCanvasElement");
@@ -46,7 +47,9 @@ export async function recordCanvas(canvas, options = {}) {
   const mimeType = chooseRecordingMimeType(format);
   if (!mimeType) throw new VideoRecordingError(`No supported ${format.toUpperCase()} recording format`);
 
-  let audioContext, audioSource, canvasStream, recorder, combinedStream;
+  let audioContext = suppliedAudioContext || null;
+  let ownsAudioContext = false;
+  let audioSource, canvasStream, recorder, combinedStream;
   const chunks = [];
   try {
     onState?.("preparing");
@@ -56,17 +59,54 @@ export async function recordCanvas(canvas, options = {}) {
     if (audioBuffer) {
       const AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext;
       if (!AudioContextClass) throw new VideoRecordingError("Web Audio is not supported");
-      audioContext = new AudioContextClass();
+
+      // Reuse the decoding context when provided. This avoids an unnecessary
+      // second sample-rate conversion between preview and the recording stream.
+      if (!audioContext) {
+        try {
+          audioContext = new AudioContextClass({
+            sampleRate: audioSampleRate || audioBuffer.sampleRate,
+            latencyHint: "playback"
+          });
+        } catch {
+          audioContext = new AudioContextClass({ latencyHint: "playback" });
+        }
+        ownsAudioContext = true;
+      }
       await audioContext.resume();
+
       const destination = audioContext.createMediaStreamDestination();
+      const channelCount = Math.min(2, Math.max(1, audioBuffer.numberOfChannels || 2));
+      try {
+        destination.channelCount = channelCount;
+        destination.channelCountMode = "explicit";
+        destination.channelInterpretation = "speakers";
+      } catch {
+        // Some browser implementations expose read-only destination settings.
+      }
+
       audioSource = audioContext.createBufferSource();
       audioSource.buffer = audioBuffer;
+      audioSource.playbackRate.value = 1;
+      audioSource.detune.value = 0;
+      audioSource.channelCount = channelCount;
+      audioSource.channelCountMode = "explicit";
+      audioSource.channelInterpretation = "speakers";
       audioSource.connect(destination);
-      tracks.push(...destination.stream.getAudioTracks());
+
+      const audioTrack = destination.stream.getAudioTracks()[0];
+      if (audioTrack) {
+        try { audioTrack.contentHint = "music"; } catch {}
+        tracks.push(audioTrack);
+      }
     }
 
     combinedStream = new MediaStream(tracks);
-    recorder = new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond, audioBitsPerSecond });
+    recorder = new MediaRecorder(combinedStream, {
+      mimeType,
+      videoBitsPerSecond,
+      audioBitsPerSecond: Math.max(320_000, audioBitsPerSecond)
+    });
     recorder.addEventListener("dataavailable", event => {
       if (event.data?.size) chunks.push(event.data);
     });
@@ -77,6 +117,15 @@ export async function recordCanvas(canvas, options = {}) {
 
     onState?.("recording");
     recorder.start(250);
+    if (audioBuffer && audioContext) {
+      onAudioInfo?.({
+        sampleRate: audioContext.sampleRate,
+        channels: audioBuffer.numberOfChannels,
+        requestedBitrate: Math.max(320_000, audioBitsPerSecond),
+        actualBitrate: recorder.audioBitsPerSecond || null,
+        mimeType: recorder.mimeType || mimeType
+      });
+    }
     audioSource?.start();
     const abortRecording = () => {
       if (recorder && recorder.state !== "inactive") recorder.stop();
@@ -107,7 +156,9 @@ export async function recordCanvas(canvas, options = {}) {
     audioSource?.stop();
     combinedStream?.getTracks().forEach(track => track.stop());
     canvasStream?.getTracks().forEach(track => track.stop());
-    if (audioContext && audioContext.state !== "closed") await audioContext.close().catch(() => {});
+    if (ownsAudioContext && audioContext && audioContext.state !== "closed") {
+      await audioContext.close().catch(() => {});
+    }
   }
 }
 
