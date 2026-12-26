@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b16">
 <title>CREEPER ARG // GENERATOR</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+@font-face{
+ font-family:"Suhgung16";
+ src:url("./media/fonts/Suhgung16-Bold.woff2") format("woff2");
+ font-weight:700;
+ font-style:normal;
+ font-display:swap;
+}
+</style>
 <style>
 :root{color-scheme:dark;--bg:#080c14;--panel:#111b28;--panel2:#0b121d;--line:#28394a;--text:#e5edf5;--muted:#91a1b0;--cyan:#66e8ff;--yellow:#ffec42;--blue:#091a91}
 *{box-sizing:border-box}
@@ -105,9 +111,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <div class="field">
 <label for="textFont">Шрифт</label>
 <select id="textFont">
-<option value="Pixelify Sans">Pixelify Sans · пиксельный</option>
-<option value="Press Start 2P">Press Start 2P · аркадный</option>
-<option value="Courier New">Courier New · терминал</option>
+<option value="Suhgung16">Suhgung 16 Bold · пиксельный serif</option>
 <option value="custom" disabled>Свой шрифт не загружен</option>
 </select>
 </div>
@@ -117,8 +121,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 </div>
 <div class="field">
 <label for="textSize">Размер текста</label>
-<div class="range-line"><span>Меньше</span><output id="textSizeValue">58 px</output><span>Больше</span></div>
-<input id="textSize" type="range" min="34" max="90" value="58">
+<div class="range-line"><span>Меньше</span><output id="textSizeValue">64 px</output><span>Больше</span></div>
+<input id="textSize" type="range" min="32" max="96" step="4" value="64">
 </div>
 <div class="two">
 <div class="field">
@@ -185,9 +189,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <div class="field">
 <label for="quizFont">Шрифт утверждений</label>
 <select id="quizFont">
-<option value="Pixelify Sans">Pixelify Sans · пиксельный</option>
-<option value="Press Start 2P">Press Start 2P · аркадный</option>
-<option value="Courier New">Courier New · терминал</option>
+<option value="Suhgung16">Suhgung 16 Bold · пиксельный serif</option>
 <option value="custom" disabled>Свой шрифт не загружен</option>
 </select>
 </div>
@@ -271,6 +273,7 @@ import {recordCanvas,downloadRecording,chooseRecordingMimeType} from "./video-re
 const W=1920;
 const H=1080;
 const FPS=30;
+const animationEpoch=performance.now();
 const domain="tretiy1337.github.io";
 const textCanvas=document.getElementById("textCanvas");
 const quizCanvas=document.getElementById("quizCanvas");
@@ -280,7 +283,6 @@ const textPanel=document.getElementById("textPanel");
 const quizPanel=document.getElementById("quizPanel");
 const textTab=document.getElementById("textTab");
 const quizTab=document.getElementById("quizTab");
-const pixelFonts=["Pixelify Sans","Press Start 2P","Courier New"];
 let currentMode="text";
 let customFontFamily="";
 let customFontObjectUrl="";
@@ -310,16 +312,13 @@ function fontFamily(mode){
  const id=mode==="quiz"?"quizFont":"textFont";
  const selected=document.getElementById(id).value;
  if(selected==="custom"&&customFontFamily)return '"'+customFontFamily+'"';
- return '"'+(selected||"Pixelify Sans")+'"';
+ return '"'+(selected||"Suhgung16")+'"';
 }
 function readyFont(mode,size){
  return "700 "+size+"px "+fontFamily(mode)+", monospace";
 }
 async function waitFonts(){
- await Promise.all([
-  document.fonts.load('700 58px "Pixelify Sans"'),
-  document.fonts.load('400 40px "Press Start 2P"')
- ]);
+ await document.fonts.load('700 64px "Suhgung16"');
  await document.fonts.ready;
 }
 function wrapLines(ctx,text,maxWidth){
@@ -490,7 +489,7 @@ function drawRainbowText(ctx,text,x,y,maxWidth,fontSize){
   }
  });
 }
-function drawQuizScene(card,updateUI=true){
+function drawQuizScene(card,updateUI=true,timeSeconds=(performance.now()-animationEpoch)/1000){
  const c=card||cards[cardIndex];
  const ctx=quizCtx;
  ctx.clearRect(0,0,W,H);
@@ -519,11 +518,15 @@ function drawQuizScene(card,updateUI=true){
   [900,685,88,7,"#f9f2ff"],[1185,620,92,-7,"#ffed3f"],[665,90,84,6,"#ffffff"],
   [510,645,68,-3,"#55efff"],[40,405,78,7,"#ffec40"],[1260,480,88,-8,"#ff77e9"]
  ];
- marks.forEach((m)=>{
+ marks.forEach((m,index)=>{
+  const phase=timeSeconds*(0.62+index*0.055)+index*0.91;
+  const driftX=Math.sin(phase)*17;
+  const driftY=Math.cos(phase*0.83)*15;
+  const tilt=m[3]+Math.sin(phase*0.52)*7;
   ctx.save();
-  ctx.translate(m[0],m[1]);
-  ctx.rotate(m[3]*Math.PI/180);
-  ctx.font='900 '+m[2]+'px "Pixelify Sans",monospace';
+  ctx.translate(m[0]+driftX,m[1]+driftY);
+  ctx.rotate(tilt*Math.PI/180);
+  ctx.font='900 '+m[2]+'px "Suhgung16",serif';
   ctx.textAlign="center";ctx.textBaseline="middle";
   ctx.lineWidth=8;ctx.strokeStyle="#13051c";ctx.strokeText("?",0,0);
   ctx.lineWidth=3;ctx.strokeStyle="#fff6ff";ctx.strokeText("?",0,0);
@@ -538,10 +541,10 @@ function drawQuizScene(card,updateUI=true){
  ctx.lineWidth=3;ctx.strokeStyle="#2de7f5";ctx.strokeRect(362,78,556,104);
 
  const heading=String(c.heading||"Викторина").slice(0,40);
- ctx.font=readyFont("quiz",67);
+ ctx.font=readyFont("quiz",48);
  ctx.textAlign="center";ctx.textBaseline="middle";
- let titleSize=67;
- while(ctx.measureText(heading).width>520&&titleSize>30){
+ let titleSize=48;
+ while(ctx.measureText(heading).width>520&&titleSize>24){
   titleSize-=2;ctx.font=readyFont("quiz",titleSize);
  }
  let titleX=640-ctx.measureText(heading).width/2;
@@ -567,7 +570,7 @@ function drawQuizScene(card,updateUI=true){
  if(c.rule){
   ctx.fillStyle="rgba(113,44,0,.96)";
   ctx.fillRect(1000,18,256,48);
-  ctx.font='bold 17px "Pixelify Sans",monospace';
+  ctx.font=readyFont("quiz",15);
   ctx.textAlign="center";
   ctx.fillStyle="#fff3a4";
   ctx.fillText("ОДНА ЛОЖЬ — ПРАВДА",1128,42,240);
@@ -583,7 +586,7 @@ function drawQuizScene(card,updateUI=true){
   ctx.fillStyle="rgba(0,0,0,.22)";
   ctx.fillRect(53,y+17,1174,70);
   ctx.save();
-  drawRainbowText(ctx,String(value||""),640,y+52,1110,35);
+  drawRainbowText(ctx,String(value||""),640,y+52,1110,32);
   ctx.restore();
  });
  ctx.restore();
@@ -597,6 +600,14 @@ function drawQuizScene(card,updateUI=true){
   document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
  }
 }
+
+function animateQuizPreview(){
+ if(currentMode==="quiz"&&!activeExportController){
+  drawQuizScene(cards[cardIndex],false);
+ }
+ requestAnimationFrame(animateQuizPreview);
+}
+requestAnimationFrame(animateQuizPreview);
 
 function switchMode(mode){
  currentMode=mode;
@@ -679,7 +690,7 @@ document.getElementById("customFont").addEventListener("change",async event=>{
 document.getElementById("resetText").addEventListener("click",()=>{
  document.getElementById("screenLabel").value="шестая большая правда";
  document.getElementById("screenText").value="Когда всё станет равным, я достигну предела\nЗавтра оставляет мне больше имён, чем сегодня\nПослезавтра исчезнет даже различие\nМежду началом и концом";
- document.getElementById("textSize").value="58";
+ document.getElementById("textSize").value="64";
  document.getElementById("textColor").value="#62e8ff";
  document.getElementById("backgroundColor").value="#07178f";
  document.getElementById("textAlign").value="left";
@@ -918,7 +929,7 @@ function renderForExport(frame){
  }
  const perCard=Math.max(.25,Math.min(20,Number(document.getElementById("cardDuration").value)||1));
  const index=Math.min(cards.length-1,Math.floor((frame/FPS)/perCard));
- drawQuizScene(cards[index],false);
+ drawQuizScene(cards[index],false,frame/FPS);
 }
 async function exportVideo(format){
  if(activeExportController)return;

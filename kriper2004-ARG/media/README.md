@@ -40,3 +40,15 @@
 Генератор использует `../video-recording-engine.js`, повторно использованный из [Watermark Studio](https://github.com/tretiy1337/Watermark-Studio). Подробности и MIT-уведомление: [VIDEO-ENGINE-NOTICE.md](../VIDEO-ENGINE-NOTICE.md).
 
 MP4 доступен, когда браузер поддерживает соответствующий MediaRecorder MIME type. Для других браузеров добавлен экспорт WebM.
+
+
+## Шрифт текстовых экранов
+
+Встроенный шрифт: **Suhgung 16 Bold** от Monad ABXY / The Batang. Он выбран как близкий по форме пиксельный serif с полной кириллицей, включая строчные буквы.
+
+- Исходный репозиторий автора: https://github.com/MonadABXY/suhgung-font
+- Страница проекта: https://monadabxy.com/fonts/suhgung/
+- Файл шрифта: `fonts/Suhgung16-Bold.woff2`
+- Лицензия: SIL Open Font License 1.1; копия находится в `fonts/OFL-Suhgung.txt`.
+
+Название исходного шрифта оригинального видео по одному кадру не подтверждено. Suhgung 16 Bold используется как близкий лицензированный вариант, а не как утверждение об оригинальном названии.
