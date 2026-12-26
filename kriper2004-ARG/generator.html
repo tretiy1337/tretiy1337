@@ -378,7 +378,7 @@ function drawWatermark(ctx){
  ctx.restore();
 }
 
-function drawTextScene(){
+function drawTextScene(updateUI=true){
  const label=document.getElementById("screenLabel").value.trim();
  const text=document.getElementById("screenText").value;
  const size=Number(document.getElementById("textSize").value);
@@ -448,8 +448,10 @@ function drawTextScene(){
  currentMode="text";
  drawWatermark(textCtx);
  currentMode=oldMode;
- document.getElementById("textSizeValue").textContent=size+" px";
- document.getElementById("textStatus").textContent=lines.length+" LINES";
+ if(updateUI){
+  document.getElementById("textSizeValue").textContent=size+" px";
+  document.getElementById("textStatus").textContent=lines.length+" LINES";
+ }
 }
 
 function drawRainbowText(ctx,text,x,y,maxWidth,fontSize){
@@ -488,7 +490,7 @@ function drawRainbowText(ctx,text,x,y,maxWidth,fontSize){
   }
  });
 }
-function drawQuizScene(card){
+function drawQuizScene(card,updateUI=true){
  const c=card||cards[cardIndex];
  const ctx=quizCtx;
  ctx.clearRect(0,0,W,H);
@@ -590,8 +592,10 @@ function drawQuizScene(card){
  currentMode="quiz";
  drawWatermark(ctx);
  currentMode=oldMode;
- document.getElementById("quizStatus").textContent="CARD "+(cardIndex+1)+" / "+cards.length;
- document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
+ if(updateUI){
+  document.getElementById("quizStatus").textContent="CARD "+(cardIndex+1)+" / "+cards.length;
+  document.getElementById("cardCounter").textContent="КАРТОЧКА "+(cardIndex+1)+" / "+cards.length;
+ }
 }
 
 function switchMode(mode){
@@ -654,7 +658,7 @@ document.getElementById("customFont").addEventListener("change",async event=>{
  try{
   const bytes=await file.arrayBuffer();
   const family="ARGUploadedFont";
-  const face=new FontFace(family,bytes,{weight:"100 900"});
+  const face=new FontFace(family,bytes,{weight:"700"});
   await face.load();
   document.fonts.add(face);
   customFontFamily=family;
@@ -909,12 +913,12 @@ function getVideoDuration(){
 }
 function renderForExport(frame){
  if(currentMode==="text"){
-  drawTextScene();
+  drawTextScene(false);
   return;
  }
  const perCard=Math.max(.25,Math.min(20,Number(document.getElementById("cardDuration").value)||1));
  const index=Math.min(cards.length-1,Math.floor((frame/FPS)/perCard));
- drawQuizScene(cards[index]);
+ drawQuizScene(cards[index],false);
 }
 async function exportVideo(format){
  if(activeExportController)return;
