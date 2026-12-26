@@ -1136,6 +1136,7 @@ async function exportVideo(format){
  document.getElementById("progressBar").style.width="0%";
  setStatus("exportStatus","Подготовка "+format.toUpperCase()+" · "+duration.toFixed(2)+" сек.");
  let fittedAudio=null;
+ let exportedAudioInfo=null;
  try{
   if(currentMode==="quiz"&&sourceAudioBuffer)fittedAudio=fitAudioBuffer(sourceAudioBuffer,duration);
   const blob=await engine.recordCanvas(canvas,{
@@ -1147,6 +1148,7 @@ async function exportVideo(format){
    audioContext:fittedAudio?ensureAudioContext():undefined,
    audioSampleRate:fittedAudio?.sampleRate||48_000,
    onAudioInfo:info=>{
+    exportedAudioInfo=info;
     const kbps=info.actualBitrate?Math.round(info.actualBitrate/1000):Math.round(info.requestedBitrate/1000);
     setStatus("exportStatus","Аудио: "+(info.sampleRate/1000).toFixed(1)+" кГц · "+(info.channels===2?"стерео":"моно")+" · "+kbps+" кбит/с");
    },
@@ -1175,7 +1177,10 @@ async function exportVideo(format){
   const safeName=currentMode==="text"?"creeper-arg-text":"creeper-arg-quiz";
   engine.downloadRecording(blob,safeName+"."+ext);
   document.getElementById("progressBar").style.width="100%";
-  setStatus("exportStatus","Сохранено: "+safeName+"."+ext+" · "+Math.round(blob.size/1024/1024*10)/10+" MB");
+  const audioSummary=exportedAudioInfo
+   ?" · аудио "+(exportedAudioInfo.sampleRate/1000).toFixed(1)+" кГц / "+(exportedAudioInfo.channels===2?"стерео":"моно")+" / "+Math.round((exportedAudioInfo.actualBitrate||exportedAudioInfo.requestedBitrate)/1000)+" кбит/с"
+   :"";
+  setStatus("exportStatus","Сохранено: "+safeName+"."+ext+" · "+Math.round(blob.size/1024/1024*10)/10+" MB"+audioSummary);
  }catch(error){
   if(error&&error.name==="AbortError"){
    setStatus("exportStatus","Экспорт отменён.");
